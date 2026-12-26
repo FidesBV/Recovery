@@ -69,6 +69,7 @@ h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
 .cta:active,.alt:active,.btn:active,.rowbtn:active{transform:scale(.99);}
 .alt{min-height:56px;border-radius:16px;border:1px solid var(--line2);background:transparent;color:#E4E4E8;font-size:15px;padding:0 6px;margin-top:16px;white-space:nowrap;}
 .two{display:flex;gap:10px;}
+.alt.sm{min-height:44px;margin-top:14px;font-size:14px;color:var(--t2);}
 .two .cta{flex:1.6;}
 .two .alt{flex:1;}
 .phead{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--t2);}
@@ -79,6 +80,11 @@ h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
 .okc{width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .rowbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:12px;padding:8px 18px;border-radius:16px;border:1px solid var(--line2);background:transparent;color:#E4E4E8;font-size:16px;text-align:left;}
 .rowbtn b{color:var(--yellow);font-weight:500;flex-shrink:0;}
+
+.rowbtn b.ch{color:var(--t3);font-size:20px;}
+.panel>.lrow:first-child{border-top:none;margin-top:0;padding-top:0;}
+.bar{height:8px;border-radius:4px;background:#2A2A2F;overflow:hidden;margin-top:14px;}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--green);}
 .rowbtn small{display:block;font-size:14px;color:var(--t2);margin-top:1px;}
 .rowbtn.flat{border:none;border-top:1px solid var(--line);border-radius:0;margin:0;padding:8px 0;font-size:17px;}
 .rowbtn.flat b{color:var(--t3);font-size:20px;}
@@ -124,8 +130,10 @@ h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
 .wrow.now .wd,.wrow.now .wr{color:var(--t1);}
 .wrow.dim .wd,.wrow.dim .wk,.wrow.dim .wr{color:var(--t3);}
 .wrow.eased .wr{color:var(--yellow);}
-.erow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;font-size:15px;border-top:1px solid var(--line);}
-.erow:first-child{border-top:none;}
+.erow{display:grid;grid-template-columns:76px 1fr 1fr 1.4fr;align-items:center;min-height:40px;font-size:16px;border-top:1px solid var(--line);text-align:right;}
+.erow span:first-child{text-align:left;}
+.erow.eh{font-size:13px;color:var(--t3);min-height:30px;border-top:none;}
+.erow .hit{color:var(--green);}
 .erow .mono{font-size:14px;color:var(--t2);}
 
 /* progress */
@@ -226,7 +234,7 @@ nav svg{width:22px;height:22px;}
 .grip{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:10px auto 6px;}
 .screen{display:none;}
 .screen.on{display:block;}
-.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:var(--bg3);border:1px solid var(--line2);color:var(--t1);padding:12px 20px;border-radius:24px;font-size:15px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-10px);background:var(--bg3);border:1px solid var(--line2);color:var(--t1);padding:12px 20px;border-radius:24px;font-size:15px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
@@ -816,7 +824,7 @@ function progressionHint(id){const p=progressFor(id);return p?p.msg:null;}
 /* Zones for a 42-year-old. HRmax (Tanaka) = 208 - 0.7*42 = 179.
    Resting ~63, so HRR = 116. Evidence puts the VO2max sweet spot at
    66-73% HRR = 140-148 bpm; intervals at 85-95% HRmax = 152-170. */
-/* v13.0 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
+/* v13.1 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
    at 136-147 left HRV alone; the two at 150-152 on low mornings were
    followed by days under the band. He can talk in full sentences at 145. */
 const ZONE={moderate:[140,148],interval:[152,170],ceiling:179};
@@ -1064,19 +1072,6 @@ function el(id){return document.getElementById(id);}
 function h(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function toast(t){const e=el('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
 
-function sparkline(id,data,col){
-  const c=el(id);if(!c||!c.parentElement)return;
-  const w=c.parentElement.offsetWidth;if(!w||w<20){setTimeout(()=>sparkline(id,data,col),300);return;}
-  const dpr=window.devicePixelRatio||1,hh=c.dataset.h?+c.dataset.h:34;
-  c.width=w*dpr;c.height=hh*dpr;
-  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,hh);
-  if(data.length<2)return;
-  const mn=Math.min(...data),mx=Math.max(...data),rg=(mx-mn)||1,pad=3;
-  const X=i=>(i/(data.length-1))*w, Y=v=>pad+(hh-pad*2)-((v-mn)/rg)*(hh-pad*2);
-  x.beginPath();data.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
-  x.strokeStyle=col||'#7DA6F0';x.lineWidth=1.8;x.lineJoin='round';x.stroke();
-  x.beginPath();x.arc(X(data.length-1),Y(data[data.length-1]),2.6,0,7);x.fillStyle=col||'#B4B4BE';x.fill();
-}
 
 /* ═══ TODAY ═══
    One question: what do I do today. Four blocks answer it — the call,
@@ -1663,28 +1658,6 @@ function trend28(name,ser){
   return +(now-then).toFixed(2);
 }
 const EM_D='—';
-function metricCard(name,cur,unit,data,better,dec,noteText){
-  if(!data.length)return '<div class="metric"><div class="m-name">'+name+'</div><div class="muted" style="margin-top:6px">No data yet</div></div>';
-  const first=data[0],diff=cur-first;
-  const good=better==='down'?diff<0:diff>0;
-  const col=Math.abs(diff)<(dec?0.3:0.5)?'#B4B4BE':good?'#4ADE80':'#F87171';
-  const id='c-'+name.replace(/\W/g,'');
-  const mn=Math.min(...data),mx=Math.max(...data);
-  const half=Math.floor(data.length/2);
-  const trend=mean(data.slice(half))-mean(data.slice(0,half));
-  setTimeout(()=>{const c=el(id);if(c)c.dataset.h=72;sparkline(id,data,col);},0);
-  return '<div class="metric"><div class="m-top">'+
-    '<div><div class="m-name">'+name+'</div><div class="m-val">'+cur.toFixed(dec||0)+'<span class="hero-unit">'+unit+'</span></div></div>'+
-    '<div><div class="m-delta" style="color:'+col+'">'+(diff>0?'+':'')+diff.toFixed(dec||1)+'</div>'+
-    '<div class="m-since">over '+data.length+' readings</div></div></div>'+
-    '<canvas id="'+id+'" style="height:72px;margin-top:10px"></canvas>'+
-    '<div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">'+
-      '<span class="muted">low '+mn.toFixed(dec||0)+'</span>'+
-      '<span class="muted">high '+mx.toFixed(dec||0)+'</span>'+
-      '<span class="muted">2nd half '+(trend>0?'+':'')+trend.toFixed(1)+'</span></div>'+
-    (noteText?'<div class="muted" style="margin-top:8px;line-height:1.6">'+noteText+'</div>':'')+
-    '</div>';
-}
 function runRow(r){
   const f=runFlags(r);
   const main=r.cont?r.cont+' min'+(r.sKmh?' · '+r.sKmh.toFixed(1)+' km/h'+(r.sHr?' · '+r.sHr+' bpm':''):'')
@@ -1708,7 +1681,7 @@ function runsCard(){
         '</span><span class="muted"> km/h at </span><span style="font-family:\'Instrument Serif\',serif;font-size:28px">'+clean.sHr+'</span><span class="muted"> bpm</span></div>'+
       '<div class="muted">'+shortDate(clean.date)+'</div></div>':'')+
     (det.length>=2?'<canvas id="c-runs" style="height:150px"></canvas>'+
-      '<div class="muted" style="margin:8px 0 6px;line-height:1.6">Bar: minutes run without a break. Below it: heart rate in minutes 6\u201315. Grey: not comparable.</div>':'')+
+      '<div class="muted" style="margin:8px 0 6px;line-height:1.6">Bar and the number on it: minutes run without a break. Under it: heart rate in minutes 6\u201315, then the date. Grey: hilly route or low morning.</div>':'')+
     all.slice(-8).reverse().map(runRow).join('')+
     (bare?'<div class="muted" style="padding:9px 0 6px;line-height:1.6">'+bare+' earlier run'+(bare===1?' has':'s have')+
       ' totals only. One file export that covers those dates fills in the detail.</div>':'<div style="height:6px"></div>')+
@@ -1720,18 +1693,18 @@ function drawRuns(id,det){
   const dpr=window.devicePixelRatio||1,hh=150;
   c.style.width=w+'px';c.width=w*dpr;c.height=hh*dpr;
   const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,hh);
-  const T=18,B=34,H=hh-T-B,n=det.length;
+  const T=20,B=40,H=hh-T-B,n=det.length;
   const max=Math.max(20,...det.map(r=>r.cont));
   const slot=w/n,bw=Math.min(46,slot-10);
-  x.font='11px "DM Mono",monospace';x.textAlign='center';
+  x.font='13px "DM Mono",monospace';x.textAlign='center';
   det.forEach((r,i)=>{
     const cx=slot*i+slot/2,bh=Math.max(3,Math.round(r.cont/max*H));
     const clean=!runFlags(r).length;
     x.fillStyle=clean?'#7DA6F0':'#33333A';x.globalAlpha=clean?.85:1;
     x.fillRect(cx-bw/2,T+H-bh,bw,bh);x.globalAlpha=1;
-    x.fillStyle=clean?'#EDEDF0':'#B4B4BE';x.fillText(r.cont+' min',cx,T+H-bh-5);
-    x.fillStyle=clean?'#B4B4BE':'#85858F';x.fillText(r.sHr?r.sHr+' bpm':EM_D,cx,hh-19);
-    x.fillStyle='#85858F';x.fillText((+r.date.slice(8))+' '+MON[+r.date.slice(5,7)-1],cx,hh-5);
+    x.fillStyle=clean?'#EDEDF0':'#B4B4BE';x.fillText(r.cont,cx,T+H-bh-6);
+    x.fillStyle=clean?'#B4B4BE':'#85858F';x.fillText(r.sHr?r.sHr:EM_D,cx,hh-21);
+    x.fillStyle='#85858F';x.fillText((+r.date.slice(8))+'/'+(+r.date.slice(5,7)),cx,hh-5);
   });
 }
 
@@ -1849,8 +1822,6 @@ function weightsTable(limit){
     '<span style="font-size:15px">'+r.kg+' kg'+
       (Math.abs(r.d)>=0.5?' <span style="color:'+(r.d>0?'var(--green)':'var(--t3)')+'">'+(r.d>0?'+':'')+r.d.toFixed(1)+'</span>':'')+
     '</span></div>').join('')+
-    (rows.length>5?'<button class="lnk" style="margin-top:4px" onclick="toggleStr()">'+
-      (limit>=rows.length?'Show fewer ▴':(rows.length-show.length)+' more ▾')+'</button>':'')+
     '</div>';
 }
 
@@ -1906,7 +1877,7 @@ function openSettings(){
       'The week decides, not the morning. Your day-to-day HRV does not follow from the day before, so the plan reads the 7-day average against your own 60-day band. '+
       'Apple Watch reports SDNN and measures roughly 8 ms low against a chest strap, so your own trend is meaningful but the absolute number should not be compared with published norms.'+
     '</div></div>'+
-    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.0 \u00B7 single file \u00B7 data stored on this device</div>'+
+    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.1 \u00B7 single file \u00B7 data stored on this device</div>'+
   '</div>');
 }
 /* Everything I would ask about if something is not working. */
@@ -1970,7 +1941,7 @@ function openDiag(){
   openSheet('<div style="padding:0 16px">'+
     '<div class="sec" style="margin:8px 0 10px">Diagnostics</div>'+
     '<div class="card" style="margin:0 0 10px">'+
-      diagRow('App version','v13.0')+
+      diagRow('App version','v13.1')+
       diagRow('Installed as app',standalone?'yes':'no, running in browser',standalone)+
       diagRow('Service worker',sw?'active':'not controlling this page',!!sw)+
       diagRow('Today (app)',TODAY)+
@@ -2027,7 +1998,7 @@ function hardReload(){
 }
 function copyDiag(){
   const c=ctx;
-  const rep=['Recovery v13.0',
+  const rep=['Recovery v13.1',
     'today='+TODAY,'device='+new Date().toString().slice(0,24),
     'standalone='+(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true),
     'sw='+!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
@@ -2524,6 +2495,37 @@ function derive(){
   S.week=S.today.week;
 }
 
+/* Steps arrive with the weekly file, so the average can be days old.
+   Average the week that ends on the last day there is data for, and say
+   which day that is when it is not recent. */
+function stepsInfo(){
+  const s=metricSeries('step_count',40);
+  if(!s.length)return {avg:0,to:'',stale:false};
+  const to=s[s.length-1][0],w=winVals(s,to,7);
+  return {avg:Math.round(mean(w)),to,stale:daysBetween(to,TODAY)>=3};
+}
+function stepsText(){
+  const si=stepsInfo();
+  return si.avg?fmtK(si.avg)+(si.stale?' steps (to '+shortDate(si.to)+')':' steps a day'):'';
+}
+function kSteps(n){return (n/1000).toFixed(n>=9950?0:1)+'k';}
+/* A walking day is not done or not done: it is a share of the goal. */
+function ring(p,size){
+  const c=2*Math.PI*15.5,f=Math.max(0.03,Math.min(1,p));
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 36 36" style="flex-shrink:0">'+
+    '<circle cx="18" cy="18" r="15.5" fill="none" stroke="#3A3A41" stroke-width="3"/>'+
+    '<circle cx="18" cy="18" r="15.5" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 18 18)"/></svg>';
+}
+function nextUp(){
+  const W=S.week;
+  for(let i=W.ti+1;i<7;i++){const x=W.days[i];if(x.kind!=='walk')return kindWord(x.kind)+' on '+dayName(x.date);}
+  const sc=schedule();
+  if(S.status.k==='back')return '';
+  for(let i=0;i<7;i++)if(sc[i]!=='walk'&&!(S.status.k==='easy'&&sc[i]==='run'))return kindWord(sc[i])+' on '+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i];
+  return '';
+}
+function barHTML(p){return '<div class="bar"><i style="width:'+Math.round(Math.max(0.02,Math.min(1,p))*100)+'%"></i></div>';}
+
 /* ═══ TODAY ═══ one screen: what, how much, and the week underneath */
 const CHECK='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#06210F" stroke-width="2.4"><path d="M4 9.5l3.2 3.2L14 5.8"/></svg>';
 function pillHTML(){
@@ -2560,16 +2562,19 @@ function liftPanel(){
     '</div>';
 }
 function walkPanel(rest){
-  const st=stepsAvg();
+  const si=stepsInfo(),nx=nextUp();
   return '<div class="panel">'+
     '<div class="big2"><div><b>'+(rest?'30\u201345':'45\u201360')+'</b><span>minutes, easy</span></div><div><b>'+fmtK(STEP_GOAL)+'</b><span>steps</span></div></div>'+
-    '<p class="p1">'+(rest?'Walking only, nothing above 130.':'Walking is the plan. It is the lever your own numbers point at.')+'</p>'+
-    (st?'<p class="p2">Your week averages '+fmtK(st)+' steps a day.</p>':'')+
+    '<p class="p1">'+(rest?'Walking only, nothing above 130.':'Walking is the plan today.')+'</p>'+
+    (si.avg?barHTML(si.avg/STEP_GOAL)+'<p class="p2" style="margin-top:8px">Your week averages '+fmtK(si.avg)+' of '+fmtK(STEP_GOAL)+' steps a day'+(si.stale?', counted to '+shortDate(si.to):'')+'.</p>':'')+
+    (nx?'<p class="p2">Next: '+nx+'.</p>':'')+
     '</div>';
 }
 function donePanel(){
   const s=realSessions().filter(x=>x.date===TODAY).pop();
   const a=aeroLog().filter(e=>e.date===TODAY).pop();
+  const man=manualAeroLog().filter(e=>e.date===TODAY).pop();
+  const nx=nextUp();
   let rows='';
   if(s){
     const n=Object.values(s.exercises||{}).reduce((t,v)=>t+v.filter(y=>y.done).length,0);
@@ -2579,9 +2584,25 @@ function donePanel(){
     const rr=runList().filter(x=>x.date===TODAY).pop();
     rows+='<div class="lrow"><div><div class="ln">'+h(modeName(a.mode))+'</div><div class="ls">'+a.minutes+' min'+
       (a.km?' \u00B7 '+a.km+' km':'')+(a.avg?' \u00B7 '+a.avg+' bpm':'')+
-      (rr&&rr.zN?' \u00B7 '+rr.zHi+' min above '+ZONE.moderate[1]:'')+(a.auto?' \u00B7 from your watch':'')+'</div></div><div class="okc">'+CHECK+'</div></div>';
+      (rr&&rr.zN?' \u00B7 '+rr.zHi+' min above '+ZONE.moderate[1]:'')+(a.auto?' \u00B7 from your watch':'')+
+      (a.pelvic?' \u00B7 flare-up noted':'')+'</div></div><div class="okc">'+CHECK+'</div></div>';
   }
-  return '<div class="panel go">'+rows+'<p class="p2" style="margin-top:14px">Walking is all that is left today.</p></div>';
+  return '<div class="panel go">'+rows+
+    '<p class="p2" style="margin-top:14px">Walking is all that is left today.'+(nx?' Next: '+nx+'.':'')+'</p>'+
+    (man?'<div class="two"><button class="alt sm" style="flex:1" onclick="flagFlare()">'+(man.pelvic?'Remove flare-up note':'Note a flare-up')+'</button>'+
+      '<button class="alt sm" style="flex:1" onclick="undoToday()">Undo</button></div>':'')+
+    '</div>';
+}
+/* One tap marks it done. The symptom question is a button afterwards,
+   not a gate in front of the most important tap of the day. */
+function flagFlare(){
+  const l=manualAeroLog();
+  l.forEach(e=>{if(e.date===TODAY)e.pelvic=!e.pelvic;});
+  DB.set('aero_log',l);renderAll();
+}
+function undoToday(){
+  DB.set('aero_log',manualAeroLog().filter(e=>e.date!==TODAY));
+  renderAll();toast('Removed');
 }
 function todayRows(){
   let s='';
@@ -2609,14 +2630,18 @@ function weekStrip(){
     else if(x.today){c='<div class="wc now"><i></i></div>';cls=' now';}
     else if(x.missed){c='<div class="wc dash"></div>';lab=x.to?'moved':'missed';cls=' dim';}
     else if(x.eased){c='<div class="wc eased"></div>';cls=' eased';}
-    else if(x.past){const ok=(steps[x.date]||0)>=STEP_GOAL;c=ok?'<div class="wc done">'+CHECK+'</div>':'<div class="wc"></div>';}
+    else if(x.past){
+      const n=steps[x.date]||0;
+      c=n>=STEP_GOAL?'<div class="wc done">'+CHECK+'</div>':n?ring(n/STEP_GOAL,36):'<div class="wc"></div>';
+      if(n)lab=kSteps(n);
+    }
     else c='<div class="wc"></div>';
     return '<div class="wcell'+cls+'"><u>'+WD3[x.i].charAt(0)+'</u>'+c+'<span>'+lab+'</span></div>';
   }).join('');
-  const st=stepsAvg();
+  const st=stepsText();
   return '<div class="wstrip">'+cells+'</div>'+
     '<div class="wsum">'+W.done.lift+' of '+W.target.lift+' lifts \u00B7 '+W.done.run+' of '+W.target.run+' aerobic'+
-    (st?' \u00B7 '+fmtK(st)+' steps a day':'')+'</div>';
+    (st?' \u00B7 '+st:'')+'</div>';
 }
 function shortMode3(a){
   if(!a)return 'Run';
@@ -2671,10 +2696,10 @@ function toggleFeel(k){
   renderAll();openFeel();
 }
 function openOther(){
-  const b=(l,sub,fn)=>'<button class="rowbtn" onclick="'+fn+'"><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><b>\u203A</b></button>';
+  const b=(l,sub,fn)=>'<button class="rowbtn" onclick="'+fn+'"><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><b class="ch">\u203A</b></button>';
   openSheet('<div class="sheetpad"><h2>Log something else</h2>'+
     '<p class="lead" style="margin:6px 0 10px">Whatever you log counts toward the week, and the plan moves around it.</p>'+
-    b('Run','mark a run you did','markRun()')+
+    b('Run',jogMinutes()+' minutes, marked done','markRun()')+
     b(showStr?'Hide the set list':'Strength session',showStr?'':'tick sets by hand','closeSheet();toggleManual()')+
     b('Kickboxing','counts as an aerobic session','openKick()')+
     b('Step-ups or other cardio','indoors, no ground impact','openMinutes(\'stepup\',\'Step-ups or other cardio\')')+
@@ -2695,13 +2720,7 @@ function logAero(mode,mins,pelvic){
   closeSheet();renderAll();
   toast(pelvic?'Logged, symptoms noted':'Logged');
 }
-function markRun(){
-  const mins=jogMinutes();
-  openSheet('<div class="sheetpad"><h2>Anything flare up?</h2>'+
-    '<p class="lead" style="margin:6px 0 16px">Heaviness, bearing down, urgency or leakage, during or right after the run.</p>'+
-    '<div class="two"><button class="alt" style="flex:1" onclick="logAero(\'jog\','+mins+',false)">No</button>'+
-    '<button class="alt" style="flex:1;border-color:rgba(251,191,36,.45);color:var(--yellow)" onclick="logAero(\'jog\','+mins+',true)">Yes</button></div></div>');
-}
+function markRun(){logAero('jog',jogMinutes(),false);}
 function openDaily(){
   openSheet('<div class="sheetpad"><h2>Push-ups and sit-ups</h2>'+
     '<p class="lead" style="margin:6px 0 14px">A few easy sets through the day. Counted, not judged.</p>'+dailyHTML()+'</div>');
@@ -2748,19 +2767,19 @@ function renderHistory(){
     }else if(x.past){
       const n=steps[x.date]||0;
       if(n>=STEP_GOAL)ic='<div class="wi done">'+CHECK+'</div>';
+      else if(n)ic=ring(n/STEP_GOAL,26);
       right=n?fmtK(n)+' steps':'';
     }else if(x.moved)right='moved here';
     return '<div class="wrow'+cls+'">'+ic+'<div class="wd">'+WD3[x.i]+' '+(+x.date.slice(8))+'</div><div class="wk">'+h(word)+'</div><div class="wr">'+h(right)+'</div></div>';
   }).join('');
-  let earlier='';
+  let earlier='<div class="erow eh"><span></span><span>Lifts</span><span>Aerobic</span><span>Steps a day</span></div>';
   for(let i=1;i<=8;i++){
     const w0=addDays(ws,-7*i),o=weekOf(w0);
-    const bits=[];
-    if(o.lifts)bits.push(o.lifts+' lift'+(o.lifts===1?'':'s'));
-    if(o.aero)bits.push(o.aero+' aerobic');
-    if(o.steps)bits.push(fmtK(o.steps)+' steps');
-    if(!bits.length&&i>4)continue;
-    earlier+='<div class="erow"><span class="mono">'+shortDate(w0)+'</span><span>'+(bits.length?bits.join(' \u00B7 '):'nothing logged')+'</span></div>';
+    if(!o.lifts&&!o.aero&&!o.steps&&i>4)continue;
+    earlier+='<div class="erow"><span class="mono">'+shortDate(w0)+'</span>'+
+      '<span'+(o.lifts>=W.target.lift?' class="hit"':'')+'>'+(o.lifts||'\u00B7')+'</span>'+
+      '<span'+(o.aero>=W.target.run?' class="hit"':'')+'>'+(o.aero||'\u00B7')+'</span>'+
+      '<span'+(o.steps>=STEP_GOAL?' class="hit"':'')+'>'+(o.steps?fmtK(o.steps):'\u00B7')+'</span></div>';
   }
   el('h-body').innerHTML='<div class="wrows">'+rows+'</div>'+
     '<div class="wsum" style="text-align:left;margin:14px 10px 0">'+W.done.lift+' of '+W.target.lift+' lifts \u00B7 '+W.done.run+' of '+W.target.run+' aerobic so far</div>'+
@@ -2769,45 +2788,91 @@ function renderHistory(){
 
 /* ═══ PROGRESS ═══ one fitness number, four vital rows */
 function runPoints(){
-  return runList().filter(r=>r.sKmh&&r.sHr).slice(-8).map(r=>({date:r.date,v:+(r.sKmh/r.sHr*HR_REF).toFixed(1),clean:!runFlags(r).length,flags:runFlags(r)}));
+  return runList().filter(r=>r.sKmh&&r.sHr).slice(-8).map(r=>({date:r.date,v:+(r.sKmh/r.sHr*HR_REF).toFixed(1),
+    kmh:r.sKmh,hr:r.sHr,clean:!runFlags(r).length,flags:runFlags(r)}));
 }
+/* Time runs left to right in real days, and the grid is whole km/h, so a
+   gap between runs looks like a gap and a small change looks small. */
 function fitChart(pts){
   if(pts.length<2)return '';
-  const vs=pts.map(p=>p.v),lo=Math.min.apply(null,vs)-0.3,hi=Math.max.apply(null,vs)+0.3;
-  const X=i=>pts.length===1?159:10+i*(298/(pts.length-1)),Y=v=>10+(hi-v)/(hi-lo)*100;
-  const line=pts.map((p,i)=>p.clean?X(i).toFixed(0)+','+Y(p.v).toFixed(0):'').filter(Boolean).join(' ');
-  return '<svg role="img" aria-label="Speed at '+HR_REF+' beats a minute for your last '+pts.length+' runs" viewBox="0 0 318 120" style="display:block;width:100%;height:auto;margin-top:18px">'+
-    [10,60,110].map(y=>'<line x1="0" y1="'+y+'" x2="318" y2="'+y+'" stroke="#26262B" stroke-width="1"/>').join('')+
-    (line.indexOf(' ')>0?'<polyline points="'+line+'" fill="none" stroke="#7DA6F0" stroke-width="2.5"/>':'')+
-    pts.map((p,i)=>p.clean
-      ?'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(p.v).toFixed(0)+'" r="6" fill="#7DA6F0"/>'
-      :'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(p.v).toFixed(0)+'" r="5" fill="#0B0B0C" stroke="#7C7C86" stroke-width="2"/>').join('')+
-    '</svg><div class="axis"><span>'+shortDate(pts[0].date)+'</span><span>'+shortDate(pts[pts.length-1].date)+'</span></div>';
+  const vs=pts.map(p=>p.v);
+  let lo=Math.floor(Math.min.apply(null,vs)-0.2),hi=Math.ceil(Math.max.apply(null,vs)+0.2);
+  if(hi-lo<2)hi=lo+2;
+  const d0=pts[0].date,span=Math.max(1,daysBetween(d0,pts[pts.length-1].date));
+  const X=p=>8+daysBetween(d0,p.date)/span*268,Y=v=>24+(hi-v)/(hi-lo)*96;
+  let grid='';
+  for(let g=lo;g<=hi;g++)grid+='<line x1="0" y1="'+Y(g).toFixed(0)+'" x2="290" y2="'+Y(g).toFixed(0)+'" stroke="#26262B" stroke-width="1"/>'+
+    '<text x="318" y="'+(Y(g)+4).toFixed(0)+'" text-anchor="end" font-size="12" fill="#A0A0AA" font-family="DM Mono,monospace">'+g+'</text>';
+  const clean=pts.filter(p=>p.clean);
+  const line=clean.map(p=>X(p).toFixed(0)+','+Y(p.v).toFixed(0)).join(' ');
+  return '<svg role="img" aria-label="Speed at '+HR_REF+' beats a minute for your last '+pts.length+' runs, in km/h" viewBox="0 0 318 132" style="display:block;width:100%;height:auto;margin-top:16px">'+grid+
+    (clean.length>1?'<polyline points="'+line+'" fill="none" stroke="#7DA6F0" stroke-width="2.5"/>':'')+
+    pts.map(p=>p.clean
+      ?'<circle cx="'+X(p).toFixed(0)+'" cy="'+Y(p.v).toFixed(0)+'" r="6" fill="#7DA6F0"/>'+
+       '<text x="'+X(p).toFixed(0)+'" y="'+(Y(p.v)-11).toFixed(0)+'" text-anchor="middle" font-size="12.5" fill="#F2F2F4">'+p.v.toFixed(1)+'</text>'
+      :'<circle cx="'+X(p).toFixed(0)+'" cy="'+Y(p.v).toFixed(0)+'" r="5" fill="#0B0B0C" stroke="#7C7C86" stroke-width="2"/>').join('')+
+    '</svg><div class="axis" style="padding-right:8%"><span>'+shortDate(pts[0].date)+'</span><span>km/h</span><span>'+shortDate(pts[pts.length-1].date)+'</span></div>';
+}
+function rollMean(ser,win,minN){
+  return ser.map(e=>{const w=winVals(ser,e[0],win);return w.length>=minN?[e[0],mean(w)]:null;}).filter(Boolean);
+}
+/* One chart for every vital: the single readings as faint dots, the 7-day
+   average as the line, his own band or goal behind it, and a scale. */
+function trendChart(o){
+  const ser=o.ser||[];
+  const head='<div class="m-top"><div><div class="m-name">'+o.name+'</div><div class="m-val">'+(o.cur?(o.fmt?o.fmt(o.cur):o.cur.toFixed(o.dec||0)):'\u2014')+
+    '<span class="hero-unit">'+(o.unit||'')+'</span></div></div>'+
+    '<div><div class="m-delta" style="color:'+(o.delta===null||o.delta===undefined||Math.abs(o.delta)<(o.thr||0.5)?'var(--t2)':((o.better==='down')===(o.delta<0))?'var(--green)':'var(--yellow)')+'">'+
+      (o.delta===null||o.delta===undefined?'':(o.delta>0?'+':'\u2212')+(o.fmt?o.fmt(Math.abs(o.delta)):Math.abs(o.delta).toFixed(o.dec||0)))+'</div>'+
+    '<div class="m-since">'+(o.delta===null||o.delta===undefined?'':o.deltaLabel||'against 4 weeks ago')+'</div></div></div>';
+  if(ser.length<2)return '<div class="metric">'+head+'<div class="muted" style="margin-top:8px">Not enough data yet.</div></div>';
+  const d0=ser[0][0],d1=ser[ser.length-1][0],span=Math.max(1,daysBetween(d0,d1));
+  const roll=o.raw?ser:rollMean(ser,7,3);
+  let vs=ser.map(e=>e[1]);
+  if(o.band)vs=vs.concat(o.band);
+  if(o.goal)vs.push(o.goal);
+  let lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);
+  const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+  const X=d=>4+daysBetween(d0,d)/span*268,Y=v=>8+(hi-v)/(hi-lo)*112;
+  const f=v=>o.fmt?o.fmt(v):v.toFixed(o.dec||0);
+  const ticks=[hi-pad,(hi+lo)/2,lo+pad];
+  let g='';
+  ticks.forEach(t=>{g+='<line x1="0" y1="'+Y(t).toFixed(0)+'" x2="276" y2="'+Y(t).toFixed(0)+'" stroke="#26262B" stroke-width="1"/>'+
+    '<text x="318" y="'+(Y(t)+4).toFixed(0)+'" text-anchor="end" font-size="12" fill="#A0A0AA" font-family="DM Mono,monospace">'+f(t)+'</text>';});
+  if(o.band)g+='<rect x="0" y="'+Y(o.band[1]).toFixed(1)+'" width="276" height="'+Math.max(1,Y(o.band[0])-Y(o.band[1])).toFixed(1)+'" fill="rgba(74,222,128,.13)"/>';
+  if(o.goal)g+='<line x1="0" y1="'+Y(o.goal).toFixed(1)+'" x2="276" y2="'+Y(o.goal).toFixed(1)+'" stroke="#4ADE80" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  if(!o.raw||o.dots)g+=ser.map(e=>'<circle cx="'+X(e[0]).toFixed(1)+'" cy="'+Y(e[1]).toFixed(1)+'" r="'+(o.raw?3.5:1.8)+'" fill="'+(o.raw?'#7DA6F0':'#6A6A74')+'"/>').join('');
+  if(roll.length>1)g+='<polyline points="'+roll.map(e=>X(e[0]).toFixed(1)+','+Y(e[1]).toFixed(1)).join(' ')+'" fill="none" stroke="#7DA6F0" stroke-width="2.5" stroke-linejoin="round"/>';
+  return '<div class="metric">'+head+
+    '<svg role="img" aria-label="'+o.name+' over '+(span+1)+' days" viewBox="0 0 318 128" style="display:block;width:100%;height:auto;margin-top:12px">'+g+'</svg>'+
+    '<div class="axis" style="padding-right:13%"><span>'+shortDate(d0)+'</span><span>'+shortDate(d1)+'</span></div>'+
+    '<div class="muted" style="margin-top:10px">'+(o.legend||'')+(o.note?(o.legend?' ':'')+o.note:'')+'</div></div>';
 }
 function renderProgress(){
   const pts=runPoints(),clean=pts.filter(p=>p.clean);
   const cur=clean.length?clean[clean.length-1]:null;
   const best=clean.length?clean.reduce((a,b)=>b.v>a.v?b:a):null;
-  const B=S.hrvBand,st=stepsAvg();
+  const B=S.hrvBand,si=stepsInfo(),st=si.avg,WG=DB.get('weight_goal')||88;
   const w=(DB.get('weight_log')||[]),lw=w.length?w[w.length-1]:null,wAge=lw?daysBetween(lw.date,TODAY):null;
   const dR=trend28('resting_heart_rate');
   const row=(key,l,sub,v,col,extra)=>'<div class="prow" onclick="openMetric(\''+key+'\')"><div style="flex:1"><div class="ln">'+l+'</div>'+
     '<div class="ls"'+(col?' style="color:'+col+'"':'')+'>'+sub+'</div></div><div class="pv">'+v+'</div>'+(extra||'')+'</div>';
   const hero=cur
     ?'<div class="hero"><h1>'+cur.v.toFixed(1)+'</h1><div><div class="hl">km/h at '+HR_REF+' bpm</div>'+
+      '<div class="hs">'+shortDate(cur.date)+': ran '+cur.kmh.toFixed(1)+' at '+cur.hr+'</div>'+
       '<div class="hs">'+(best&&best.date!==cur.date?'best '+best.v.toFixed(1)+' on '+shortDate(best.date):'your best so far')+'</div></div></div>'
     :'<div class="hero"><h1>\u2014</h1><div><div class="hl">km/h at '+HR_REF+' bpm</div><div class="hs">needs a run with detail</div></div></div>';
   const note=pts.length<2
     ?'<p class="p2" style="margin-top:12px">Runs arrive with the weekly file import. From two runs on, this shows the speed your heart buys at '+HR_REF+' beats a minute.</p>'
-    :'<p class="p2" style="margin-top:10px">Speed your heart buys at '+HR_REF+' beats a minute, from minutes 6 to 15.'+(pts.some(p=>!p.clean)?' Open dots are hilly routes or low mornings. They stay out of the line.':'')+'</p>';
+    :'<p class="p2" style="margin-top:10px">Your speed in minutes 6 to 15, scaled from the heart rate you ran at to '+HR_REF+'.'+(pts.some(p=>!p.clean)?' Open dots are hilly routes or low mornings and stay out of the line.':'')+'</p>';
   el('p-body').innerHTML=hero+fitChart(pts)+note+
     '<div class="prows">'+
     row('hrv','7-day HRV',B?(S.hrv7n<3?S.hrv7n+' reading'+(S.hrv7n===1?'':'s')+' this week':S.hrv7<B[0]?'under your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0):S.hrv7>B[1]?'above your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0):'inside your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0)):'building your band',
       S.hrv7?S.hrv7.toFixed(1):'\u2014',B&&S.hrv7n>=3?(S.hrv7<B[0]?'var(--yellow)':'var(--green)'):'')+
     row('rhr','Resting heart rate',dR===null?'against 4 weeks ago: no data':Math.abs(dR)<1?'same as 4 weeks ago':(dR>0?'+':'\u2212')+Math.abs(dR).toFixed(0)+' against 4 weeks ago',
       S.rhr7?S.rhr7.toFixed(0):'\u2014',dR!==null&&dR>=2?'var(--yellow)':'')+
-    row('steps','Steps a day','goal '+fmtK(STEP_GOAL),st?fmtK(st):'\u2014',st>=STEP_GOAL?'var(--green)':'')+
-    row('weight','Weight',!lw?'not logged yet':wAge>14?'last weighed '+shortDate(lw.date):'logged '+shortDate(lw.date),
+    row('steps','Steps a day','goal '+fmtK(STEP_GOAL)+(si.stale?' \u00B7 counted to '+shortDate(si.to):''),st?fmtK(st):'\u2014',st>=STEP_GOAL?'var(--green)':si.stale?'var(--yellow)':'')+
+    row('weight','Weight',!lw?'not logged yet \u00B7 goal '+WG:(wAge>14?'last weighed ':'logged ')+shortDate(lw.date)+' \u00B7 goal '+WG,
       lw?lw.kg.toFixed(1):'\u2014',lw&&wAge>14?'var(--yellow)':'',
       '<button class="pill" style="margin-left:12px" onclick="event.stopPropagation();openMeasure()">Log</button>')+
     '</div>'+
@@ -2818,32 +2883,42 @@ function renderProgress(){
     '</div>';
 }
 function openMetric(k){
-  if(k==='weight'){
-    const w=(DB.get('weight_log')||[]);
-    openSheet('<div class="sheetpad"><h2>Weight</h2>'+weightCard()+
-      (w.length>1?'<div class="metric" style="margin:10px 0"><canvas id="c-wt" style="height:64px"></canvas></div>':'')+
-      '<button class="btn" style="width:100%;margin:10px 0 0" onclick="openMeasure()">Log weight</button></div>');
-    if(w.length>1)setTimeout(()=>{const c=el('c-wt');if(c){c.dataset.h=64;sparkline('c-wt',w.map(r=>r.kg),'#C4C4CC');}},0);
-    return;
+  const B=S.hrvBand,RB=S.rhrBand;
+  let c='';
+  if(k==='hrv')c=trendChart({name:'HRV',unit:'ms',dec:1,cur:S.hrv7,delta:trend28('heart_rate_variability'),better:'up',thr:1,
+    ser:metricSeries('heart_rate_variability',90),band:B,
+    legend:'Dots are single mornings, the line is the 7-day average, the green band is your own normal'+(B?' ('+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0)+' ms)':'')+'.',
+    note:'Single days swing widely and do not follow from the day before. Read the line.'});
+  else if(k==='rhr')c=trendChart({name:'Resting heart rate',unit:'bpm',dec:0,cur:S.rhr7,delta:trend28('resting_heart_rate'),better:'down',thr:1,
+    ser:metricSeries('resting_heart_rate',90),band:RB,
+    legend:'Dots are single days, the line is the 7-day average, the green band is your own normal.',
+    note:'The watch measures this far more precisely than HRV.'});
+  else if(k==='steps'){const si=stepsInfo();c=trendChart({name:'Steps a day',dec:0,fmt:v=>fmtK(v),cur:si.avg,delta:trend28('step_count'),better:'up',thr:300,
+    ser:metricSeries('step_count',90),goal:STEP_GOAL,
+    legend:'Dots are single days, the line is the 7-day average, the dashed line is '+fmtK(STEP_GOAL)+'.',
+    note:(si.stale?'Counted to '+shortDate(si.to)+'. Steps arrive with the weekly file import. ':'')+'More steps one day went with a better HRV the next morning in your own data.'});}
+  else if(k==='weight'){
+    const w=(DB.get('weight_log')||[]),WG=DB.get('weight_goal')||88,lw=w.length?w[w.length-1]:null;
+    const then=lw?w.filter(r=>r.date<=addDays(lw.date,-21)).pop():null;
+    c=trendChart({name:'Weight',unit:'kg',dec:1,cur:lw?lw.kg:0,delta:lw&&then?+(lw.kg-then.kg).toFixed(1):null,deltaLabel:then?'since '+shortDate(then.date):'',better:'down',thr:0.3,
+      ser:w.map(r=>[r.date,r.kg]),raw:true,dots:true,goal:WG,
+      legend:'Each dot is a weigh-in. The dashed line is your goal of '+WG+' kg.',
+      note:lw&&daysBetween(lw.date,TODAY)>14?'Last weighed '+shortDate(lw.date)+'.':''})+
+      '<button class="btn" style="width:auto;margin:6px 12px 0" onclick="openMeasure()">Log weight</button>';
   }
-  const M={
-    hrv:['HRV',S.hrv7,'ms',vals('heart_rate_variability',90),'up',1,S.hrvBand?'Your normal band is '+S.hrvBand[0].toFixed(0)+'\u2013'+S.hrvBand[1].toFixed(0)+' ms over the last 60 days. Single days swing widely and do not follow from the day before. The 7-day average is the number to read.':''],
-    rhr:['Resting HR',S.rhr7,'bpm',vals('resting_heart_rate',90),'down',0,'The watch measures this far more precisely than HRV.'],
-    steps:['Steps a day',stepsAvg(),'',vals('step_count',90),'up',0,'Daily volume is the lever your own data points at: more steps one day, better HRV the next morning.']
-  }[k];
-  if(!M)return;
-  openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+metricCard(M[0],M[1]||0,M[2],M[3],M[4],M[5],M[6])+'</div>');
+  if(c)openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+c+'</div>');
 }
 function openList(k){
-  if(k==='runs')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin-left:16px">Runs</h2>'+runsCard()+'</div>');
-  if(k==='weights')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin-left:16px">Working weights</h2>'+weightsTable(99)+'</div>');
-  const sl=sleepRecords().slice(-90).map(x=>x.totalSleep||0).filter(x=>x>0);
+  if(k==='runs')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin:0 16px 10px">Runs</h2>'+runsCard()+'</div>');
+  if(k==='weights')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin:0 16px 10px">Working weights</h2>'+weightsTable(99)+'</div>');
+  const sl=sleepSeries().filter(e=>e[0]>=addDays(TODAY,-90));
   openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+
-    metricCard('Sleep',mean(sl.slice(-7)),'h',sl,'up',1,'')+
-    metricCard('VO2max',S.vo2||0,'',vals('vo2_max',90),'up',1,'A trailing estimate from outdoor walks and runs. Apple reads it several points low; use it as a trend over months.')+
+    trendChart({name:'Sleep',unit:'h',dec:1,cur:mean(winVals(sl,TODAY,7)),delta:trend28('',sleepSeries()),better:'up',thr:0.3,ser:sl,
+      legend:'Dots are single nights, the line is the 7-day average.'})+
+    trendChart({name:'VO2max',dec:1,cur:S.vo2||0,delta:trend28('vo2_max'),better:'up',thr:0.3,ser:metricSeries('vo2_max',90),raw:true,
+      legend:'Apple\u2019s own trailing estimate from outdoor walks and runs.',note:'It reads several points low; use it as a trend over months.'})+
     (monthsCard()?'<h2 style="margin:18px 16px 10px">Month by month</h2>'+monthsCard():'')+'</div>');
 }
-function toggleStr(){}
 
 function go(v){
   ['today','prog','hist'].forEach(x=>{
