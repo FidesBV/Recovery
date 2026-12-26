@@ -2,196 +2,231 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#0B0B0C">
 <title>Recovery</title>
 <link rel="manifest" id="mf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0A0B; --bg2:#131315; --bg3:#1C1C1F;
-  --line:#232327; --line2:#33333A;
-  --t1:#EDEDF0; --t2:#B4B4BE; --t3:#85858F;
+  --bg:#0B0B0C; --bg2:#151517; --bg3:#1E1E22;
+  --line:#26262B; --line2:#3A3A41;
+  --t1:#F2F2F4; --t2:#C4C4CC; --t3:#A0A0AA;
   --green:#4ADE80; --yellow:#FBBF24; --red:#F87171; --blue:#7DA6F0;
-  --gd:rgba(74,222,128,.09); --yd:rgba(251,191,36,.09); --rd:rgba(248,113,113,.09);
+  --gd:rgba(74,222,128,.10); --yd:rgba(251,191,36,.10); --rd:rgba(248,113,113,.10);
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 body{
-  font-family:'DM Mono',ui-monospace,monospace; background:var(--bg); color:var(--t1);
-  font-size:13px; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  padding-bottom:calc(70px + env(safe-area-inset-bottom));
+  font-family:var(--sans); background:var(--bg); color:var(--t1);
+  font-size:16px; line-height:1.4; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:calc(71px + env(safe-area-inset-bottom));
 }
 button,input,select,textarea{font-family:inherit;color:inherit;font-size:inherit;}
-.wrap{max-width:520px;margin:0 auto;}
-.top{padding:calc(20px + env(safe-area-inset-top)) 20px 6px;display:flex;justify-content:space-between;align-items:flex-end;}
-.date{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);}
-.serif{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em;}
-h1{font-family:'Instrument Serif',serif;font-size:30px;font-weight:400;line-height:1.1;margin-top:5px;}
-.sec{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin:22px 20px 9px;padding-bottom:6px;border-bottom:1px solid var(--line);}
-.card{margin:0 16px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;}
-.muted{color:var(--t3);font-size:11px;line-height:1.6;}
+button{cursor:pointer;}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px;}
+.top{padding-top:calc(10px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;min-height:calc(54px + env(safe-area-inset-top));}
+.date,.mono{font-family:var(--mono);}
+.date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);}
+.serif{font-family:var(--serif);font-weight:400;}
+h1{font-family:var(--serif);font-size:54px;font-weight:400;line-height:1;margin:6px 0 16px;letter-spacing:-.01em;}
+h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
+.sec{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin:26px 0 8px;}
+.lead{font-size:17px;line-height:1.4;color:#E4E4E8;margin:-6px 0 18px;}
+.card{margin:0 0 10px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;}
+.muted{color:var(--t2);font-size:14px;line-height:1.5;}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.hero-unit{font-family:var(--sans);font-size:15px;color:var(--t2);margin-left:4px;}
+.lnk{background:none;border:none;color:var(--t2);font-size:15px;padding:12px 0;min-height:44px;}
 
-.hero-unit{font-size:12px;color:var(--t3);margin-left:4px;}
-.lnk{background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;padding:7px 0;}
-.ready{font-family:'Instrument Serif',serif;font-size:42px;line-height:.95;letter-spacing:-.02em;}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 20px 0;padding-top:6px;border-top:1px solid var(--line);}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px 12px;}
-.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);}
+/* status pill */
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line2);background:transparent;color:var(--t1);font-size:15px;font-weight:500;}
+.pill i{width:10px;height:10px;border-radius:50%;border:2px solid var(--t3);}
+.pill.green{border-color:#1F5234;background:#0E1B13;}
+.pill.green i{background:var(--green);border:none;}
+.pill.amber{border-color:#5C4712;background:#1C1708;}
+.pill.amber i{background:var(--yellow);border:none;border-radius:2px;}
+.pill.red{border-color:#5E2626;background:#1F1010;}
+.pill.red i{background:var(--red);border:none;border-radius:0;transform:rotate(45deg);}
 
-/* verdict */
-.verdict{margin:0 16px 10px;border-radius:14px;padding:15px 16px;border:1px solid;}
-.v-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
-.v-title{font-size:13px;}
-.v-meta{font-size:10px;color:var(--t3);}
-.v-why{font-size:11px;color:var(--t3);line-height:1.6;margin-bottom:11px;}
-.v-plan{border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--t2);}
-.v-plan div{display:flex;gap:10px;padding:3px 0;}
-.v-plan u{text-decoration:none;color:var(--t3);width:78px;flex-shrink:0;font-size:11px;}
+/* the one panel */
+.panel{border-radius:24px;background:var(--bg2);padding:20px;}
+.panel.go{background:#101D15;}
+.big2{display:flex;gap:28px;align-items:flex-end;margin-bottom:14px;}
+.big2 b{display:block;font-family:var(--serif);font-weight:400;font-size:56px;line-height:.95;white-space:nowrap;}
+.big2 span{display:block;font-size:15px;color:var(--t2);margin-top:6px;}
+.p1{font-size:17px;line-height:1.4;}
+.p2{font-size:15px;line-height:1.45;color:var(--t2);margin-top:10px;}
+.cta{display:block;width:100%;min-height:56px;border-radius:16px;border:none;background:var(--green);color:#06210F;font-size:17px;font-weight:600;margin-top:16px;}
+.cta:active,.alt:active,.btn:active,.rowbtn:active{transform:scale(.99);}
+.alt{min-height:56px;border-radius:16px;border:1px solid var(--line2);background:transparent;color:#E4E4E8;font-size:15px;padding:0 6px;margin-top:16px;white-space:nowrap;}
+.two{display:flex;gap:10px;}
+.two .cta{flex:1.6;}
+.two .alt{flex:1;}
+.phead{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--t2);}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #2A2A2F;margin-top:12px;padding-top:12px;}
+.ln{font-size:17px;}
+.ls{font-size:14px;color:var(--t2);margin-top:2px;line-height:1.4;}
+.lv{font-family:var(--serif);font-size:30px;white-space:nowrap;line-height:1.1;}
+.okc{width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rowbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:12px;padding:8px 18px;border-radius:16px;border:1px solid var(--line2);background:transparent;color:#E4E4E8;font-size:16px;text-align:left;}
+.rowbtn b{color:var(--yellow);font-weight:500;flex-shrink:0;}
+.rowbtn small{display:block;font-size:14px;color:var(--t2);margin-top:1px;}
+.rowbtn.flat{border:none;border-top:1px solid var(--line);border-radius:0;margin:0;padding:8px 0;font-size:17px;}
+.rowbtn.flat b{color:var(--t3);font-size:20px;}
+.tlink{display:block;width:100%;min-height:48px;background:none;border:none;color:var(--t2);font-size:15px;text-align:center;padding:0 4px;}
+.tlink.on{color:var(--yellow);}
+.tlinks{display:flex;gap:4px;margin-top:4px;}
+.tlinks .tlink{flex:1;}
 
-/* notices */
-.note{margin:0 16px 10px;border-radius:12px;padding:12px 15px;font-size:12px;line-height:1.6;border:1px solid;}
-.note b{display:block;font-weight:400;margin-bottom:3px;}
+/* today fills the screen; the week sits at the bottom */
+#s-today .wrap{min-height:calc(100vh - 71px - env(safe-area-inset-bottom));display:flex;flex-direction:column;}
+#t-body{flex:1;display:flex;flex-direction:column;}
+.wfoot{margin-top:auto;padding:10px 0 14px;}
+.wstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
+.wcell{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.wcell u{text-decoration:none;font-family:var(--mono);font-size:13px;color:var(--t3);}
+.wcell span{font-size:13px;color:var(--t2);}
+.wcell.now u,.wcell.now span{color:var(--t1);}
+.wcell.now span{font-weight:600;}
+.wcell.dim span{color:var(--t3);}
+.wcell.eased span{color:var(--yellow);}
+.wc,.wi{width:36px;height:36px;border-radius:50%;border:2px solid #5A5A63;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wc.done,.wi.done{background:var(--green);border:none;}
+.wc.now,.wi.now{border-color:var(--t1);}
+.wc.now i,.wi.now i{width:10px;height:10px;border-radius:50%;background:var(--t1);}
+.wc.dash,.wi.dash{border-style:dashed;}
+.wc.eased,.wi.eased{border-color:var(--yellow);border-radius:10px;}
+.wsum{margin-top:12px;text-align:center;font-size:15px;color:var(--t2);}
 
-/* exercise */
-.ex{border-bottom:1px solid var(--line);padding:13px 0;}
-.ex:last-child{border-bottom:none;}
-.ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
-.ex-name{font-size:14px;}
-.ex-target{font-size:11px;color:var(--t3);white-space:nowrap;}
-.ex-note{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.5;}
-.ex-hint{font-size:11px;color:var(--green);margin-top:5px;}
-.sets{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;}
-.set{flex:1;min-width:52px;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;font-size:12px;color:var(--t2);cursor:pointer;transition:.15s;}
-.set.done{background:var(--gd);border-color:rgba(74,222,128,.3);color:var(--green);}
-
-/* buttons */
-.btn{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:15px;border-radius:12px;border:1px solid var(--line2);background:var(--bg3);color:var(--t1);font-size:12px;letter-spacing:.05em;cursor:pointer;text-align:center;}
-.btn-go{background:var(--gd);border-color:rgba(74,222,128,.35);color:var(--green);}
-.btn-quiet{background:transparent;color:var(--t3);font-size:12px;padding:12px;}
-.btn:active{transform:scale(.99);}
-
-/* modes */
-.modes{display:flex;gap:6px;margin-bottom:13px;}
-.modes button{flex:1;padding:9px 4px;border-radius:8px;font-size:11px;cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--t2);}
-.modes button.on{background:var(--bg3);border-color:var(--line2);color:var(--t1);}
-.modes button:disabled{opacity:.4;}
-
-/* timer */
-.clock{font-family:'Instrument Serif',serif;font-size:44px;text-align:center;letter-spacing:.02em;margin:6px 0 2px;}
+/* week screen */
+.wrows{display:flex;flex-direction:column;}
+.wrow{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 10px;border-top:1px solid var(--line);}
+.wrow:first-child{border-top:none;}
+.wrow.now{border-radius:16px;background:#101D15;border-top-color:transparent;min-height:60px;}
+.wrow.now+.wrow{border-top-color:transparent;}
+.wi{width:26px;height:26px;}
+.wi svg{width:14px;height:14px;}
+.wi.now i{width:8px;height:8px;}
+.wi.eased{border-radius:7px;}
+.wd{width:60px;font-family:var(--mono);font-size:14px;color:var(--t2);}
+.wk{flex:1;font-size:17px;}
+.wr{font-size:15px;color:var(--t2);text-align:right;}
+.wrow.now .wk{font-weight:600;}
+.wrow.now .wd,.wrow.now .wr{color:var(--t1);}
+.wrow.dim .wd,.wrow.dim .wk,.wrow.dim .wr{color:var(--t3);}
+.wrow.eased .wr{color:var(--yellow);}
+.erow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;font-size:15px;border-top:1px solid var(--line);}
+.erow:first-child{border-top:none;}
+.erow .mono{font-size:14px;color:var(--t2);}
 
 /* progress */
-.metric{margin:0 16px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;}
-.m-top{display:flex;justify-content:space-between;align-items:flex-start;}
-.m-name{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);}
-.m-val{font-family:'Instrument Serif',serif;font-size:28px;line-height:1.1;margin-top:3px;}
-.m-delta{font-size:12px;text-align:right;}
-.m-since{font-size:10px;color:var(--t3);}
-canvas{width:100%;display:block;}
-.tabs{display:flex;gap:6px;margin:0 16px 12px;}
-.tabs button{flex:1;padding:9px;border-radius:9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:1px solid var(--line);color:var(--t3);cursor:pointer;}
-.tabs button.on{background:var(--bg3);border-color:var(--line2);color:var(--t1);}
+.hero{display:flex;align-items:baseline;gap:12px;margin-top:6px;}
+.hero h1{font-size:88px;line-height:.95;margin:0;}
+.hl{font-size:17px;font-weight:500;}
+.hs{font-size:15px;color:var(--t2);margin-top:2px;}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--t3);margin-top:8px;}
+.prows{margin-top:18px;}
+.prow{display:flex;align-items:center;min-height:62px;border-top:1px solid var(--line);cursor:pointer;}
+.pv{font-family:var(--serif);font-size:32px;}
 
-/* settings rows */
+/* older parts, same bones, larger type */
+.note{margin:0 0 10px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;border:1px solid;}
+.note b{display:block;font-weight:500;margin-bottom:3px;}
+.ex{border-bottom:1px solid var(--line);padding:15px 0;}
+.ex:last-child{border-bottom:none;}
+.ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.ex-name{font-size:17px;}
+.ex-target{font-size:14px;color:var(--t2);white-space:nowrap;text-align:right;}
+.ex-note{font-size:14px;color:var(--t2);margin-top:4px;line-height:1.45;}
+.ex-hint{font-size:14px;color:var(--green);margin-top:5px;}
+.sets{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.set{flex:1;min-width:64px;min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:15px;color:var(--t2);cursor:pointer;}
+.set.done{background:var(--gd);border-color:rgba(74,222,128,.35);color:var(--green);}
+.btn{display:block;width:100%;margin:0 0 10px;padding:16px;border-radius:14px;border:1px solid var(--line2);background:var(--bg3);color:var(--t1);font-size:16px;text-align:center;}
+.btn-go{background:var(--gd);border-color:rgba(74,222,128,.4);color:var(--green);}
+.btn-quiet{background:transparent;color:var(--t2);}
+.modes{display:flex;gap:6px;margin-bottom:13px;}
+.modes button{flex:1;min-height:44px;padding:9px 4px;border-radius:10px;font-size:15px;background:transparent;border:1px solid var(--line);color:var(--t2);}
+.modes button.on{background:var(--bg3);border-color:var(--line2);color:var(--t1);}
+.modes button:disabled{opacity:.4;}
+.clock{font-family:var(--serif);font-size:48px;text-align:center;margin:6px 0 2px;}
+.metric{margin:0 12px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;}
+.m-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.m-name{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);}
+.m-val{font-family:var(--serif);font-size:38px;line-height:1.1;margin-top:3px;}
+.m-delta{font-size:16px;text-align:right;}
+.m-since{font-size:13px;color:var(--t3);}
+canvas{width:100%;display:block;}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
 .srow:last-child{border-bottom:none;}
-.s-l{font-size:12px;}
-.s-s{font-size:11px;color:var(--t3);margin-top:3px;line-height:1.5;}
-.sw{width:42px;height:24px;border-radius:12px;background:var(--line2);position:relative;flex-shrink:0;cursor:pointer;transition:.2s;}
-.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--t1);transition:.2s;}
-.sw.on{background:var(--green);}
-.sw.on::after{transform:translateX(18px);}
+.s-l{font-size:16px;}
+.s-s{font-size:14px;color:var(--t2);margin-top:3px;line-height:1.45;}
 .step{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.step div{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);background:var(--bg3);}
-.step b{font-family:'Instrument Serif',serif;font-size:17px;font-weight:400;min-width:14px;text-align:center;}
-input[type=number],input[type=text]{background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--t1);outline:none;width:100%;text-align:center;}
-input:focus{border-color:var(--line2);}
+.step div{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t1);background:var(--bg3);font-size:16px;}
+.step b{font-family:var(--serif);font-size:22px;font-weight:400;min-width:24px;text-align:center;}
+input[type=number],input[type=text],textarea{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--t1);outline:none;width:100%;font-size:16px;}
+input[type=number],input[type=text]{text-align:center;}
+input:focus,textarea:focus{border-color:var(--line2);}
 .inline{display:flex;gap:8px;}
-.inline button{background:var(--bg3);border:1px solid var(--line2);border-radius:9px;padding:0 18px;color:var(--t1);cursor:pointer;font-size:12px;}
-
-/* history */
-.hcard{margin:0 16px 8px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;}
-.hgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-.hgrid2{display:grid;grid-template-columns:50px repeat(7,1fr);gap:4px;align-items:center;}
-.hgrid2 i{aspect-ratio:1;border-radius:3px;background:var(--bg3);}
-.hgrid2 i.s{background:var(--green);opacity:.75;}
-.hgrid2 i.a{background:var(--blue);opacity:.75;}
-.hgrid2 i.r{background:var(--line2);}
-.hgrid2 i.t{box-shadow:inset 0 0 0 1px var(--t2);}
-.hgrid2 u{text-decoration:none;font-size:10px;color:var(--t3);letter-spacing:.04em;text-align:right;padding-right:2px;}
-.hgrid2 em{font-style:normal;font-size:10px;color:var(--t3);text-align:center;letter-spacing:.06em;}
-/* The week, as one glyph per day: what happened and how much of it. */
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 16px 0;}
-.wk>div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;
-  padding:7px 3px 6px;text-align:center;}
-.wk>div.now{border-color:var(--line2);background:var(--bg3);}
-.wk>div.fut{opacity:.38;}
-.wk u{text-decoration:none;display:block;font-size:10px;letter-spacing:.08em;color:var(--t3);}
-.wk b{display:block;font-family:'Instrument Serif',serif;font-size:15px;font-weight:400;
-  line-height:1.3;color:var(--t2);}
-.wk>div.now b{color:var(--t1);}
-.wk .trk{height:7px;margin-top:4px;background:rgba(255,255,255,.04);border-radius:3px;
-  display:flex;align-items:flex-end;overflow:hidden;}
-.wk>div.now .trk{background:rgba(255,255,255,.06);}
-.wk .fil{width:100%;border-radius:3px;min-height:2px;}
-.wk-sum{margin:7px 16px 12px;display:flex;justify-content:space-between;align-items:baseline;}
-.chips{display:flex;flex-wrap:wrap;gap:6px;}
-.chips button{padding:8px 11px;border-radius:20px;border:1px solid var(--line);background:transparent;
-  color:var(--t3);font-size:12px;font-family:inherit;cursor:pointer;}
-.chips button.on{border-color:var(--line2);background:var(--bg3);color:var(--t1);}
-.chips button.warn.on{border-color:rgba(251,191,36,.4);background:var(--yd);color:var(--yellow);}
-#feel-note{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:9px;
-  padding:10px;color:var(--t1);font-size:12px;font-family:inherit;resize:none;margin-top:9px;}
-.hgrid i{aspect-ratio:1;border-radius:3px;background:var(--bg3);}
-.hgrid i.s{background:var(--green);opacity:.75;}
-.hgrid i.a{background:var(--blue);opacity:.75;}
-.hgrid i.r{background:var(--line2);}
-.hgrid i.t{outline:1px solid var(--t2);outline-offset:1px;}
+.inline button{background:var(--bg3);border:1px solid var(--line2);border-radius:12px;padding:0 18px;color:var(--t1);font-size:16px;min-height:48px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chips button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line2);background:transparent;color:var(--t2);font-size:15px;}
+.chips button.on{background:var(--bg3);color:var(--t1);border-color:var(--t2);}
+.chips button.warn.on{border-color:rgba(251,191,36,.5);background:var(--yd);color:var(--yellow);}
+#feel-note{resize:none;margin-top:12px;text-align:left;}
+.seg{display:flex;gap:6px;flex:1;}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--t2);font-size:15px;}
+.seg button.on{background:var(--bg3);border-color:var(--t2);color:var(--t1);font-weight:500;}
+.sheetpad{padding:8px 20px 20px;}
 
 /* nav + sheet */
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:50;}
-nav button{flex:1;background:none;border:none;padding:13px 0 14px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);cursor:pointer;}
-nav button.on{color:var(--t1);}
-nav b{display:block;font-size:15px;margin-bottom:3px;font-weight:400;}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,11,12,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(10px + env(safe-area-inset-bottom));z-index:50;}
+nav button{flex:1;min-height:52px;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;color:var(--t3);}
+nav button.on{color:var(--t1);font-weight:500;}
+nav svg{width:22px;height:22px;}
 #guide,#breath{position:fixed;inset:0;background:var(--bg);z-index:180;display:none;flex-direction:column;
   padding:calc(12px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));}
 #guide.on,#breath.on{display:flex;}
-.x{background:none;border:none;color:var(--t3);font-size:18px;cursor:pointer;padding:6px 2px;}
+.x{background:none;border:none;color:var(--t2);font-size:22px;min-width:44px;min-height:44px;}
 #br-dot{width:190px;height:190px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);margin:0 auto 22px;transform:scale(.55);}
 .g-top{display:flex;justify-content:space-between;align-items:center;padding:6px 0 10px;}
-.g-step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);}
+.g-step{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);}
 .g-bar{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-bottom:6px;}
 .g-bar div{height:100%;background:var(--green);width:0;transition:width .3s;}
 .g-mid{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;}
-.g-phase{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);}
+.g-phase{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);}
 .g-phase.rest{color:var(--yellow);}
-.g-name{font-family:'Instrument Serif',serif;font-size:34px;line-height:1.15;margin:10px 0 8px;}
-.g-note{font-size:13px;color:var(--t2);line-height:1.6;max-width:330px;margin:0 auto;}
-.g-target{font-size:15px;color:var(--t1);margin-top:14px;}
+.g-name{font-family:var(--serif);font-size:38px;line-height:1.15;margin:10px 0 8px;}
+.g-note{font-size:16px;color:var(--t2);line-height:1.5;max-width:330px;margin:0 auto;}
+.g-target{font-size:17px;color:var(--t1);margin-top:14px;}
 .g-adj{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
-.g-field{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:136px;}
-.g-field .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:5px;}
+.g-field{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:144px;}
+.g-field .l{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:5px;}
 .g-field .c{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.g-field button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--bg3);color:var(--t2);font-size:17px;cursor:pointer;}
-.g-field b{font-family:'Instrument Serif',serif;font-size:30px;font-weight:400;min-width:56px;}
-.g-clock{font-family:'Instrument Serif',serif;font-size:76px;line-height:1;margin-top:14px;letter-spacing:-.02em;}
+.g-field button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg3);color:var(--t1);font-size:20px;}
+.g-field b{font-family:var(--serif);font-size:32px;font-weight:400;min-width:48px;}
+.g-clock{font-family:var(--serif);font-size:80px;line-height:1;margin-top:14px;}
 .g-btns{display:flex;flex-direction:column;gap:8px;}
-.g-main{width:100%;padding:22px;border-radius:14px;border:1px solid rgba(74,222,128,.35);background:var(--gd);
-  color:var(--green);font-size:15px;letter-spacing:.05em;cursor:pointer;}
-.g-sub{flex:1;padding:14px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--t3);font-size:12px;cursor:pointer;}
+.g-main{width:100%;min-height:64px;padding:18px;border-radius:16px;border:none;background:var(--green);color:#06210F;font-size:18px;font-weight:600;}
+.g-sub{flex:1;min-height:52px;padding:14px;border-radius:14px;border:1px solid var(--line2);background:transparent;color:var(--t2);font-size:15px;}
 #sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;opacity:0;pointer-events:none;transition:.25s;}
 #sheet-bg.on{opacity:1;pointer-events:auto;}
-#sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;background:var(--bg);border-radius:20px 20px 0 0;border-top:1px solid var(--line2);z-index:160;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;max-width:520px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;background:var(--bg);border-radius:24px 24px 0 0;border-top:1px solid var(--line2);z-index:160;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;max-width:520px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom));}
 #sheet.on{transform:translateY(0);}
-.grip{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:10px auto 4px;}
+#sheet .card{margin-left:0;margin-right:0;}
+.grip{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:10px auto 6px;}
 .screen{display:none;}
 .screen.on{display:block;}
-.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--bg3);border:1px solid var(--line2);color:var(--t1);padding:11px 20px;border-radius:24px;font-size:12px;z-index:200;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;}
+.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:var(--bg3);border:1px solid var(--line2);color:var(--t1);padding:12px 20px;border-radius:24px;font-size:15px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
@@ -199,32 +234,27 @@ nav b{display:block;font-size:15px;margin-bottom:3px;font-weight:400;}
 <body>
 
 <div class="screen on" id="s-today"><div class="wrap">
-  <div class="top"><div><div class="date" id="t-date">—</div><h1 id="t-hello">Today</h1></div></div>
-  <div style="height:10px"></div>
-  <div id="t-fresh"></div>
-  <div id="t-verdict"></div>
-  <div id="t-notices"></div>
-  <div id="t-work"></div>
-  <div id="t-week"></div>
-  <div id="t-foot"></div>
-</div></div>
-
-<div class="screen" id="s-prog"><div class="wrap">
-  <div class="top"><div><div class="date">Progress</div><h1>Direction</h1></div></div>
-  <div style="height:10px"></div>
-  <div id="p-body"></div>
+  <div class="top"><div class="date" id="t-date">—</div><div id="t-pill"></div></div>
+  <h1 id="t-hello">Today</h1>
+  <div id="t-body"></div>
 </div></div>
 
 <div class="screen" id="s-hist"><div class="wrap">
-  <div class="top"><div><div class="date">History</div><h1>What you did</h1></div></div>
+  <div class="top"><div class="date" id="w-range">—</div><button class="pill" onclick="openSchedule()">Change days</button></div>
+  <h1>This week</h1>
   <div id="h-body"></div>
 </div></div>
 
+<div class="screen" id="s-prog"><div class="wrap">
+  <div class="top"><div class="date">Progress</div></div>
+  <div id="p-body"></div>
+</div></div>
+
 <nav>
-  <button class="on" id="n-today" onclick="go('today')"><b>◎</b>Today</button>
-  <button id="n-prog" onclick="go('prog')"><b>◠</b>Progress</button>
-  <button id="n-hist" onclick="go('hist')"><b>≡</b>History</button>
-  <button id="n-set" onclick="openSettings()"><b>⚙</b>Settings</button>
+  <button class="on" id="n-today" onclick="go('today')"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2"/></svg>Today</button>
+  <button id="n-hist" onclick="go('hist')"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg>Week</button>
+  <button id="n-prog" onclick="go('prog')"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 15l4-5 3 3 6-8"/></svg>Progress</button>
+  <button id="n-set" onclick="openSettings()"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>More</button>
 </nav>
 
 <div id="guide">
@@ -330,12 +360,6 @@ function sleepRecords(){const m=HM();
 function sessions(){return (DB.get('session_log')||[]).filter(s=>s&&s.date);}
 const STR_TYPES=['push','pull','legs','A','B'];   // the first three are sessions logged before the A/B program
 function realSessions(){return sessions().filter(s=>!s.skipped&&STR_TYPES.includes(s.type));}
-function consecutiveTraining(){
-  const done=new Set(realSessions().map(s=>s.date));
-  let n=0,k=addDays(TODAY,-1);
-  for(let i=0;i<7;i++){if(done.has(k)){n++;k=addDays(k,-1);}else break;}
-  return n;
-}
 /* ═══ 6. CORE LEVEL — independent of HRV ═══ */
 const CORE_LEVELS={
   1:{sets:3,secs:25,reps:10,steps:30,label:'Foundation'},
@@ -355,20 +379,6 @@ function coreLevel(){
 /* A deload follows four trained weeks in a row, counted from the log.
    It used to follow the calendar from the first session ever logged, and
    in November it landed on the first week back after six weeks off. */
-function weekStartOf(k){const d=new Date(k);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);}
-function deloadWeek(){
-  const dates=realSessions().map(s=>s.date).sort();
-  if(!dates.length)return false;
-  const ws=weekStart();
-  let wk=weekStartOf(dates[0]),c=0;
-  for(let i=0;i<400&&wk<ws;i++){
-    const end=addDays(wk,6);
-    const n=dates.filter(d=>d>=wk&&d<=end).length;
-    if(!n)c=0; else if(c>=4)c=0; else c++;
-    wk=addDays(wk,7);
-  }
-  return c>=4;
-}
 
 /* ═══ 8. DERIVED STATE ═══ */
 let S={};
@@ -388,29 +398,9 @@ function bandStats(arr,log){
 function zOf(val,st){if(!st||!val)return null;return ((st.log?Math.log(val):val)-st.m)/st.sd;}
 function bandOf(st){if(!st)return null;const lo=st.m-0.5*st.sd,hi=st.m+0.5*st.sd;return st.log?[Math.exp(lo),Math.exp(hi)]:[lo,hi];}
 /* inside the band ~0.75-0.85; a little more above it; falls away below */
-function normalScore(z){
-  if(z===null||z===undefined||isNaN(z))return null;
-  if(z>=0.5)return Math.min(1,0.85+0.15*(z-0.5));
-  if(z>=-0.5)return 0.75+0.1*(z+0.5);
-  return Math.max(0,0.75-0.375*(-0.5-z));
-}
 function sleepSeries(){
   return sleepRecords().map(r=>[(r.date||'').slice(0,10),r.totalSleep||0]).filter(e=>e[0]&&e[1]>0)
     .sort((a,b)=>a[0].localeCompare(b[0]));
-}
-function dayVal(ser,d){
-  const m=ser.filter(e=>e[0]<=d&&e[0]>=addDays(d,-1));
-  return m.length?m[m.length-1][1]:0;
-}
-function blendZ(today,avg7,st,invert,wt){
-  if(!st)return null;
-  const zt=today?zOf(today,st):null;
-  // a 7-day mean varies about half as much as a single day, so scale it
-  const za=avg7?((st.log?Math.log(avg7):avg7)-st.m)/(st.sd/2):null;
-  const w=wt||0.6;
-  let z=zt!==null&&za!==null?w*zt+(1-w)*za:(zt!==null?zt:za);
-  if(z===null)return null;
-  return invert?-z:z;
 }
 /* One number for "how recovered am I today", built only from what the
    night measured: HRV 50, night breathing 20, resting HR 15, sleep 15,
@@ -419,27 +409,6 @@ function blendZ(today,avg7,st,invert,wt){
    other way: the watch takes a handful of samples a night, and his
    morning figure has landed 12 to 18 ms away from the day's final value.
    Resting HR is the last complete day, never a day still in progress. */
-function recoveryOn(d,src){
-  const H=src.hrv,R=src.rhr,B=src.resp,Z=src.sleep;
-  const hb=bandStats(winVals(H,d,60),true), rb=bandStats(winVals(R,d,60)),
-        bb=bandStats(winVals(B,d,60)), sb=bandStats(winVals(Z,d,60));
-  const h7=mean(winVals(H,d,7)), r7=mean(winVals(R,d,7)), b7=mean(winVals(B,d,7)), s7=mean(winVals(Z,d,7));
-  const h1=dayVal(H,d), r1=dayVal(R,d), b1=dayVal(B,d), s1=dayVal(Z,d);
-  let zs=blendZ(s1,s7,sb,false);
-  if(s1&&s1<6)zs=Math.min(zs===null?-1:zs,-1.2);         // a short night is short, whatever your normal is
-  const parts=[
-    ['HRV',normalScore(blendZ(h1,h7,hb,false,0.4)),50],
-    ['Night breathing',normalScore(blendZ(b1,b7,bb,true)),20],
-    ['Resting HR',normalScore(blendZ(r1,r7,rb,true)),15],
-    ['Sleep',normalScore(zs),15]
-  ];
-  const have=parts.filter(p=>p[1]!==null);
-  if(!have.length||parts[0][1]===null)return null;
-  const wsum=have.reduce((a,p)=>a+p[2],0);
-  const total=Math.round(have.reduce((a,p)=>a+p[1]*p[2],0)/wsum*100);
-  return {total,parts:parts.map(p=>[p[0],p[1]===null?null:p[1]*p[2],p[2]]),
-    hrv7:h7,hrvBand:bandOf(hb),hrvStats:hb,rhr7:r7,rhrBand:bandOf(rb)};
-}
 /* The number and the day's call read the same signals. Every rule that
    stops the day also holds the number down, and says which rule did it,
    so a rest or back-off call can never sit next to a high number. A
@@ -447,40 +416,7 @@ function recoveryOn(d,src){
 /* His own rule for a run or any hard block: HRV under 31, or a night
    under six hours, means walk instead. On 14 November the same pace cost
    twenty beats more on a morning like that. */
-function lowMorning(){
-  if(S.hrvIsToday&&S.hrv&&S.hrv<31)return 'HRV '+Math.round(S.hrv)+' ms this morning \u2014 under 31, so a walk instead of a run';
-  if(S.totalSleep&&S.totalSleep<6)return S.totalSleep.toFixed(1)+' h of sleep \u2014 under six, so a walk instead of a run';
-  return '';
-}
-function readiness(){
-  const r=S.rec;
-  // no reading from this morning, no number: yesterday's is not today's
-  if(!r||!S.hrvIsToday)return null;
-  let total=r.total;const caps=[];
-  const cap=(n,why)=>{if(total>n){total=n;caps.push(why);}};
-  const objective=(S.tempDev>0.3)||(S.resp&&S.resp.daysHigh>=1)||(S.hrvBand&&S.hrv&&S.hrv<S.hrvBand[0]);
-  if(S.tempDev>0.5)cap(40,'wrist temperature +'+S.tempDev.toFixed(2)+'°C over your baseline');
-  if(S.hrv&&S.hrv<25)cap(40,'HRV under your floor of 25 ms');
-  if(feelHas('ill')&&objective)cap(45,'you feel something coming on and a number agrees');
-  if(S.stress)cap(50,'night breathing and HRV are both off');
-  if(S.hrv&&S.hrv<31)cap(69,'HRV under 31 this morning');
-  if(S.totalSleep&&S.totalSleep<6)cap(69,'under six hours of sleep');
-  if(S.tempDev>0.3&&S.tempDev<=0.5)cap(69,'wrist temperature slightly up');
-  return {total,raw:r.total,parts:r.parts,caps};
-}
-function recSources(days){
-  return {hrv:hrvSeries(days),rhr:metricSeries('resting_heart_rate',days),
-    resp:metricSeries('respiratory_rate',days),sleep:sleepSeries()};
-}
 /* How many mornings in a row today's reading sat below the band. */
-function belowBandStreak(src,band){
-  if(!band)return 0;
-  const byDate=Object.fromEntries(src.hrv);
-  let n=0,d=TODAY;
-  if(!byDate[d])d=addDays(d,-1);
-  for(let i=0;i<14;i++){const v=byDate[d];if(v&&v<band[0]){n++;d=addDays(d,-1);}else break;}
-  return n;
-}
 
 /* Days in a row with real activity \u2014 not just logged strength sessions.
    A week of 60-90 active minutes is load, whatever you call it. */
@@ -520,16 +456,6 @@ function loadSource(){
 }
 /* v12: days in a row count training days only. Counting every day with
    40 active minutes turned his evening walks into a load warning. */
-function activeDays(){
-  const tr=new Set(realSessions().map(x=>x.date).concat(aeroLog().map(a=>a.date)));
-  let d=TODAY;
-  if(!tr.has(d))d=addDays(d,-1);
-  let n=0;
-  for(let i=0;i<21;i++){
-    if(tr.has(d)){n++;d=addDays(d,-1);}else break;
-  }
-  return n;
-}
 /* Breathing rate at night is the earliest systemic-stress signal there is.
    It left the score, but it belongs in the daily call. */
 /* A single raised signal has to be clear before it changes the day:
@@ -548,30 +474,10 @@ function respState(){
   return {band:b,today:last4.length?last4[last4.length-1]:0,peak,daysHigh:hi,n:last4.length};
 }
 /* This week's active minutes against your own four-week average. */
-function loadRatio(){
-  const L=loadSource();
-  if(!L.ser.length)return null;
-  const wk=mean(winVals(L.ser,TODAY,7)), base=mean(winVals(L.ser,TODAY,28));
-  if(!wk||!base)return null;
-  return +(wk/base).toFixed(2);
-}
 /* Night breathing and HRV are different measurements of the same thing.
    When both say back off, that is not noise and it outranks a calendar.
    October 2026: breathing sat over the band from the 2nd and HRV went
    under it on the 9th, and the app still read out "planned deload". */
-function stressFlag(){
-  const r=S.resp,B=S.hrvBand;
-  if(!r||!B||!r.n)return null;
-  if(r.daysHigh<2)return null;
-  const trendLow=!!(S.hrv7&&S.hrv7<B[0]);
-  const streakLow=S.belowStreak>=2;
-  if(!trendLow&&!streakLow)return null;
-  // name the reading that actually fired, not whichever one is handy
-  const hrvNote=trendLow
-    ? '7-day HRV '+S.hrv7.toFixed(1)+' ms, under your band of '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0)
-    : 'HRV under your band of '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0)+' for '+S.belowStreak+' mornings running';
-  return {peak:r.peak,nights:r.daysHigh,of:r.n,band:r.band,hrvNote};
-}
 /* ═══ ONE CALL A DAY ═══
    Three subsystems used to issue orders independently: the verdict set an
    intensity dial, the notices warned, and the strength and aerobic cards
@@ -583,92 +489,6 @@ function stressFlag(){
    it names what is deliberately NOT happening, because that is half the
    instruction. */
 /* Echo his own words back, so a quieter day never looks arbitrary. */
-function feelWhy(){
-  const f=feelOf().chips, out=[];
-  const say={sleep:'You said you slept badly',flat:'You said you have no energy',
-    legs:'You said your legs are heavy',feet:'You said your feet are sore',
-    ill:'You said something may be coming on',tense:'You said you feel tense'};
-  ['ill','sleep','flat','legs','feet'].forEach(k=>{if(f.indexOf(k)>=0&&out.length<2)out.push(say[k]);});
-  return out;
-}
-function dayPlan(){
-  const v=S.verdict, k=v.k;
-  const gap=(function(){const l=realSessions().map(x=>x.date).sort().pop();
-    return l?daysBetween(l,TODAY):999;})();
-  const aerLeft=AERO_TARGET-aeroThisWeek().length;
-  const cap=v.plan.cap;
-  const off=[];
-
-  // 1. A day the body has vetoed. Nothing is negotiable here.
-  if(k==='rest'&&!v.soft)
-    return {do:'rest',title:'Rest today',sub:'Walking only, easy',
-      why:v.why,off:['No strength session','No aerobic block'],cap:cap};
-  if(k==='backoff')
-    return {do:'rest',title:'Back off today',sub:'Walking only, easy',
-      why:v.why,off:['No strength session','No aerobic block until both signals settle'],cap:cap};
-  if(k==='stale')
-    return {do:'easy',title:'Import your health data',sub:'The app cannot call the day on an old reading',
-      why:v.why,off:['No intervals while flying blind'],cap:cap};
-
-  // One action a day: once it is logged, the day is done.
-  const sDone=strengthDoneToday(), aDone=aeroLog().some(e=>e.date===TODAY);
-  if(sDone||aDone)
-    return {do:'done',title:'Done for today',
-      sub:(sDone&&aDone?'Strength and an aerobic block':sDone?'Strength session':'Aerobic block')+' logged · walking is all that is left',
-      why:v.why,off:[sDone&&aDone?'Nothing more today':sDone?'No aerobic block on top of a lift':'No strength session on top of a block'],cap:cap};
-
-  // 2. Breathing up means intensity out — cardio, not a moderate lift.
-  const noIntensity=(k==='ease'||k==='deload')||(S.resp&&S.resp.daysHigh>=RESP_NIGHTS)||
-    feelHas('ill')||feelHas('sleep')||feelHas('flat');
-  // 3. Strength decays on a clock; aerobic does not. The longer gap wins.
-  const lowAm=lowMorning();
-  // v12: two strength sessions a week come before the third aerobic block
-  const strWeek=realSessions().filter(x=>x.date>=weekStart()).length;
-  const wantStrength=k!=='rest'&&(gap>=7||(gap>=3&&strWeek<2&&!lowAm));
-  const wantAero=aerLeft>0&&!aeroYesterday()&&!noIntensity&&!lowAm;
-
-  if(wantStrength){
-    const soft=noIntensity||k==='deload'||feelHas('legs');
-    off.push((S.resp&&S.resp.daysHigh>=RESP_NIGHTS)?'No aerobic block — night breathing is up, so intensity comes out first'
-      :noIntensity?'No aerobic block — keep the intensity down today'
-      :aerLeft<=0?'Aerobic blocks already done this week':'Aerobic block tomorrow, not today');
-    if(noIntensity)off.push('No intervals, nothing above '+cap);
-    if(feelHas('feet'))off.push('No running or rope — you flagged sore feet');
-    if(feelHas('legs'))off.push('Legs stay light — you flagged heavy legs');
-    return {do:'strength',
-      title:gap>=14?'Lift today':'Strength today',
-      sub:soft?'Two sets per exercise instead of three, same weights':'Session as planned',
-      why:[gap>=999?'No strength session logged yet':gap>=14?gap+' days since your last lift — the biggest gap you have':
-            gap+' days since your last lift'].concat(gap<7?['Two strength sessions a week come before the third aerobic block']:[],feelWhy(),
-           S.hrvBand&&S.hrv>=S.hrvBand[0]?['HRV '+Math.round(S.hrv)+' ms is inside your band, so lifting is fine']:[],
-           (S.resp&&S.resp.daysHigh>=RESP_NIGHTS)?['Night breathing '+S.resp.peak.toFixed(1)+'/min on '+S.resp.daysHigh+
-             ' of '+S.resp.n+' nights — that is a signal about intensity, not about weights']
-           :(k==='ease'||k==='deload')?['Your own numbers say hold the intensity down today']:[]),
-      off:off,cap:cap};
-  }
-  if(k==='rest'&&v.soft)
-    return lowAm
-      ?{do:'rest',title:'Day between sessions',sub:'Walking only today',
-        why:[lowAm].concat(v.why),off:['No strength session','No aerobic block on a low morning'],cap:cap}
-      :{do:'rest',title:'Day between sessions',sub:'Walking, and a moderate block if you want one',
-        why:v.why,off:['No strength session','No intervals'],cap:cap};
-  if(wantAero){
-    const jog=plannedAeroMode()==='jog';
-    return {do:'aerobic',title:jog?'Run today':'Aerobic block today',
-      sub:jog?jogMinutes()+' min easy · '+ZONE.moderate[0]+'–'+ZONE.moderate[1]+' bpm'
-             :'Moderate block · '+ZONE.moderate[0]+'–'+ZONE.moderate[1]+' bpm',
-      why:v.why.concat([aerLeft+' block'+(aerLeft===1?'':'s')+' still open this week']),
-      off:['No strength session today'],cap:cap};
-  }
-  if(lowAm&&aerLeft>0&&!aeroYesterday()&&!noIntensity)
-    return {do:'easy',title:'Walk today',sub:'A walk instead of the run',
-      why:[lowAm].concat(v.why),off:['No run or hard block on a low morning'],cap:cap};
-  if(noIntensity)
-    return {do:'easy',title:'Easy day',sub:'Walking only',
-      why:v.why,off:['No intervals, nothing above '+cap],cap:cap};
-  return {do:'strength',title:'Strength today',sub:v.plan.strength,
-    why:v.why,off:aerLeft<=0?['Aerobic blocks done this week']:[],cap:cap};
-}
 /* ═══ HOW YOU FEEL ═══
    His sharpest signals were always sentences \u2014 "leek of ik virus had",
    "spierpijn in voetzolen", "zit hoog in hartslag" \u2014 and every one of
@@ -685,200 +505,17 @@ const FEELS=[
 ];
 function feelOf(d){const v=DB.get('feel_'+(d||TODAY));return v&&v.chips?v:{chips:[],note:''};}
 function feelHas(k){return feelOf().chips.indexOf(k)>=0;}
-function toggleFeel(k){
-  const f=feelOf(), i=f.chips.indexOf(k);
-  if(i>=0)f.chips.splice(i,1); else f.chips.push(k);
-  DB.set('feel_'+TODAY,f);
-  derive();renderToday();
-}
 function saveFeelNote(v){
   const f=feelOf(); f.note=String(v||'').slice(0,400);
   DB.set('feel_'+TODAY,f);
 }
-function feelHTML(){
-  const f=feelOf();
-  return '<div class="card" style="margin-top:10px">'+
-    '<div class="muted" style="margin-bottom:9px">Tap what applies — it changes today’s call.</div>'+
-    '<div class="chips">'+FEELS.map(x=>'<button class="'+(x.warn?'warn ':'')+
-      (f.chips.indexOf(x.id)>=0?'on':'')+'" onclick="toggleFeel(\''+x.id+'\')">'+h(x.label)+'</button>').join('')+'</div>'+
-    '<textarea id="feel-note" rows="2" placeholder="Anything else, in your own words — goes into the weekly summary" '+
-      'onblur="saveFeelNote(this.value)">'+h(f.note||'')+'</textarea>'+
-    '</div>';
-}
-function derive(){
-  clearLoadCache();_part=undefined;
-  const rawToday=metricSeries('heart_rate_variability',2).filter(e=>e[0]===TODAY)[0];
-  if(rawToday&&!DB.get('am_'+TODAY))DB.set('am_'+TODAY,{hrv:rawToday[1],ts:Date.now()});
-  const hrvS=hrvSeries(60);
-  const hrvV=hrvS.map(e=>e[1]);
-  const todayHrv=hrvS.filter(e=>e[0]===TODAY).map(e=>e[1])[0];
-  const lastHrvDate=hrvS.length?hrvS[hrvS.length-1][0]:null;
-  const rhrV=vals('resting_heart_rate',60);
-  const sl=sleepRecords();
-  const slToday=sl.filter(r=>(r.date||'').slice(0,10)===TODAY)[0]||{};
-  const vo2V=vals('vo2_max',90);
-  const tempS=metricSeries('apple_sleeping_wrist_temperature',28);
-  const tempV=tempS.map(e=>e[1]);
-  // a wrist-temperature reading older than two nights says nothing about today
-  const tempFresh=tempS.length&&daysBetween(tempS[tempS.length-1][0],TODAY)<=2;
-  S={
-    hrv:todayHrv||last(hrvV), hrvIsToday:!!todayHrv, hrvV,
-    hrvDate:lastHrvDate, hrvAge:lastHrvDate?daysBetween(lastHrvDate,TODAY):99,
-    hrv7:mean(hrvV.slice(-7)), hrvPrev7:mean(hrvV.slice(-14,-7)),
-    rhr:last(rhrV), rhrBase:mean(rhrV.slice(-14,-1)), rhrV,
-    deep:slToday.deep||0, totalSleep:slToday.totalSleep||0,
-    vo2:last(vo2V),
-    tempDev:(tempFresh&&tempV.length>=8)?+(last(tempV)-median(tempV.slice(0,-1))).toFixed(2):0,
-    consec:consecutiveTraining(),
-    core:coreLevel(), deload:deloadWeek(), pelvic:true
-  };
-  const src=recSources(130);
-  S.rec=recoveryOn(TODAY,src);
-  S.hrvBand=S.rec&&S.rec.hrvBand;
-  S.rhrBand=S.rec&&S.rec.rhrBand;
-  S.belowStreak=belowBandStreak(src,S.hrvBand);
-  S.activeDays=activeDays();
-  S.resp=respState();
-  S.loadRatio=loadRatio();
-  S.feel=feelOf();
-  S.stress=stressFlag();
-  S.ready=readiness();
-  updateJogLevel();
-  S.verdict=decideDay();
-  S.plan=dayPlan();
-}
 
 /* ═══ 8c. SESSION LOAD — how hard was yesterday, really ═══ */
-function sessionLoad(date){
-  let load=0;
-  sessions().filter(x=>x.date===date&&!x.skipped&&x.exercises).forEach(x=>{
-    Object.values(x.exercises).forEach(sets=>{load+=sets.filter(y=>y.done).length;});
-  });
-  aeroLog().filter(a=>a.date===date).forEach(a=>{
-    // intervals cost more than steady work of the same length
-    const w=(a.mode==='jog'||a.mode==='rope')?0.9:0.6;
-    load+=(a.minutes||0)*w/3;
-  });
-  return Math.round(load);
-}
-function loadWord(n){return n>=18?'heavy':n>=10?'moderate':n>0?'light':'none';}
 
 /* ═══ 9. THE DAY VERDICT — single source of truth ═══ */
-const STATES={
-  rest:{label:'Rest day',col:'var(--red)',bg:'var(--rd)',bd:'rgba(248,113,113,.25)'},
-  softrest:{label:'Rest recommended',col:'var(--yellow)',bg:'var(--yd)',bd:'rgba(251,191,36,.25)'},
-  ease:{label:'Ease off',col:'var(--yellow)',bg:'var(--yd)',bd:'rgba(251,191,36,.25)'},
-  normal:{label:'Normal day',col:'var(--t1)',bg:'var(--bg2)',bd:'var(--line)'},
-  room:{label:'Good to go',col:'var(--green)',bg:'var(--gd)',bd:'rgba(74,222,128,.25)'},
-  deload:{label:'Deload week',col:'var(--blue)',bg:'rgba(125,166,240,.08)',bd:'rgba(125,166,240,.28)'},
-  backoff:{label:'Back off',col:'var(--red)',bg:'var(--rd)',bd:'rgba(248,113,113,.3)'},
-  stale:{label:'No fresh reading',col:'var(--t2)',bg:'var(--bg2)',bd:'var(--line)'}
-};
-const PLANS={
-  rest:{strength:'No strength session',aerobic:'Move the block to tomorrow',walk:'45–60 min, easy',steps:'8,000',cap:'110 bpm'},
-  softrest:{strength:'Rest recommended — override if you feel good',aerobic:'Moderate block fine — no intervals',walk:'45–60 min',steps:'10,000',cap:'148 bpm'},
-  ease:{strength:'Session minus one set',aerobic:'Moderate 15 min, skip intervals',walk:'45–60 min',steps:'9,000',cap:'140 bpm'},
-  normal:{strength:'Session as planned',aerobic:'Full block · 140–148 bpm',walk:'45–60 min',steps:'10,000',cap:'148 bpm'},
-  room:{strength:'Session as planned',aerobic:'Block as planned',walk:'60 min',steps:'11,000',cap:'170 bpm'},
-  deload:{strength:'One set less on everything',aerobic:'Moderate only — no intervals this week',walk:'45–60 min',steps:'10,000',cap:'148 bpm'},
-  backoff:{strength:'Two sets, same weights — nothing new',aerobic:'No block until both signals settle',walk:'45 min, easy',steps:'8,000',cap:'130 bpm'},
-  stale:{strength:'Session as planned if you feel fine',aerobic:'Moderate only — flying blind on intervals',walk:'45–60 min',steps:'10,000',cap:'148 bpm'}
-};
-function decideDay(){
-  const why=[];let k='normal';
-  if(!S.hrv)return {k:'stale',why:['No HRV reading yet — import health data'],plan:PLANS.stale};
-  // A three-day-old reading is not a verdict. Say so instead of dressing
-  // up stale data as today's call.
-  if(S.hrvAge>=3)return {k:'stale',stale:S.hrvAge,
-    why:['Your last HRV reading is from '+S.hrvDate+' — '+S.hrvAge+' days old',
-      'Import health data before trusting anything below'],plan:PLANS.stale};
-  /* "I feel like I'm coming down with something" plus any objective sign
-     is the combination that cost him a fortnight in October. On its own it
-     still pulls the intensity out — it is just not a rest order. */
-  const ill=feelHas('ill');
-  const objective=(S.tempDev>0.3)||(S.resp&&S.resp.daysHigh>=1)||
-    (S.hrvBand&&S.hrv&&S.hrv<S.hrvBand[0]);
-  if(ill&&objective)
-    return {k:'backoff',hard:true,why:[
-      'You said you feel like something is coming on',
-      S.tempDev>0.3?'Wrist temp +'+S.tempDev.toFixed(2)+'\u00B0C over baseline'
-        :(S.resp&&S.resp.daysHigh>=1)?'Night breathing up to '+S.resp.peak.toFixed(1)+'/min, over your normal'
-        :'HRV below your band',
-      'Your word plus a number agreeing is the one combination worth stopping for'],plan:PLANS.backoff};
-  if(S.tempDev>0.5){k='rest';why.push('Wrist temp +'+S.tempDev.toFixed(2)+'\u00B0C over your own baseline');}
-  else if(S.hrv<25){k='rest';why.push('HRV '+Math.round(S.hrv)+' ms — below your floor');}
-  else if(S.consec>=2){k='rest';why.push(S.consec+' training days back to back');}
-  else if(S.activeDays>=6&&!DB.get('override_rest_'+TODAY)){
-    return {k:'rest',soft:false,
-      why:[S.activeDays+' training days in a row \u2014 take a real one off'],plan:PLANS.rest};
-  }
-  else if(S.stress){
-    const f=S.stress;
-    return {k:'backoff',hard:true,why:[
-      'Night breathing up to '+f.peak.toFixed(1)+'/min on '+f.nights+' of '+f.of+
-        ' nights, over your normal '+f.band[0].toFixed(1)+'\u2013'+f.band[1].toFixed(1),
-      f.hrvNote+' \u2014 two systems agreeing, not one bad night',
-      'Nothing above 130 bpm until breathing is back in the band'],plan:PLANS.backoff};
-  }
-  else if(S.resp&&S.resp.daysHigh>=RESP_NIGHTS){
-    return {k:'ease',why:['Night breathing up to '+S.resp.peak.toFixed(1)+'/min on '+S.resp.daysHigh+
-      ' of '+S.resp.n+' nights, over your normal '+S.resp.band[0].toFixed(1)+'\u2013'+S.resp.band[1].toFixed(1)],plan:PLANS.ease};
-  }
-  else if(S.consec===1&&!DB.get('override_rest_'+TODAY)){
-    const yl=sessionLoad(addDays(TODAY,-1));
-    if(yl<10){
-      return {k:'ease',soft:false,
-        why:['Yesterday was light ('+yl+' load units) — no need for a full day off'],
-        plan:PLANS.ease};
-    }
-    return {k:'rest',soft:true,
-      why:['You trained yesterday ('+loadWord(yl)+') — a day between strength sessions is the plan'],
-      plan:PLANS.softrest};
-  }
-  else{
-    const drop=S.hrv7?(S.hrv7-S.hrv)/S.hrv7:0;
-    const rhrUp=S.rhrBase&&S.rhr?S.rhr-S.rhrBase:0;
-    const trend=S.hrv7&&S.hrvPrev7?S.hrvPrev7-S.hrv7:0;
-    const B=S.hrvBand,RB=S.rhrBand;
-    if(B){
-      if(S.belowStreak>=3){k='ease';why.push('HRV below your normal band '+S.belowStreak+' mornings running');}
-      else if(S.hrv7<B[0]){k='ease';why.push('7-day HRV '+S.hrv7.toFixed(1)+' ms, under your band of '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0));}
-      else if(RB&&S.rec.rhr7>RB[1]+2){k='ease';why.push('Resting HR '+S.rec.rhr7.toFixed(0)+' bpm, above your normal band');}
-      else if(S.hrv7>=B[0]&&S.hrv>=B[0]&&(!RB||S.rec.rhr7<=RB[1])&&S.consec===0){
-        k='room';why.push(S.hrv>S.hrvBand[1]?'HRV above your normal band, resting HR normal':'HRV inside your band, resting HR normal');}
-      else if(S.loadRatio&&S.loadRatio>=1.4){k='ease';
-        why.push('This week is '+Math.round((S.loadRatio-1)*100)+'% above your usual load');}
-      else if(S.belowStreak>=1){why.push('HRV below your band today \u2014 one day means little, train as planned');}
-      else why.push('Inside your normal band');
-    } else {
-      // first weeks: not enough history for a band yet
-      if(S.hrv7&&S.hrv7<30){k='ease';why.push('7-day HRV '+S.hrv7.toFixed(1)+' ms');}
-      else if(rhrUp>=5){k='ease';why.push('Resting HR '+Math.round(rhrUp)+' bpm over baseline');}
-      else why.push('Building your normal band \u2014 '+(S.hrvV||[]).length+' of 14 days');
-    }
-  }
-  // A deload week is planned recovery, so it overrules a good day. The
-  // card can no longer say "push" and "cut sets" in the same breath.
-  // A day-old reading can still carry a normal day. It is not evidence
-  // to push on, and it never gets to stay silent about its own age.
-  if(S.hrvAge>=2&&k==='room')k='normal';
-  if(S.hrvAge>=1)why.push('Reading is from '+S.hrvDate+' \u2014 '+S.hrvAge+
-    ' day'+(S.hrvAge>1?'s':'')+' old, not this morning');
-  // A deload week is planned recovery, so it overrules a good day \u2014 but it
-  // only gets to call the day strong when today's own reading says so.
-  if(S.deload&&(k==='room'||k==='normal')){
-    const strong=k==='room'&&S.hrvIsToday&&S.hrvBand&&S.hrv>=S.hrvBand[0];
-    const w=['Planned deload \u2014 week 5 of the cycle'+(strong?', even though today reads strong':'')];
-    if(!strong&&why.length)w.push(why[0]);
-    return {k:'deload',why:w,plan:PLANS.deload};
-  }
-  return {k,why,plan:PLANS[k]};
-}
 
 /* ═══ 10. RECOVERY WORDS ═══ */
 /* 85+ strong · 70-84 your normal · 55-69 below normal · under 55 low */
-function scoreColour(n){return n>=85?'var(--green)':n>=70?'var(--t1)':n>=55?'var(--yellow)':'var(--red)';}
-function scoreWord(n){return n>=85?'strong':n>=70?'your normal':n>=55?'below normal':'low';}
 const EX_DB = {
   // ─── PUSH ───────────────────────────────
   push_up:       {name:'Push-up',         cat:'push', muscle:'chest',     eq:['bw'],      phases:[1,2,3], sets:{1:3,2:3,3:4}, reps:{1:'8-10',2:'10-15',3:'8-12'}, kg:0, bw:true,  neck_ok:true,  pelvis_ok:true,  note:'Shoulder blades active, neutral neck'},
@@ -1066,6 +703,8 @@ function buildSession(){
     const use=(usable(id)&&taken.indexOf(id)<0)?id:slotPool(type,i).filter(k=>taken.indexOf(k)<0)[0];
     if(use)taken.push(use);
   });
+  // the short version: the leg lift and the pull, no core
+  if(S.short)return {type,exercises:[taken[0],taken[2]].filter(Boolean),core:[]};
   return {type,exercises:taken,core:pickCore(2)};
 }
 /* The program is his to set: each slot steps through the lifts that train
@@ -1100,8 +739,7 @@ function targetFor(id){
   const cl=applyCoreLevel(id,e);
   let sets=cl?cl.sets:(SETS_FIX[id]||3);
   const reps=cl?cl.reps:repRange(id);
-  if(S.verdict.k==='ease')sets=Math.max(2,sets-1);
-  if(S.deload)sets=Math.max(2,sets-1);
+  if(SESS?SESS.short:S.short)sets=Math.min(sets,2);
   const pr=cl?null:progressFor(id);
   const kg=e.bw?0:((pr&&pr.kg)||(DB.get('prev_weights')||{})[id]||e.kg);
   return {sets,reps,kg};
@@ -1175,23 +813,25 @@ function progressFor(id){
 function progressionHint(id){const p=progressFor(id);return p?p.msg:null;}
 
 /* ═══ 14. AEROBIC BLOCK ═══ */
-const AERO_DAYS=[2,5];
 /* Zones for a 42-year-old. HRmax (Tanaka) = 208 - 0.7*42 = 179.
    Resting ~63, so HRR = 116. Evidence puts the VO2max sweet spot at
    66-73% HRR = 140-148 bpm; intervals at 85-95% HRmax = 152-170. */
+/* v13.0 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
+   at 136-147 left HRV alone; the two at 150-152 on low mornings were
+   followed by days under the band. He can talk in full sentences at 145. */
 const ZONE={moderate:[140,148],interval:[152,170],ceiling:179};
+/* Intervals stay shut until two weeks running sit inside the band, and
+   then once a week. Everything else is 148 or under. */
+/* No run the day after a lift or a 90-minute day: 16 Dec was both, and
+   HRV sat under the band for three days after it. */
+function bigYesterday(){
+  const y=addDays(TODAY,-1);
+  if(realSessions().some(x=>x.date===y))return 'a lift';
+  const L=loadSource();
+  if(L.label==='active minutes'&&L.by[y]>=90)return 'a '+Math.round(L.by[y])+'-minute day';
+  return '';
+}
 
-const AERO_MODES={
-  jog:{name:'Jog',sub:'Continuous \u00B7 outside',gated:false,kind:'jog',
-    cue:'Easy conversational pace. Short strides, land under your hips. Hold the same duration for three sessions before adding anything.'},
-  jogwalk:{name:'Jog / walk',sub:'Broken up \u00B7 easier on the foot',gated:false,kind:'jogwalk',
-    cue:'Two minutes walking, one minute easy jogging. Use this on days the arch is talking \u2014 the walking breaks let it recover mid-session.'},
-  stepup:{name:'Step-ups',sub:'Indoors \u00B7 no ground impact',gated:false,kind:'steady',
-    cue:'Whole foot on the step, drive through the heel, step down slowly. The descent is what loads the plantar fascia.'},
-  rope:{name:'Jump rope',sub:'Intervals \u00B7 builds calf tolerance',gated:false,kind:'interval',
-    cue:'Jump low, land forefoot, knees soft, keep breathing. Calves and achilles adapt slower than your heart does \u2014 the block length is the thing to respect.'}
-};
-const ROPE_STOP=['Sharp pain in the achilles or heel','Calf pain still there after 48 hours','Form falling apart \u2014 landing heavy or heels touching down'];
 
 /* An aerobic block is work in the right zone, not a button you pressed.
    Threshold: 8 minutes or more with an average above 118 bpm, which is
@@ -1230,51 +870,24 @@ function aeroLog(){
 function manualAeroLog(){return (DB.get('aero_log')||[]).filter(e=>e&&e.date);}
 const AUTO_NAMES={kick:'Kickboxing',bike:'Cycling',jog:'Run',row:'Rowing',swim:'Swim',
   walkfast:'Brisk walk',other:'Aerobic session'};
-function modeName(m){return (AERO_MODES[m]||{}).name||AUTO_NAMES[m]||String(m||'Session');}
+const MODE_NAMES={jog:'Run',jogwalk:'Jog / walk',stepup:'Step-ups',rope:'Jump rope'};
+function modeName(m){return MODE_NAMES[m]||AUTO_NAMES[m]||String(m||'Session');}
 function aeroWeek(){
   const s=DB.get('aero_start');if(!s)return 1;
   return Math.max(1,Math.floor(daysBetween(s,TODAY)/7)+1);
 }
 /* Two quality sessions a week. More frequency is not the lever;
    time spent in the right zone is. */
-function aeroTargetCount(){const n=DB.get('aero_target');return (n&&n>=2&&n<=5)?n:3;}
-Object.defineProperty(window,'AERO_TARGET',{get:function(){return aeroTargetCount();}});
 /* Block length follows the last block he actually did, not the number
    of weeks since the first one. After three weeks away it restarts at 20. */
-function aeroMinutes(){
-  const l=manualAeroLog().filter(a=>a.mode==='stepup').pop();
-  let m=!l?20:daysBetween(l.date,TODAY)>21?Math.min(20,l.minutes||20):Math.min(30,l.minutes||20);
-  if(S.verdict.k==='ease')m=Math.min(m,15);
-  return m;
-}
 /* Stair intervals: rounds of hard-up / slow-down. */
 /* Progression for someone without complaints: block length first,
    then number of blocks. Two to three hard rope sessions a week at
    most \u2014 calves and achilles set the pace, not your lungs. */
-const ROPE_STEPS=[
-  {sets:4,work:60,rest:60,  note:'Four one-minute blocks. Stop here for three sessions.'},
-  {sets:5,work:60,rest:60,  note:'Five blocks of a minute.'},
-  {sets:4,work:90,rest:60,  note:'Blocks go to 90 seconds.'},
-  {sets:4,work:120,rest:60, note:'Two-minute blocks \u2014 this is where it starts to bite.'},
-  {sets:4,work:180,rest:60, note:'Three minutes per block, the real VO2max dose.'},
-  {sets:4,work:240,rest:90, note:'Four-minute blocks. No need to go beyond this.'}
-];
-function ropeDone(){return aeroLog().filter(a=>a.mode==='rope').length;}
-function ropeStep(){return Math.min(ROPE_STEPS.length-1,Math.floor(ropeDone()/3));}
-function ropeProtocol(){
-  const st=ROPE_STEPS[ropeStep()];
-  return {sets:st.sets,work:st.work,rest:st.rest,note:st.note,
-    left:3-(ropeDone()%3),step:ropeStep()+1,steps:ROPE_STEPS.length};
-}
-function ropeThisWeek(){return aeroThisWeek().filter(a=>a.mode==='rope').length;}
 function weekStart(){const d=new Date(TODAY);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);}
 function aeroThisWeek(){const ws=weekStart();
   return aeroLog().filter(e=>e.date>=ws&&e.date<=TODAY);}
 function aeroYesterday(){return aeroLog().some(e=>e.date===addDays(TODAY,-1));}
-function zoneFor(mode){
-  const k=(AERO_MODES[mode]||{}).kind||'steady';
-  return k==='interval'?ZONE.interval:k==='jogwalk'?[140,155]:ZONE.moderate;
-}
 /* ═══ RUNS ═══
    What a run was, in the three numbers he steers on: how long he ran
    without a break, at what pace, at what heart rate. Pace and heart rate
@@ -1377,12 +990,6 @@ function jogPlan(){
 function jogMinutes(){return jogPlan().min;}
 /* Walk-jog: hold the same dose for three weeks before changing anything.
    Connective tissue lags well behind how the session feels. */
-function jogProtocol(){
-  const done=aeroLog().filter(a=>a.mode==='jogwalk').length;
-  const rounds=done<3?6:done<6?7:8;
-  return {rounds,walk:120,jog:60};
-}
-function jogThisWeek(){return aeroThisWeek().filter(a=>a.mode==='jog'||a.mode==='jogwalk').length;}
 
 /* ═══ 15. AUDIO + TIMER ═══ */
 let ctx=null,scheduled=[],deadline=0,wake=null,keepAlive=null;
@@ -1475,68 +1082,11 @@ function sparkline(id,data,col){
    One question: what do I do today. Four blocks answer it — the call,
    the one action, the week, and a line for how you feel. Everything that
    only described the day moved to Progress. */
-let whyOpen=false,showStr=false,showAer=false,feelOpen=false;
-function toggleWhy(){whyOpen=!whyOpen;renderVerdict();}
-function toggleTool(k){if(k==='str')showStr=!showStr;else showAer=!showAer;renderWork();}
-function toggleFeelOpen(){feelOpen=!feelOpen;renderFoot();}
 function fmtK(n){return (Math.round(n/100)*100).toLocaleString('en-US');}
 function stepsAvg(){const s=metricSeries('step_count',9);return s.length?Math.round(mean(winVals(s,TODAY,7))):0;}
 
-function renderToday(){
-  const d=new Date();
-  el('t-date').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
-  el('t-hello').textContent=S.plan.title;
-  renderFresh();
-  renderVerdict();
-  renderNotices();
-  renderWork();
-  renderWeek();
-  renderFoot();
-}
 /* The morning import is the first thing he does, and it sat two taps
    deep in Settings. It shows here until today has a reading. */
-function renderFresh(){
-  el('t-fresh').innerHTML=S.hrvAge>=1
-    ?'<button class="btn btn-go" onclick="pasteImport()">Paste this morning’s health data</button>':'';
-}
-function whyHTML(){
-  const P=S.plan,R=S.ready,B=S.hrvBand;
-  let s='<div style="margin-top:6px;padding-top:10px;border-top:1px solid var(--line)">';
-  s+='<div class="muted" style="color:var(--t2)">HRV '+(S.hrv?Math.round(S.hrv):'—')+' ms'+
-    (S.hrvAge===0?' this morning':S.hrvAge===1?' yesterday':S.hrv?' · '+S.hrvAge+' days old':'')+
-    ' · 7-day '+(S.hrv7?S.hrv7.toFixed(1):'—')+
-    (B?' · your band '+B[0].toFixed(0)+'–'+B[1].toFixed(0):'')+'</div>';
-  P.why.slice(1,4).forEach(w=>{s+='<div class="muted" style="color:var(--t2)">· '+h(w)+'</div>';});
-  P.off.forEach(x=>{s+='<div class="muted">✕ '+h(x)+'</div>';});
-  s+='<div class="muted" style="margin-top:6px">Walking '+h(S.verdict.plan.walk)+' · '+S.verdict.plan.steps+
-    ' steps · ceiling '+h(P.cap)+'</div>';
-  if(R){
-    s+='<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">'+
-      '<div class="muted" style="margin-bottom:7px">Recovery '+R.total+' — last night against your own 60-day normal. 70–84 is your normal.</div>'+
-      R.parts.map(([l,v,m])=>'<div class="row" style="margin-bottom:5px;gap:8px"><span class="muted" style="width:108px;flex-shrink:0">'+l+'</span>'+
-        '<div style="flex:1;height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden"><div style="height:100%;width:'+
-        (v===null?0:Math.round(v/m*100))+'%;background:var(--t2)"></div></div>'+
-        '<span class="muted" style="width:44px;text-align:right;flex-shrink:0">'+(v===null?'—':Math.round(v)+'/'+m)+'</span></div>').join('')+
-      (R.caps.length?'<div class="muted" style="color:var(--yellow);margin-top:4px">Held at '+R.total+' — '+h(R.caps[0])+'</div>':'')+
-      '</div>';
-  }
-  return s+'</div>';
-}
-function renderVerdict(){
-  const V=STATES[S.verdict.soft?'softrest':S.verdict.k]||STATES.normal;
-  const P=S.plan,R=S.ready;
-  el('t-verdict').innerHTML=
-    '<div class="verdict" style="background:'+V.bg+';border-color:'+V.bd+'">'+
-      '<div class="row" style="align-items:flex-start">'+
-        '<div style="flex:1"><div style="font-size:14px;color:var(--t1);line-height:1.45">'+h(P.sub)+'</div>'+
-          '<div class="muted" style="margin-top:7px;color:var(--t2)">'+h(P.why[0]||'')+'</div></div>'+
-        (R?'<div style="text-align:right;flex-shrink:0"><div class="ready" style="color:'+scoreColour(R.total)+'">'+R.total+'</div>'+
-          '<div class="muted" style="font-size:10px;margin-top:4px">recovery · '+scoreWord(R.total)+'</div></div>':'')+
-      '</div>'+
-      '<button class="lnk" style="margin-top:4px" onclick="toggleWhy()">'+(whyOpen?'Hide ▴':'Why ▾')+'</button>'+
-      (whyOpen?whyHTML():'')+
-    '</div>';
-}
 
 /* ═══ THE ONE ACTION ═══
    The plan names one thing and that thing gets the card. The strength
@@ -1544,107 +1094,13 @@ function renderVerdict(){
    never taken away by a call: whatever is not today's plan stays one tap
    away under its own name, on every kind of day. v10.0 hid them on rest
    and done days and the whole trainer looked gone. */
-function strengthDoneToday(){return realSessions().some(s=>s.date===TODAY);}
-function plannedAeroMode(){
-  if(feelHas('feet'))return 'stepup';
-  if(jogThisWeek()>=Math.max(1,AERO_TARGET-1))return 'stepup';
-  return 'jog';
-}
-function canOverride(){
-  const v=S.verdict;
-  return v.k==='rest'&&!DB.get('override_rest_'+TODAY)&&(v.soft||S.activeDays>=6)&&
-    !(S.tempDev>0.5)&&!(S.hrv&&S.hrv<25)&&S.consec<2;
-}
-function doneCard(t,sub){
-  return '<div class="card" style="border-color:rgba(74,222,128,.25);background:var(--gd)">'+
-    '<div style="color:var(--green);font-size:13px">'+t+'</div>'+
-    (sub?'<div class="muted" style="margin-top:4px">'+sub+'</div>':'')+'</div>';
-}
-function jogCard(){
-  const jp=jogPlan(),z=zoneFor('jog'),r=runList().pop();
-  const last=!r?'':'Last run '+shortDate(r.date)+': '+
-    (r.cont?r.cont+' min without a break'+(r.sKmh?' at '+r.sKmh.toFixed(1)+' km/h'+(r.sHr?', '+r.sHr+' bpm':''):'')
-           :r.km.toFixed(1)+' km in '+Math.round(r.min)+' min'+(r.avg?', '+r.avg+' bpm avg':''));
-  return '<div class="card">'+
-    '<div class="row" style="align-items:baseline"><div style="font-size:15px">Jog · '+jp.min+' min</div>'+
-      '<div class="muted" style="color:var(--t2)">'+z[0]+'–'+z[1]+' bpm</div></div>'+
-    '<div class="muted" style="margin-top:6px;color:var(--t2)">'+h(jp.why)+'</div>'+
-    (last?'<div class="muted" style="margin-top:4px">'+h(last)+'</div>':'')+
-    (r&&r.zN&&r.zHi>=5?'<div class="muted" style="margin-top:4px;color:var(--yellow)">'+r.zHi+' minutes of that run were above '+z[1]+' bpm — keep this one under</div>':'')+
-    '<div class="muted" style="margin-top:6px;color:var(--t2)">About 8 km/h. Walk when you see 150, jog again under 140.</div>'+
-    '<div class="muted" style="margin-top:4px">Stop the watch when you stop running. Arch pain on the first steps tomorrow means stop.</div>'+
-    '<button class="btn" style="width:100%;margin:12px 0 0" onclick="markJog()">Mark done ✓</button></div>';
-}
-function markJog(){aeroMode='jog';aeroSave();}
-function walkCard(){
-  const pl=S.verdict.plan,st=stepsAvg();
-  return '<div class="card">'+
-    '<div class="row" style="align-items:baseline"><div style="font-size:15px">Walk · '+h(pl.walk)+'</div>'+
-      '<div class="muted" style="color:var(--t2)">under '+h(S.plan.cap)+'</div></div>'+
-    '<div class="muted" style="margin-top:6px;color:var(--t2)">Aim for '+pl.steps+' steps today'+
-      (st?' — your week averages '+fmtK(st):'')+'</div></div>';
-}
-function renderWork(){
-  const P=S.plan,w=el('t-work');
-  const sDone=strengthDoneToday(),aDone=aeroLog().filter(e=>e.date===TODAY).pop();
-  let top='';
-  if(sDone){
-    const s=realSessions().filter(x=>x.date===TODAY).pop();
-    const n=Object.values(s.exercises||{}).reduce((a,v)=>a+v.filter(y=>y.done).length,0);
-    top+=doneCard('Logged ✓ '+h(typeName(s.type)),n+' sets'+(s.min?' · '+s.min+' min':''));
-  }
-  if(aDone)top+=doneCard('Done ✓ '+h(modeName(aDone.mode))+(aDone.auto?' <span class="muted" style="font-size:10px">from your watch</span>':''),
-    aDone.minutes+' min'+(aDone.km?' · '+aDone.km+' km':'')+(aDone.avg?' · '+aDone.avg+' bpm avg':'')+
-    (function(){const rr=runList().filter(x=>x.date===TODAY).pop();
-      return rr&&rr.zN?' · <span style="color:'+(rr.zHi>=5?'var(--yellow)':'inherit')+'">'+rr.zHi+' min above '+ZONE.moderate[1]+'</span>':'';})()+
-    (aDone.pelvic?' · <span style="color:var(--yellow)">flagged</span>':''));
-  const mainStr=P.do==='strength'&&!sDone;
-  const mainAer=P.do==='aerobic'&&!aDone;
-  const jogMain=mainAer&&plannedAeroMode()==='jog';
-  let main='';
-  if(mainStr)main='<div id="blk-a"></div>';
-  else if(mainAer)main=jogMain?jogCard():'<div id="blk-b"></div>';
-  else if(P.do==='rest'||P.do==='easy')main=walkCard();
-  const altStr=!mainStr&&!sDone;
-  const altAer=!aDone&&!(mainAer&&!jogMain);
-  // never fold away a session or a timer that is already under way
-  const dr=DB.get('draft_'+TODAY);
-  if(altStr&&dr&&Object.values(dr.marks||{}).some(m=>Object.values(m||{}).some(Boolean)))showStr=true;
-  if(altAer&&aeroRunning)showAer=true;
-  const tb=(k,on,label)=>'<button class="btn btn-quiet" style="width:auto;flex:1;margin:0;padding:12px 6px;font-size:12px;'+
-    (on?'color:var(--t1);background:var(--bg3)':'color:var(--t2)')+'" onclick="toggleTool(\''+k+'\')">'+label+' '+(on?'\u25B4':'\u25BE')+'</button>';
-  const tools=(altStr||altAer)?'<div style="display:flex;gap:8px;margin:0 16px 10px">'+
-    (altStr?tb('str',showStr,'Strength session'):'')+
-    (altAer?tb('aer',showAer,jogMain?'Other aerobic':'Aerobic block'):'')+'</div>':'';
-  const alt=(altStr&&showStr?'<div id="blk-a"></div>':'')+(altAer&&showAer?'<div id="blk-b"></div>':'');
-  const ov=canOverride()&&P.do!=='done';
-  const links=ov?'<div style="margin:-4px 20px 6px;text-align:right"><button class="lnk" onclick="overrideRest()">Make training today\u2019s plan</button></div>':'';
-  w.innerHTML=top+main+tools+alt+links;
-  if(el('blk-a'))renderSession('blk-a');
-  if(el('blk-b'))renderAerobic('blk-b');
-}
 /* ═══ THE WEEK ═══
    His failure mode was never one bad day. It was weeks that drifted:
    six active days running, then five aerobic blocks and no strength in
    thirteen days. One column per day, bar height = active minutes,
    colour = what it was. Steps sit in the line underneath, because daily
    volume is the lever his own numbers point at. */
-const WD=['M','T','W','T','F','S','S'];
 function shortDate(iso8){const d=new Date(iso8);return d.getDate()+' '+MON[d.getMonth()];}
-function weekDays(){
-  const ws=weekStart(), ex=loadSource().by;
-  const str={},aer={};
-  sessions().forEach(x=>{if(!x.skipped&&STR_TYPES.includes(x.type))str[x.date]=x.type;});
-  aeroLog().forEach(a=>{aer[a.date]=a;});
-  const out=[];
-  for(let i=0;i<7;i++){
-    const d=addDays(ws,i);
-    out.push({date:d,i,min:ex[d]||0,str:str[d]||null,aer:aer[d]||null,
-      partial:d===loadSource().part,
-      future:d>TODAY,today:d===TODAY});
-  }
-  return out;
-}
 /* ═══ EVERY DAY ═══
    A few easy push-ups and sit-ups through the day. They are counted, not
    judged: no part of the day's call reads them. */
@@ -1654,57 +1110,22 @@ function addDaily(k,n){
   const v=dailyOf();
   v[k]=Math.max(0,(v[k]||0)+n);
   DB.set('daily_'+TODAY,v);
-  renderWeek();
+  openDaily();
 }
 function dailyHTML(){
   const v=dailyOf();
   const b=(k,n)=>'<button onclick="addDaily(\''+k+'\','+n+')" style="min-width:44px;height:36px;border-radius:9px;border:1px solid var(--line2);'+
-    'background:var(--bg3);color:var(--t2);font-size:12px;cursor:pointer">'+(n>0?'+':'−')+Math.abs(n)+'</button>';
+    'background:var(--bg3);color:var(--t2);font-size:15px;cursor:pointer">'+(n>0?'+':'−')+Math.abs(n)+'</button>';
   const row=(k,l)=>'<div class="row" style="padding:6px 0;gap:6px">'+
-    '<span style="font-size:13px;flex:1">'+l+'</span>'+
+    '<span style="font-size:16px;flex:1">'+l+'</span>'+
     '<span style="font-family:\'Instrument Serif\',serif;font-size:24px;min-width:40px;text-align:right;margin-right:6px;color:'+
       (v[k]?'var(--t1)':'var(--t3)')+'">'+(v[k]||0)+'</span>'+b(k,-5)+b(k,5)+b(k,10)+'</div>';
   return '<div class="card" style="padding:10px 14px;margin-bottom:12px">'+
     '<div class="muted" style="margin-bottom:2px">Every day · easy sets, well short of your limit</div>'+
     row('pu','Push-ups')+row('su','Sit-ups')+'</div>';
 }
-function renderWeek(){
-  const days=weekDays();
-  const L=loadSource();
-  const peak=Math.max(L.hard||60,...days.filter(d=>!d.partial).map(d=>d.min));
-  const nStr=days.filter(d=>d.str).length, nAer=days.filter(d=>d.aer).length;
-  const cells=days.map(d=>{
-    const col=d.str&&d.aer?'linear-gradient(90deg,var(--green) 50%,var(--blue) 50%)':d.str?'var(--green)':d.aer?'var(--blue)':'';
-    return '<div class="'+(d.today?'now':d.future?'fut':'')+'">'+
-      '<u>'+WD[d.i]+'</u><b>'+(+d.date.slice(8))+'</b>'+
-      '<div class="trk">'+(col?'<div class="fil" style="height:100%;background:'+col+';opacity:.85"></div>':'')+'</div>'+
-      '</div>';
-  }).join('');
-  const tgt=AERO_TARGET,st=stepsAvg();
-  const strCol=nStr>=2?'var(--green)':'var(--t2)';
-  const aerCol=nAer>=tgt?'var(--green)':'var(--t2)';
-  const stale=L.ser.length&&daysBetween(L.ser[L.ser.length-1][0],TODAY)>=2;
-  el('t-week').innerHTML='<div class="wk">'+cells+'</div>'+
-    '<div class="wk-sum"><span class="muted">'+
-      '<span style="color:'+strCol+'">'+nStr+' strength</span> · '+
-      '<span style="color:'+aerCol+'">'+nAer+'/'+tgt+' aerobic</span>'+
-      (st?' · <span style="color:'+(st>=8000?'var(--green)':'var(--t2)')+'">'+fmtK(st)+' steps</span>'+(st<8000?', goal 8,000':''):'')+
-      '</span>'+
-      (stale?'<span class="muted" style="color:var(--yellow)">data to '+shortDate(L.ser[L.ser.length-1][0])+'</span>':'')+'</div>'+dailyHTML();
-}
 /* ═══ HOW YOU FEEL · MEASUREMENTS ═══
    Both are used now and then, so both are one line until tapped. */
-function renderFoot(){
-  const f=feelOf();
-  const on=FEELS.filter(x=>f.chips.indexOf(x.id)>=0).map(x=>x.label);
-  const wt=(DB.get('weight_log')||[]).filter(r=>r.date===TODAY)[0];
-  el('t-foot').innerHTML='<div class="foot">'+
-    '<button class="lnk" style="color:'+(on.length?'var(--yellow)':'var(--t2)')+';text-align:left" onclick="toggleFeelOpen()">'+
-      (on.length?h(on.join(' · ')):'How do you feel')+' '+(feelOpen?'▴':'▾')+'</button>'+
-    '<button class="lnk" style="color:'+(wt?'var(--green)':'var(--t2)')+';flex-shrink:0" onclick="openMeasure()">'+
-      (wt?wt.kg+' kg ✓':'+ Weight')+'</button></div>'+
-    (feelOpen?feelHTML():'');
-}
 function openMeasure(){
   const w=(DB.get('weight_log')||[]),lw=w.length?w[w.length-1]:null;
   const b=(DB.get('bp_log')||[]),lb=b.length?b[b.length-1]:null;
@@ -1719,30 +1140,6 @@ function openMeasure(){
 /* ═══ ONE NOTICE ═══
    Only for load the plan cannot show by itself. The strength gap is no
    longer a warning: after seven days the plan simply says lift. */
-function signalList(){
-  const out=[];
-  const bits=[];
-  if(S.activeDays>=4)bits.push(S.activeDays+' training days in a row');
-  if(S.resp&&S.resp.daysHigh>=RESP_NIGHTS)bits.push('night breathing up on '+S.resp.daysHigh+' of '+S.resp.n+' nights');
-  if(S.loadRatio&&S.loadRatio>=1.4)bits.push('weekly load '+Math.round((S.loadRatio-1)*100)+'% over your usual');
-  if(bits.length)out.push({sev:bits.length>=2?2:1,title:'Load piling up',
-    text:bits.join(' · ')+'. A full day off costs you nothing and settles all of it.'});
-  if(S.tempDev>0.3&&S.tempDev<=0.5)
-    out.push({sev:1,title:'Wrist temperature',
-      text:'+'+S.tempDev.toFixed(2)+'°C over baseline — under the 0.5 threshold, worth watching.'});
-  return out.sort((a,b)=>b.sev-a.sev);
-}
-function renderNotices(){
-  const P=S.plan||{do:''};
-  const sig=signalList().filter(x=>
-    !(/Load piling up/i.test(x.title)&&(P.do==='rest'||P.do==='easy'||/No aerobic/.test((P.off||[]).join(' ')))));
-  if(!sig.length){el('t-notices').innerHTML='';return;}
-  const top=sig[0];
-  const C=top.sev>=2?['rgba(248,113,113,.28)','var(--rd)','var(--red)']:['rgba(251,191,36,.25)','var(--yd)','var(--yellow)'];
-  el('t-notices').innerHTML=
-    '<div class="note" style="border-color:'+C[0]+';background:'+C[1]+'">'+
-      '<b style="color:'+C[2]+'">'+h(top.title)+'</b><span class="muted">'+h(top.text)+'</span></div>';
-}
 
 /* ═══ 17. SESSION UI ═══ */
 let SESS=null;
@@ -1757,7 +1154,11 @@ function sessionDraft(){
     const touched=Object.values(SESS.marks||{}).some(m=>Object.values(m||{}).some(Boolean));
     if(!touched){SESS=null;DB.del('draft_'+TODAY);}
   }
-  if(!SESS){const b=buildSession();SESS={type:b.type,ids:[...b.exercises,...b.core],marks:{}};}
+  if(SESS&&!!SESS.short!==!!S.short){
+    const touched=Object.values(SESS.marks||{}).some(m=>Object.values(m||{}).some(Boolean));
+    if(!touched){SESS=null;DB.del('draft_'+TODAY);}
+  }
+  if(!SESS){const b=buildSession();SESS={type:b.type,ids:[...b.exercises,...b.core],marks:{},short:!!S.short};}
   return SESS;
 }
 function saveDraft(){DB.set('draft_'+TODAY,SESS);}
@@ -1787,7 +1188,7 @@ function actual(id,setIdx){
 function field(label,key,val,unit){
   return '<div class="g-field"><div class="l">'+label+'</div><div class="c">'+
     '<button onclick="guideAdj(\''+key+'\',-1)">\u2212</button>'+
-    '<b>'+val+(unit?'<span style="font-size:12px;color:var(--t3)"> '+unit+'</span>':'')+'</b>'+
+    '<b>'+val+(unit?'<span style="font-size:15px;color:var(--t3)"> '+unit+'</span>':'')+'</b>'+
     '<button onclick="guideAdj(\''+key+'\',1)">+</button></div></div>';
 }
 function guideAdj(key,dir){
@@ -1805,8 +1206,7 @@ function renderSession(slot){
   const wrap=el(SESS_SLOT);
   if(!wrap)return;
   // Only call it the session when the plan actually asked for one.
-  const P=S.plan||{do:'strength'};
-  const lead=P.do==='strength'?'':'<div class="sec" style="margin-top:10px">If you do train today</div>';
+  const lead=(S.today&&S.today.todo==='lift')?'<div style="height:12px"></div>':'<div class="sec">If you do lift today</div>';
   const d=sessionDraft();
   const open=DB.get('sess_open_'+TODAY)===true;
   const totalSets=d.ids.reduce((a,id)=>a+targetFor(id).sets,0);
@@ -1824,7 +1224,7 @@ function renderSession(slot){
     }
     return '<div class="ex"><div class="ex-top"><div class="ex-name">'+h(e.name)+'</div>'+
       '<div class="ex-target">'+t.sets+' × '+h(t.reps)+
-        '<div onclick="event.stopPropagation();swapExercise(\''+id+'\')" style="color:var(--t3);font-size:10px;margin-top:5px;cursor:pointer;text-decoration:underline">swap</div>'+
+        '<div onclick="event.stopPropagation();swapExercise(\''+id+'\')" style="color:var(--t3);font-size:13px;margin-top:5px;cursor:pointer;text-decoration:underline">swap</div>'+
       '</div></div>'+
       (lastLine(id)?'<div class="ex-note" style="color:var(--t2);margin-top:5px">'+h(lastLine(id))+'</div>':'')+
       (hint?'<div class="ex-hint">↑ '+h(hint)+'</div>':'')+
@@ -1835,17 +1235,17 @@ function renderSession(slot){
   const summary=d.ids.map(id=>EX_DB[id]?EX_DB[id].name:'').filter(Boolean).join(', ');
 
   wrap.innerHTML=lead+'<div class="card">'+
-    '<div class="row" style="cursor:pointer;margin-bottom:'+(open?'10px':'0')+'" onclick="toggleSess()"><div style="font-size:15px">'+h(typeName(d.type))+'</div>'+
+    '<div class="row" style="cursor:pointer;margin-bottom:'+(open?'10px':'0')+'" onclick="toggleSess()"><div style="font-size:17px">'+h(typeName(d.type))+'</div>'+
     '<div class="muted">'+d.ids.length+' exercises · '+doneSets+'/'+totalSets+' sets</div></div>'+
     (open?'<div class="modes">'+ROTATION.map(t=>'<button class="'+(t===d.type?'on':'')+'" onclick="setType(\''+t+'\')">'+typeName(t)+'</button>').join('')+'</div><div class="muted" style="margin:-4px 0 0">Stop every set with two reps in reserve.</div>'+items
         :'<div class="muted" style="margin-top:7px;line-height:1.6">'+h(summary)+'</div>')+
     '<button class="lnk" style="margin-top:8px" onclick="toggleSess()">'+(open?'Hide exercises ▴':'Show exercises ▾')+'</button>'+
-    '<button class="btn btn-go" style="width:100%;margin:8px 0 0;padding:17px;font-size:14px" onclick="startGuide()">Start workout</button>'+
+    '<button class="btn btn-go" style="width:100%;margin:8px 0 0;padding:17px;font-size:17px" onclick="startGuide()">Start workout</button>'+
     '<button class="lnk" style="display:block;width:100%;text-align:center;margin-top:6px;color:var(--t2)" onclick="saveSession()">Log without guiding</button>'+
     '</div>'+
     '<div id="rest-timer"></div>';
 }
-function toggleSess(){DB.set('sess_open_'+TODAY,DB.get('sess_open_'+TODAY)!==true);renderToday();}
+function toggleSess(){DB.set('sess_open_'+TODAY,DB.get('sess_open_'+TODAY)!==true);renderSession();}
 /* Swap one exercise for the next option that trains the same muscle. */
 function swapExercise(id){
   const d=sessionDraft(),e=EX_DB[id];
@@ -1943,8 +1343,8 @@ function guideShow(){
   el('g-name').textContent=e.name;
   const ll=lastLine(s.id),hint=s.set===1?progressionHint(s.id):null;
   el('g-note').innerHTML=h(e.note||'')+
-    (hint?'<div style="color:var(--green);font-size:12px;margin-top:8px">'+h(hint)+'</div>':'')+
-    (ll?'<div style="color:var(--t3);font-size:12px;margin-top:7px">'+h(ll)+'</div>':'');
+    (hint?'<div style="color:var(--green);font-size:15px;margin-top:8px">'+h(hint)+'</div>':'')+
+    (ll?'<div style="color:var(--t3);font-size:15px;margin-top:7px">'+h(ll)+'</div>':'');
   const a=actual(s.id,s.set-1);
   const unit=a.timed?'Seconds':(/steps/.test(String(s.target))?'Steps':'Reps done');
   const wl=(e.eq||[]).indexOf('pulley')>=0?'On the pulley':'Per dumbbell';
@@ -2028,8 +1428,8 @@ function guideFinish(){
     const txt=!j?'not done':j.up?(e.bw?'top of the range reached':'next time '+j.kg+' kg')
       :(e.bw?'one more rep per set':'stay at '+j.kg+' kg');
     return '<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);text-align:left">'+
-      '<span style="font-size:12px">'+h(e.name)+'</span>'+
-      '<span style="font-size:12px;text-align:right;color:'+(j&&j.up?'var(--green)':'var(--t2)')+'">'+h(txt)+'</span></div>';
+      '<span style="font-size:15px">'+h(e.name)+'</span>'+
+      '<span style="font-size:15px;text-align:right;color:'+(j&&j.up?'var(--green)':'var(--t2)')+'">'+h(txt)+'</span></div>';
   }).join('');
   el('g-fill').style.width='100%';
   el('g-step').textContent='Finished';
@@ -2138,154 +1538,17 @@ function saveSession(){
     if(kg)pw[id]=kg;
   });
   DB.set('prev_weights',pw);
-  DB.del('draft_'+TODAY);SESS=null;stopRest();
+  DB.del('draft_'+TODAY);SESS=null;stopRest();showStr=false;
   toast('Session logged');renderAll();
 }
-function overrideRest(){
-  DB.set('override_rest_'+TODAY,true);
-  derive();renderToday();
-  toast('Training anyway — one set less');
-}
 /* ═══ 18. AEROBIC UI ═══ */
-let aeroMode='stepup',aeroLeft=0,aeroTimer=null,aeroRunning=false,ropeSet=1,ropePhase='work';
-let AERO_SLOT='blk-b';
 /* The timer card, for the blocks that need one: jog/walk, step-ups and
    rope. A plain jog is a line on the action card; the watch times it. */
-function renderAerobic(slot){
-  if(slot)AERO_SLOT=slot;
-  const wrap=el(AERO_SLOT);
-  if(!wrap)return;
-  const P=S.plan||{};
-  const lead=P.do==='aerobic'?'':'<div class="sec" style="margin-top:10px">Aerobic block · optional</div>';
-  const count=aeroThisWeek().length;
-  const noIntervals=['deload','ease','stale','rest','backoff'].indexOf(S.verdict.k)>=0||P.do==='easy'||
-    (P.off||[]).some(x=>/No intervals/.test(x));
-  if(noIntervals&&AERO_MODES[aeroMode].kind==='interval')aeroMode='stepup';
-  if(feelHas('feet')&&['jog','jogwalk','rope'].indexOf(aeroMode)>=0)aeroMode='stepup';
-  const M=AERO_MODES[aeroMode];
-  const isInterval=M.kind==='interval';
-  const rope=ropeProtocol();
-  const mins=aeroMinutes();
-  const z=zoneFor(aeroMode);
-  const sore=feelHas('feet');
-  const btns=Object.entries(AERO_MODES).map(([k,m])=>{
-    const impact=sore&&(m.kind==='jog'||m.kind==='jogwalk'||m.kind==='interval');
-    const jogUsed=(m.kind==='jog'||m.kind==='jogwalk')&&jogThisWeek()>=Math.max(1,AERO_TARGET-1);
-    const dis=(noIntervals&&m.kind==='interval')||jogUsed||impact;
-    return '<button class="'+(k===aeroMode?'on':'')+'"'+(dis?' disabled':'')+
-      ' onclick="'+(dis?(impact?'toast(\'Sore feet — no impact work today\')':jogUsed?'toast(\'Jog quota used this week\')':'toast(\'No intervals today\')'):'setAero(\''+k+'\')')+
-      '">'+m.name+'</button>';
-  }).join('');
-  const jog=jogProtocol();
-  const target=aeroMode==='rope'?rope.sets+' × '+(rope.work>=60?(rope.work/60)+' min':rope.work+'s')+' · '+rope.rest+'s rest'
-    :aeroMode==='jogwalk'?jog.rounds+' rounds · 2 min walk, 1 min jog'
-    :aeroMode==='jog'?jogMinutes()+' min continuous'
-    :mins+' min continuous';
-  wrap.innerHTML=lead+
-    '<div class="card">'+
-    '<div class="modes" style="flex-wrap:wrap">'+btns+'</div>'+
-    '<button class="lnk" style="display:block;margin:-6px 0 10px;color:var(--blue)" onclick="openKick()">Kickboxing today? Log it \u203A</button>'+
-    '<div class="row" style="align-items:flex-start;margin-bottom:11px">'+
-      '<div><div style="font-size:14px">'+M.name+'</div>'+
-      '<div class="muted" style="margin-top:3px">'+M.sub+'</div></div>'+
-      '<div style="text-align:right"><div class="muted" style="color:var(--t2)">'+target+'</div>'+
-      '<div class="muted" style="margin-top:3px">'+count+'/'+AERO_TARGET+' this week</div></div></div>'+
-    '<div style="background:var(--bg3);border-radius:8px;padding:9px;text-align:center;font-size:12px;color:var(--t2);margin-bottom:11px">'+
-      'Target HR '+z[0]+'–'+z[1]+' bpm'+(isInterval?' at the top':'')+'</div>'+
-    '<div class="muted" style="margin-bottom:12px">'+M.cue+
-      (aeroMode==='stepup'?' Keep step-ups to once a week while your feet are sore.':'')+
-      (aeroMode==='jog'?' '+h(jogPlan().why)+'.':'')+
-      (aeroMode==='jogwalk'?' Once a week.':'')+'</div>'+
-    (aeroMode==='rope'?'<div class="note" style="margin:0 0 12px;border-color:var(--line);background:var(--bg3)">'+
-      '<b style="font-weight:400">Step '+rope.step+' of '+rope.steps+' · '+rope.left+' more session'+(rope.left===1?'':'s')+' here</b>'+
-      '<span class="muted">'+h(rope.note)+' Two to three rope sessions a week, never on consecutive days — calves and achilles need 48 hours.</span></div>'+
-      (ropeThisWeek()>=3?'<div class="note" style="margin:0 0 12px;border-color:rgba(251,191,36,.25);background:var(--yd)"><span class="muted">Third rope session this week — make the next one something else.</span></div>':'')+
-      '<div class="note" style="margin:0 0 12px;border-color:rgba(248,113,113,.2);background:var(--rd)"><b style="color:var(--red);font-size:10px;letter-spacing:.1em;text-transform:uppercase">Stop on</b><span class="muted">'+ROPE_STOP.map(x=>'· '+x).join('<br>')+'</span></div>':'')+
-    '<div class="clock" id="ae-clock">'+fmt(aeroMode==='rope'?rope.work:aeroMode==='jogwalk'?jog.walk:
-       aeroMode==='jog'?jogMinutes()*60:mins*60)+'</div>'+
-    '<div class="muted" style="text-align:center;margin-bottom:12px" id="ae-sub">'+
-      (aeroMode==='rope'?'set 1 of '+rope.sets:
-       aeroMode==='jogwalk'?'walk · round 1 of '+jog.rounds:'ready')+'</div>'+
-    '<div style="display:flex;gap:8px"><button class="btn btn-go" style="width:auto;flex:2;margin:0" id="ae-btn" onclick="aeroToggle()">Start</button>'+
-    '<button class="btn" style="width:auto;flex:1;margin:0" onclick="aeroReset()">Reset</button></div>'+
-    '<button class="btn" style="width:100%;margin:8px 0 0" onclick="aeroSave()">Log block ✓</button>'+
-    '</div>';
-}
-function aeroDone(){
-  clearInterval(aeroTimer);aeroRunning=false;keepAwake(false);stopKeepAlive();
-  const s=el('ae-sub');if(s)s.textContent='complete';
-  const b=el('ae-btn');if(b)b.textContent='Start';
-  aeroLeft=0;toast('Block complete \u2014 log it');
-}
-function aeroReset(){
-  clearInterval(aeroTimer);aeroRunning=false;cancelAlarm();stopKeepAlive();
-  aeroLeft=0;ropeSet=1;ropePhase='work';keepAwake(false);
-  renderAerobic();
-}
-function setAero(k){aeroReset();aeroMode=k;renderAerobic();}
-function aeroToggle(){
-  const b=el('ae-btn'),M=AERO_MODES[aeroMode];
-  if(aeroRunning){clearInterval(aeroTimer);aeroRunning=false;cancelAlarm();if(b)b.textContent='Resume';return;}
-  const rope=ropeProtocol();
-  const jog=jogProtocol();
-  if(!aeroLeft){
-    aeroLeft=aeroMode==='rope'?rope.work:aeroMode==='jogwalk'?jog.walk
-      :aeroMode==='jog'?jogMinutes()*60:aeroMinutes()*60;
-  }
-  aeroRunning=true;if(b)b.textContent='Pause';keepAwake(true);startKeepAlive();
-  let ok;
-  if(aeroMode==='jogwalk'&&ropeSet===1&&ropePhase==='work'){
-    // whole walk/jog sequence in one go
-    const steps=[];
-    for(let r=1;r<=jog.rounds;r++){
-      steps.push({sec:jog.walk,double:true});          // walk ends -> start jogging
-      steps.push({sec:jog.jog,double:false});          // jog ends -> back to walking
-    }
-    ok=schedulePlan(steps);
-    deadline=Date.now()+jog.walk*1000;
-  } else {
-    ok=scheduleAlarm(aeroLeft);
-  }
-  let end=deadline;
-  aeroTimer=setInterval(()=>{
-    aeroLeft=Math.max(0,Math.ceil((end-Date.now())/1000));
-    const c=el('ae-clock');if(c)c.textContent=fmt(aeroLeft);
-    if(Date.now()<end)return;
-    clearInterval(aeroTimer);
-    if(!ok)beepNow();
-    if(navigator.vibrate)navigator.vibrate([300,100,300]);
-    releaseAlarm();
-    const sub=el('ae-sub');
-    if(aeroMode==='jogwalk'){
-      if(ropePhase==='work'){
-        ropePhase='rest';aeroLeft=jog.jog;
-        if(sub)sub.textContent='JOG \u00B7 round '+ropeSet+' of '+jog.rounds;
-      }else{
-        if(ropeSet>=jog.rounds){aeroRunning=false;return aeroDone();}
-        ropeSet++;ropePhase='work';aeroLeft=jog.walk;
-        if(sub)sub.textContent='walk \u00B7 round '+ropeSet+' of '+jog.rounds;
-      }
-      // audio for the whole session is already scheduled; just move the clock
-      deadline=Date.now()+aeroLeft*1000;end=deadline;
-      if(navigator.vibrate)navigator.vibrate(ropePhase==='rest'?[200,80,200]:[400]);
-    }else if(aeroMode==='rope'){
-      if(ropePhase==='work'){
-        if(ropeSet>=rope.sets){aeroRunning=false;return aeroDone();}
-        ropePhase='rest';aeroLeft=rope.rest;
-        if(sub)sub.textContent='rest \u00B7 next block '+(ropeSet+1)+' of '+rope.sets;
-      }else{
-        ropeSet++;ropePhase='work';aeroLeft=rope.work;
-        if(sub)sub.textContent='block '+ropeSet+' of '+rope.sets;
-      }
-      aeroRunning=false;aeroToggle();
-    }else{aeroRunning=false;aeroDone();}
-  },200);
-}
 /* Kickboxing: the daily paste carries no workouts, so the app only knew
    about a session after the weekly file. One tap logs it the same day;
    the watch's numbers replace the entry when they arrive. */
 function openKick(){
-  openSheet('<div style="padding:0 20px 20px"><div style="font-size:15px;margin-bottom:6px">Kickboxing</div>'+
+  openSheet('<div style="padding:0 20px 20px"><div style="font-size:17px;margin-bottom:6px">Kickboxing</div>'+
     '<div class="muted" style="margin-bottom:14px">How long was the session? It counts as a hard block. Your watch adds the heart rate with the next file import.</div>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap">'+[30,45,60,75,90].map(m=>
       '<button class="btn" style="width:auto;flex:1;margin:0;padding:14px 4px" onclick="kickSave('+m+')">'+m+'</button>').join('')+'</div>'+
@@ -2298,26 +1561,6 @@ function kickSave(mins){
   if(!DB.get('aero_start'))DB.set('aero_start',TODAY);
   closeSheet();renderAll();
   toast('Kickboxing logged');
-}
-function aeroSave(){
-  const rope=ropeProtocol();
-  const jog=jogProtocol();
-  const mins=aeroMode==='rope'?Math.round(rope.sets*(rope.work+rope.rest)/60)
-    :aeroMode==='jogwalk'?Math.round(jog.rounds*(jog.walk+jog.jog)/60)
-    :aeroMode==='jog'?jogMinutes()
-    :aeroMinutes();
-  openSheet('<div style="padding:0 20px"><div style="font-size:15px;margin-bottom:6px">Anything flare up?</div>'+
-    '<div class="muted" style="margin-bottom:16px">Heaviness, bearing down, urgency or leakage — during or right after the block.</div>'+
-    '<div style="display:flex;gap:8px"><button class="btn" style="width:auto;flex:1;margin:0" onclick="aeroConfirm(false,'+mins+')">No</button>'+
-    '<button class="btn" style="width:auto;flex:1;margin:0;background:var(--yd);border-color:rgba(251,191,36,.35);color:var(--yellow)" onclick="aeroConfirm(true,'+mins+')">Yes</button></div></div>');
-}
-function aeroConfirm(pelvic,mins){
-  const l=manualAeroLog();
-  l.push({date:TODAY,mode:aeroMode,minutes:mins,week:aeroWeek(),hrv:S.hrv||null,pelvic:!!pelvic,ts:Date.now()});
-  DB.set('aero_log',l);
-  if(!DB.get('aero_start'))DB.set('aero_start',TODAY);
-  closeSheet();aeroReset();aeroMode='stepup';renderAll();
-  toast(pelvic?'Logged — symptoms noted':'Aerobic block logged');
 }
 
 /* ═══ BREATHING ═══
@@ -2381,7 +1624,7 @@ function breathSave(){
 function breathClose(){
   breathStop();breathSave();
   el('breath').classList.remove('on');
-  renderFoot();
+  renderToday();
 }
 function breathMin(){
   if(BR.running)return;
@@ -2409,13 +1652,6 @@ function logBp(){
    One question: which way am I going. Six tiles answer it at a glance,
    each against the same four weeks; a tap opens the chart. Then the two
    things he trains: runs and strength. */
-let progRange=90,progOpen=null,strAll=false;
-function setRange(n){progRange=n;renderProgress();}
-function rangeBar(){
-  return '<div class="tabs" style="margin:0 16px 12px">'+
-    [[30,'30 days'],[90,'3 months'],[120,'All']].map(([n,l])=>
-      '<button class="'+(progRange===n?'on':'')+'" onclick="setRange('+n+')">'+l+'</button>').join('')+'</div>';
-}
 /* A single morning against a single morning four weeks ago is noise.
    Compare the 7-day mean with the 7-day mean that ended back then. */
 function trend28(name,ser){
@@ -2427,29 +1663,6 @@ function trend28(name,ser){
   return +(now-then).toFixed(2);
 }
 const EM_D='—';
-function tile(o){
-  const open=progOpen===o.key;
-  let col='var(--t3)',arrow='';
-  const has=o.d!==null&&o.d!==undefined;
-  if(has){
-    arrow='→';col='var(--t2)';
-    if(Math.abs(o.d)>=o.thr){
-      const good=o.better==='down'?o.d<0:o.d>0;
-      col=good?'var(--green)':'var(--red)';
-      arrow=o.d>0?'↑':'↓';
-    }
-  }
-  const dt=!has?'':' '+(o.d>0?'+':'')+(o.fmt?o.fmt(o.d):o.d.toFixed(o.dec));
-  return '<div onclick="toggleMetric(\''+o.key+'\')" style="cursor:pointer;background:var(--bg2);border:1px solid '+
-    (open?'var(--line2)':'var(--line)')+';border-radius:12px;padding:12px 13px">'+
-    '<div class="muted" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase">'+o.label+'</div>'+
-    '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:5px">'+
-      '<span style="font-family:\'Instrument Serif\',serif;font-size:23px">'+(o.val||EM_D)+
-      (o.unit?'<span style="font-size:11px;color:var(--t3)"> '+o.unit+'</span>':'')+'</span>'+
-      '<span style="color:'+col+';font-size:12px">'+arrow+dt+'</span>'+
-    '</div><div class="muted" style="font-size:10px;margin-top:3px'+(o.warn?';color:var(--yellow)':'')+'">'+(o.sub||'vs 4 weeks ago')+'</div></div>';
-}
-function toggleMetric(k){progOpen=progOpen===k?null:k;renderProgress();}
 function metricCard(name,cur,unit,data,better,dec,noteText){
   if(!data.length)return '<div class="metric"><div class="m-name">'+name+'</div><div class="muted" style="margin-top:6px">No data yet</div></div>';
   const first=data[0],diff=cur-first;
@@ -2477,8 +1690,8 @@ function runRow(r){
   const main=r.cont?r.cont+' min'+(r.sKmh?' · '+r.sKmh.toFixed(1)+' km/h'+(r.sHr?' · '+r.sHr+' bpm':''):'')
     :Math.round(r.min)+' min total'+(r.avg?' · '+r.avg+' bpm avg':'');
   return '<div class="rrow" style="display:block"><div class="row" style="align-items:baseline">'+
-    '<span style="font-size:12px">'+shortDate(r.date)+'</span>'+
-    '<span style="font-size:12px;white-space:nowrap;color:'+(f.length||!r.cont?'var(--t3)':'var(--t1)')+'">'+main+'</span></div>'+
+    '<span style="font-size:15px">'+shortDate(r.date)+'</span>'+
+    '<span style="font-size:15px;white-space:nowrap;color:'+(f.length||!r.cont?'var(--t3)':'var(--t1)')+'">'+main+'</span></div>'+
     '<div class="muted" style="margin-top:3px">'+r.km.toFixed(2)+' km in '+Math.round(r.min)+' min'+
       (r.zN?' · <span style="color:'+(r.zHi>=5?'var(--yellow)':'inherit')+'">'+r.zHi+' min above '+ZONE.moderate[1]+'</span>':'')+
       (f.length?' · '+f.join(', '):'')+'</div></div>';
@@ -2520,51 +1733,6 @@ function drawRuns(id,det){
     x.fillStyle=clean?'#B4B4BE':'#85858F';x.fillText(r.sHr?r.sHr+' bpm':EM_D,cx,hh-19);
     x.fillStyle='#85858F';x.fillText((+r.date.slice(8))+' '+MON[+r.date.slice(5,7)-1],cx,hh-5);
   });
-}
-function toggleStr(){strAll=!strAll;renderProgress();}
-function renderProgress(){
-  const b=el('p-body'),R=progRange;
-  const w=(DB.get('weight_log')||[]),lw=w.length?w[w.length-1]:null;
-  const wAge=lw?daysBetween(lw.date,TODAY):null;
-  const wThen=lw?w.filter(r=>r.date<=addDays(lw.date,-21)).pop():null;
-  const wFresh=lw&&wAge<=14;
-  const st=stepsAvg();
-  const sl=sleepRecords();
-  const M={
-    hrv:{label:'HRV',cur:S.hrv7,unit:'ms',d:trend28('heart_rate_variability'),better:'up',dec:1,thr:0.5,
-      data:vals('heart_rate_variability',R),
-      note:S.hrvBand?'Your normal band is '+S.hrvBand[0].toFixed(0)+'–'+S.hrvBand[1].toFixed(0)+' ms over the last 60 days. Inside it is the good signal, not a number that has to keep rising.':''},
-    rhr:{label:'Resting HR',cur:mean(S.rhrV.slice(-7)),unit:'bpm',d:trend28('resting_heart_rate'),better:'down',dec:0,thr:0.5,
-      data:vals('resting_heart_rate',R)},
-    vo2:{label:'VO2max',cur:S.vo2,unit:'',d:trend28('vo2_max'),better:'up',dec:1,thr:0.3,
-      data:vals('vo2_max',R),note:'A trailing estimate from outdoor walks and runs. A hilly or bad-day run pulls it down for a week or two.'},
-    sleep:{label:'Sleep',cur:mean(sl.slice(-7).map(x=>x.totalSleep||0)),unit:'h',d:trend28('',sleepSeries()),better:'up',dec:1,thr:0.3,
-      data:sl.slice(-R).map(x=>x.totalSleep||0).filter(x=>x>0)},
-    steps:{label:'Steps a day',cur:st,unit:'',d:trend28('step_count'),better:'up',dec:0,thr:300,
-      data:vals('step_count',R),fmt:v=>(v<0?'-':'')+fmtK(Math.abs(v)),
-      note:'Daily volume is the lever your own data points at: more steps one day, better HRV the next morning.'}
-  };
-  const t=k=>tile({key:k,label:M[k].label,val:M[k].cur?(k==='steps'?fmtK(M[k].cur):M[k].cur.toFixed(M[k].dec)):'',
-    unit:M[k].unit,d:M[k].d,better:M[k].better,dec:M[k].dec,thr:M[k].thr,fmt:M[k].fmt||null});
-  const wTile=tile({key:'weight',label:'Weight',val:lw?lw.kg.toFixed(1):'',unit:'kg',
-    d:wFresh&&wThen?+(lw.kg-wThen.kg).toFixed(1):null,better:'down',dec:1,thr:0.3,
-    sub:!lw?'not logged yet':wFresh?(wThen?'vs '+shortDate(wThen.date):'logged '+shortDate(lw.date)):'last weighed '+shortDate(lw.date),
-    warn:lw&&!wFresh});
-  let detail='<div class="muted" style="margin:0 20px 14px">Tap a tile for the chart.</div>';
-  if(progOpen==='weight'){
-    detail=weightCard()+(w.length>1?'<div class="metric" style="padding:12px 14px"><canvas id="c-wt" style="height:56px"></canvas></div>':'')+
-      '<button class="btn" onclick="openMeasure()">Log weight</button>';
-    if(w.length>1)setTimeout(()=>{const c=el('c-wt');if(c){c.dataset.h=56;sparkline('c-wt',w.map(r=>r.kg),'#B4B4BE');}},0);
-  } else if(progOpen&&M[progOpen]){
-    const m=M[progOpen];
-    detail=rangeBar()+metricCard(m.label,m.cur||0,m.unit,m.data,m.better,m.dec,m.note);
-  }
-  b.innerHTML=
-    '<div class="tiles">'+t('hrv')+t('rhr')+t('vo2')+t('sleep')+t('steps')+wTile+'</div>'+
-    detail+
-    '<div class="sec">Runs</div>'+runsCard()+
-    '<div class="sec">Strength · working weights</div>'+weightsTable(strAll?99:5)+
-    (monthsCard()?'<div class="sec">Month by month</div>'+monthsCard():'');
 }
 
 /* ═══ MONTHS ═══
@@ -2609,7 +1777,7 @@ function monthsCard(){
     ['Month','HRV','RHR','VO2','Steps','Weight'].map((x,i)=>'<span class="muted" style="flex:'+(i?1:1.15)+';text-align:'+(i?'right':'left')+'">'+x+'</span>').join('')+'</div>';
   const rows=keys.map(k=>{
     const w=wl.filter(r=>r.date.slice(0,7)===k).map(r=>r.kg);
-    return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:12px">'+
+    return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:15px">'+
       '<span style="flex:1.15;white-space:nowrap">'+MON[+k.slice(5)-1]+(k.slice(0,4)===TODAY.slice(0,4)?'':' ’'+k.slice(2,4))+'</span>'+
       cell(mo[k].hrv,1)+cell(mo[k].rhr,0)+cell(mo[k].vo2,1)+cell(mo[k].steps,0,true)+
       '<span style="flex:1;text-align:right'+(w.length?'':';color:var(--t3)')+'">'+(w.length?mean(w).toFixed(1):'–')+'</span></div>';
@@ -2647,15 +1815,15 @@ function weightCard(){
   return '<div class="card">'+
     '<div class="row" style="align-items:flex-end;margin-bottom:12px">'+
       '<div><div style="font-family:\'Instrument Serif\',serif;font-size:32px">'+t.now.toFixed(1)+
-      '<span style="font-size:12px;color:var(--t3)"> kg</span></div>'+
+      '<span style="font-size:15px;color:var(--t3)"> kg</span></div>'+
       '<div class="muted" style="margin-top:2px'+(t.age>14?';color:var(--yellow)':'')+'">'+
         (t.age>14?'last weighed '+shortDate(t.date)+' · '+t.age+' days ago':t.n+' readings since '+shortDate(t.all.date))+'</div></div>'+
-      '<div style="text-align:right"><div style="color:'+col(t.all.perWeek)+';font-size:13px">'+
+      '<div style="text-align:right"><div style="color:'+col(t.all.perWeek)+';font-size:16px">'+
       (t.all.diff>0?'+':'')+t.all.diff+' kg since '+shortDate(t.all.date)+'</div><div class="muted">'+
       (t.all.perWeek>0?'+':'')+t.all.perWeek+' kg / week</div></div></div>'+
     t.rows.map(function(r){return '<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)">'+
       '<span class="muted">last '+r.label+'</span>'+
-      '<span style="font-size:12px">'+r.from.toFixed(1)+' → '+t.now.toFixed(1)+
+      '<span style="font-size:15px">'+r.from.toFixed(1)+' → '+t.now.toFixed(1)+
       ' <span style="color:'+col(r.perWeek)+'">'+(r.diff>0?'+':'')+r.diff+'</span>'+
       ' <span class="muted">'+(r.perWeek>0?'+':'')+r.perWeek+'/wk</span></span></div>';}).join('')+
     '<div class="muted" style="margin-top:9px;line-height:1.6">Half a kilo a week is the sustainable rate — faster costs muscle.</div>'+
@@ -2677,8 +1845,8 @@ function weightsTable(limit){
   const show=rows.slice(0,limit||rows.length);
   return '<div class="card" style="padding-bottom:8px">'+show.map(r=>
     '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">'+
-    '<span style="font-size:12px">'+h(r.name)+'<span class="muted" style="font-size:10px"> · '+shortDate(r.date)+'</span></span>'+
-    '<span style="font-size:12px">'+r.kg+' kg'+
+    '<span style="font-size:15px">'+h(r.name)+'<span class="muted" style="font-size:13px"> · '+shortDate(r.date)+'</span></span>'+
+    '<span style="font-size:15px">'+r.kg+' kg'+
       (Math.abs(r.d)>=0.5?' <span style="color:'+(r.d>0?'var(--green)':'var(--t3)')+'">'+(r.d>0?'+':'')+r.d.toFixed(1)+'</span>':'')+
     '</span></div>').join('')+
     (rows.length>5?'<button class="lnk" style="margin-top:4px" onclick="toggleStr()">'+
@@ -2689,142 +1857,34 @@ function weightsTable(limit){
 /* ═══ HISTORY AS WEEKS ═══
    Twenty-five identical cards told him nothing. The week is the unit he
    can actually steer: it is where the imbalance shows up. */
-let histOpen=null;
-function toggleWeek(k){histOpen=histOpen===k?null:k;renderHistory();}
-function weekRows(n){
-  const ex=Object.fromEntries(metricSeries('apple_exercise_time',200));
-  const st=Object.fromEntries(metricSeries('step_count',200));
-  const hv=Object.fromEntries(metricSeries('heart_rate_variability',200));
-  const sess=sessions(), aero=aeroLog();
-  const rows=[];
-  for(let w=0;w<n;w++){
-    const a=addDays(weekStart(),-7*w), b=addDays(a,6);
-    const inW=d=>d>=a&&d<=b&&d<=TODAY;
-    const ss=sess.filter(x=>inW(x.date)&&!x.skipped&&STR_TYPES.includes(x.type));
-    const aa=aero.filter(x=>inW(x.date));
-    const ds=Object.keys(ex).filter(inW);
-    const hs=Object.keys(hv).filter(inW).map(k=>hv[k]);
-    const sp=Object.keys(st).filter(inW).map(k=>st[k]);
-    if(!ss.length&&!aa.length&&!hs.length)continue;
-    rows.push({key:a,a,b,str:ss.length,aer:aa.length,
-      hrv:hs.length?mean(hs):0, steps:sp.length?mean(sp):0,
-      min:ds.length?ds.reduce((x,k)=>x+ex[k],0):0,
-      sessions:ss, aeros:aa, current:w===0});
-  }
-  return rows;
-}
 /* ═══ THIS WEEK AGAINST THE LAST FOUR ═══
    What he did, not what the watch measured: the measured side is on
    Progress. A week still running is compared on what it has so far. */
-function weekStats(off){
-  const a=addDays(weekStart(),-7*off),b=addDays(a,6);
-  const inW=d=>d>=a&&d<=b&&d<=TODAY;
-  const st=metricSeries('step_count',45).filter(e=>inW(e[0])).map(e=>e[1]);
-  const runs=runList().filter(r=>inW(r.date));
-  return {
-    str:realSessions().filter(x=>inW(x.date)).length,
-    runs:runs.length,
-    runMin:Math.round(runs.reduce((s,r)=>s+(r.min||0),0)),
-    steps:st.length?Math.round(mean(st)):0,
-    pu:dailySum('pu',a,b),su:dailySum('su',a,b)
-  };
-}
-function weekCompare(){
-  const cur=weekStats(0),prev=[1,2,3,4].map(weekStats);
-  const avg=k=>mean(prev.map(p=>p[k]).filter(v=>v>0||k!=='steps'));
-  const av=k=>prev.reduce((s,p)=>s+p[k],0)/prev.length;
-  const day=((new Date(TODAY).getDay()+6)%7)+1;
-  const rows=[
-    ['Strength sessions',cur.str,av('str'),1,0.5],
-    ['Runs',cur.runs,av('runs'),1,0.5],
-    ['Run minutes',cur.runMin,av('runMin'),0,8],
-    ['Steps a day',cur.steps,avg('steps'),0,500],
-    ['Push-ups',cur.pu,av('pu'),0,20],
-    ['Sit-ups',cur.su,av('su'),0,20]
-  ];
-  const fm=(v,dec,k)=>k?fmtK(v):(dec&&v%1?v.toFixed(1):String(Math.round(v)));
-  const body=rows.map(([l,c,a,dec,thr])=>{
-    const steps=l==='Steps a day';
-    const col=c-a>=thr?'var(--green)':(a-c>=thr&&day>=5)?'var(--yellow)':'var(--t1)';
-    return '<div class="row" style="padding:8px 0;border-top:1px solid var(--line)">'+
-      '<span class="muted" style="flex:1.6;color:var(--t2)">'+l+'</span>'+
-      '<span style="flex:1;text-align:right;font-size:13px;color:'+col+'">'+(steps&&!c?'–':fm(c,0,steps))+'</span>'+
-      '<span class="muted" style="flex:1;text-align:right">'+(steps&&!a?'–':fm(a,dec,steps))+'</span></div>';
-  }).join('');
-  return '<div class="card" style="padding-bottom:8px">'+
-    '<div class="row" style="padding-bottom:8px"><span class="muted" style="flex:1.6">Day '+day+' of 7</span>'+
-    '<span class="muted" style="flex:1;text-align:right">this week</span><span class="muted" style="flex:1;text-align:right">avg of 4</span></div>'+
-    body+'</div>';
-}
 
-function renderHistory(){
-  const sess=sessions(),aero=aeroLog();
-  const byDate={};
-  sess.forEach(x=>{byDate[x.date]=x.skipped?'r':(x.type==='rest'?'r':'s');});
-  aero.forEach(a=>{if(byDate[a.date]!=='s')byDate[a.date]='a';});
-  // 8 weeks, each row labelled with the Monday it starts on
-  const end=new Date(TODAY);end.setDate(end.getDate()+(6-((end.getDay()+6)%7)));
-  let grid='<em></em>'+WD.map(x=>'<em>'+x+'</em>').join('');
-  for(let wk=7;wk>=0;wk--){
-    const mon=new Date(end);mon.setDate(mon.getDate()-(wk*7+6));
-    grid+='<u>'+(+iso(mon).slice(8))+' '+MON[mon.getMonth()]+'</u>';
-    for(let dd=0;dd<7;dd++){
-      const d=new Date(mon);d.setDate(d.getDate()+dd);const k=iso(d);
-      grid+='<i class="'+(k>TODAY?'':(byDate[k]||''))+(k===TODAY?' t':'')+'"></i>';
-    }
-  }
-  const rows=weekRows(12).map(r=>{
-    const open=histOpen===r.key;
-    const strCol=r.str>=2?'var(--green)':'var(--t2)';
-    const label=(+r.a.slice(8))+' '+MON[new Date(r.a).getMonth()]+' \u2013 '+
-      (+r.b.slice(8))+' '+MON[new Date(r.b).getMonth()];
-    const detail=!open?'':'<div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)">'+
-      (r.sessions.length?r.sessions.map(x=>{
-        const n=x.exercises?Object.keys(x.exercises).length:0;
-        const done=x.exercises?Object.values(x.exercises).flat().filter(y=>y.done).length:0;
-        const tot=x.exercises?Object.values(x.exercises).flat().length:0;
-        return '<div class="row" style="padding:3px 0"><span class="muted" style="color:var(--green)">'+
-          h(typeName(x.type))+'</span><span class="muted">'+x.date.slice(5)+(n?' \u00B7 '+done+'/'+tot+' sets':'')+'</span></div>';
-      }).join(''):'<div class="muted">No strength session this week</div>')+
-      r.aeros.map(x=>'<div class="row" style="padding:3px 0"><span class="muted" style="color:var(--blue)">'+
-        h(modeName(x.mode))+(x.auto?' \u00B7 watch':'')+'</span><span class="muted">'+x.date.slice(5)+
-        (x.km?' \u00B7 '+x.km+' km':'')+' \u00B7 '+x.minutes+' min'+(x.avg?' \u00B7 '+x.avg+' bpm':'')+'</span></div>').join('')+
-      '</div>';
-    return '<div class="hcard" onclick="toggleWeek(\''+r.key+'\')" style="cursor:pointer'+
-      (open?';border-color:var(--line2)':'')+'">'+
-      '<div class="row"><div style="font-size:12px">'+label+
-        (r.current?' <span class="muted" style="font-size:10px">this week</span>':'')+'</div>'+
-      '<div class="muted" style="font-size:11px">'+(open?'\u2212':'+')+'</div></div>'+
-      '<div class="muted" style="margin-top:5px">'+
-        '<span style="color:'+strCol+'">'+r.str+' strength</span> \u00B7 '+
-        '<span style="color:var(--blue)">'+r.aer+' aerobic</span>'+
-        (r.hrv?' \u00B7 HRV '+r.hrv.toFixed(0):'')+(r.steps?' \u00B7 '+fmtK(Math.round(r.steps/100)*100)+' steps':'')+
-      '</div>'+detail+'</div>';
-  }).join('');
-  el('h-body').innerHTML='<div class="sec" style="margin-top:4px">This week against your last four</div>'+weekCompare()+
-    '<div class="card"><div class="hgrid2">'+grid+'</div>'+
-    '<div class="row" style="margin-top:12px;justify-content:flex-start;gap:18px"><span class="muted"><span style="color:var(--green)">\u25A0</span> strength</span>'+
-    '<span class="muted"><span style="color:var(--blue)">\u25A0</span> aerobic</span></div></div>'+
-    '<div class="sec">Week by week</div>'+
-    (rows||'<div class="card"><div class="muted">Nothing logged yet</div></div>');
-}
 
 /* ═══ 22. SETTINGS ═══ */
 function openSettings(){
   const st=DB.get('settings')||{restSec:90};
   openSheet('<div style="padding:0 16px">'+
-    '<div class="sec" style="margin:8px 0 10px">Settings</div>'+
+    '<div class="sec" style="margin:8px 0 10px">More</div>'+
+    '<div class="card" style="margin:0 0 10px;padding:6px 18px">'+
+      '<button class="rowbtn flat" style="border-top:none" onclick="closeSheet();openBreath()"><span>Breathing<small>4 seconds in, 6 out</small></span><b>\u203A</b></button>'+
+      '<button class="rowbtn flat" onclick="openMeasure()"><span>Weight and blood pressure</span><b>\u203A</b></button>'+
+      '<button class="rowbtn flat" onclick="openFeel()"><span>How do you feel</span><b>\u203A</b></button>'+
+      '<button class="rowbtn flat" onclick="openDaily()"><span>Push-ups and sit-ups</span><b>\u203A</b></button>'+
+    '</div>'+
+    '<div class="sec">Settings</div>'+
     '<div class="card" style="margin:0 0 10px">'+
       srow('Core level','Steps up every 14 sessions',
         '<div class="step"><div onclick="bumpCore(-1)">\u2212</div><b>'+S.core+'</b><div onclick="bumpCore(1)">+</div></div>')+
       srow('Rest timer',st.restSec+' seconds between sets',
-        '<div class="step"><div onclick="bumpRest(-15)">\u2212</div><b style="font-size:14px">'+st.restSec+'</b><div onclick="bumpRest(15)">+</div></div>')+
-      srow('Aerobic blocks per week',AERO_TARGET+' a week'+(AERO_TARGET>=4?' \u00B7 back-to-back days allowed':' \u00B7 a day between blocks'),
-        '<div class="step"><div onclick="bumpAero(-1)">\u2212</div><b>'+AERO_TARGET+'</b><div onclick="bumpAero(1)">+</div></div>')+
+        '<div class="step"><div onclick="bumpRest(-15)">\u2212</div><b style="font-size:17px">'+st.restSec+'</b><div onclick="bumpRest(15)">+</div></div>')+
+      srow('Your week',schedule().filter(x=>x==='lift').length+' lifts and '+schedule().filter(x=>x==='run').length+' runs, on days you pick',
+        '<div class="step"><div onclick="openSchedule()" style="width:auto;padding:0 14px">Change</div></div>')+
       srow('Exercises',excluded().length?excluded().length+' turned off':'All available',
-        '<div class="step"><div onclick="openExercises()" style="width:auto;padding:0 12px;font-size:12px">Manage</div></div>')+
+        '<div class="step"><div onclick="openExercises()" style="width:auto;padding:0 12px;font-size:15px">Manage</div></div>')+
       srow('Strength program','Full body A and B, the same lifts every time',
-        '<div class="step"><div onclick="openProgram()" style="width:auto;padding:0 12px;font-size:12px">Edit</div></div>')+
+        '<div class="step"><div onclick="openProgram()" style="width:auto;padding:0 12px;font-size:15px">Edit</div></div>')+
     '</div>'+
     '<div class="sec">Health data</div>'+
     '<div class="card" style="margin:0 0 10px">'+
@@ -2843,10 +1903,10 @@ function openSettings(){
       '<button class="btn btn-quiet" style="width:100%;margin:0;color:var(--red)" onclick="wipeAll()">Erase all data</button>'+
     '</div>'+
     '<div class="card" style="margin:0 0 10px"><div class="muted" style="line-height:1.7">'+
-      'Decisions run off your 7-day HRV trend, not a single morning \u2014 one reading is too noisy to act on. '+
+      'The week decides, not the morning. Your day-to-day HRV does not follow from the day before, so the plan reads the 7-day average against your own 60-day band. '+
       'Apple Watch reports SDNN and measures roughly 8 ms low against a chest strap, so your own trend is meaningful but the absolute number should not be compared with published norms.'+
     '</div></div>'+
-    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v12.0 \u00B7 single file \u00B7 data stored on this device</div>'+
+    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.0 \u00B7 single file \u00B7 data stored on this device</div>'+
   '</div>');
 }
 /* Everything I would ask about if something is not working. */
@@ -2898,7 +1958,7 @@ function storageUsed(){
 function diagRow(l,v,ok){
   const col=ok===undefined?'var(--t2)':ok?'var(--green)':'var(--red)';
   return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">'+
-    '<span class="muted">'+l+'</span><span style="color:'+col+';font-size:12px;text-align:right;max-width:60%">'+h(String(v))+'</span></div>';
+    '<span class="muted">'+l+'</span><span style="color:'+col+';font-size:15px;text-align:right;max-width:60%">'+h(String(v))+'</span></div>';
 }
 function openDiag(){
   const c=ctx;
@@ -2910,7 +1970,7 @@ function openDiag(){
   openSheet('<div style="padding:0 16px">'+
     '<div class="sec" style="margin:8px 0 10px">Diagnostics</div>'+
     '<div class="card" style="margin:0 0 10px">'+
-      diagRow('App version','v12.0')+
+      diagRow('App version','v13.0')+
       diagRow('Installed as app',standalone?'yes':'no, running in browser',standalone)+
       diagRow('Service worker',sw?'active':'not controlling this page',!!sw)+
       diagRow('Today (app)',TODAY)+
@@ -2967,14 +2027,14 @@ function hardReload(){
 }
 function copyDiag(){
   const c=ctx;
-  const rep=['Recovery v12.0',
+  const rep=['Recovery v13.0',
     'today='+TODAY,'device='+new Date().toString().slice(0,24),
     'standalone='+(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true),
     'sw='+!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
     'audio='+(c?c.state:'none'),'keepalive='+!!keepAlive,'scheduled='+scheduled.length,
     'wakelock='+!!wake,'vibrate='+!!navigator.vibrate,
     'storage='+storageUsed(),'sessions='+sessions().length,'aero='+aeroLog().length,
-    'hrv7='+(S.hrv7||0).toFixed(1),'verdict='+S.verdict.k,
+    'hrv7='+(S.hrv7||0).toFixed(1),'status='+S.status.k+' todo='+S.today.todo,
     'lastError='+(LASTERR||'none'),
     'ua='+navigator.userAgent].join('\n');
   (navigator.clipboard?navigator.clipboard.writeText(rep):Promise.reject())
@@ -3002,10 +2062,6 @@ function openExercises(){
     '<div style="height:24px"></div></div>');
 }
 function srow(l,s,ctrl){return '<div class="srow"><div><div class="s-l">'+l+'</div><div class="s-s">'+s+'</div></div>'+ctrl+'</div>';}
-function bumpAero(d){
-  DB.set('aero_target',Math.min(5,Math.max(2,AERO_TARGET+d)));
-  derive();openSettings();renderToday();
-}
 function bumpCore(d){DB.set('core_level_manual',Math.min(5,Math.max(1,S.core+d)));derive();openSettings();renderToday();}
 function bumpRest(d){const st=DB.get('settings')||{restSec:90};st.restSec=Math.min(300,Math.max(30,(st.restSec||90)+d));DB.set('settings',st);openSettings();}
 
@@ -3035,7 +2091,7 @@ function fileImport(input){
 }
 function manualImport(){
   openSheet('<div style="padding:0 16px"><div class="sec" style="margin:8px 0 10px">Paste health data</div>'+
-    '<textarea id="imp" style="width:100%;height:180px;background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--t1);font-size:12px" placeholder="Paste the HealthAutoExport JSON"></textarea>'+
+    '<textarea id="imp" style="width:100%;height:180px;background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--t1);font-size:15px" placeholder="Paste the HealthAutoExport JSON"></textarea>'+
     '<button class="btn btn-go" style="width:100%;margin:10px 0 20px" onclick="ingest(document.getElementById(\'imp\').value)">Import</button></div>');
   setTimeout(()=>{const t=el('imp');if(t)t.focus();},300);
 }
@@ -3169,7 +2225,7 @@ function buildPatterns(){
 function logVerdict(){
   const l=DB.get('advice_log')||[];
   if(l.some(a=>a.date===TODAY))return;
-  l.push({date:TODAY,state:S.verdict.k,why:S.verdict.why[0]||'',hrv:S.hrv||null,ready:S.ready?S.ready.total:null,ts:Date.now()});
+  l.push({date:TODAY,state:S.status.k,todo:S.today.todo,why:S.status.why[0]||'',hrv:S.hrv||null,hrv7:S.hrv7?+S.hrv7.toFixed(1):null,ts:Date.now()});
   DB.set('advice_log',l.slice(-120));
 }
 /* ═══ 26. MONTHLY SUMMARY ═══ */
@@ -3217,7 +2273,7 @@ function monthlySummary(){
     coreLevel:S.core,
     weight:wt.length?{latest:wt[wt.length-1].kg,change:+(wt[wt.length-1].kg-wt[0].kg).toFixed(1),readings:wt.length}:null,
     bloodPressure:bp.length?{readings:bp.length,latest:bp[bp.length-1].sys+'/'+bp[bp.length-1].dia}:null,
-    recovery:S.ready?S.ready.total:null,
+    weekStatus:S.status.k,
     breathing:{sessions:breathLog().filter(b=>b.date>=from).length,
       minutes:breathLog().filter(b=>b.date>=from).reduce((a,b)=>a+(b.min||0),0)},
     runs:runList().filter(r=>r.date>=from).map(r=>({date:r.date,km:r.km,minutes:r.min,avgHr:r.avg,
@@ -3231,7 +2287,7 @@ function showMonthly(){
   openSheet('<div style="padding:0 16px">'+
     '<div class="sec" style="margin:8px 0 10px">30-day summary</div>'+
     '<div class="muted" style="margin-bottom:10px">Copy this into a chat for a full analysis.</div>'+
-    '<textarea id="mo" style="width:100%;height:300px;background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--t2);font-size:11px;line-height:1.5">'+h(j)+'</textarea>'+
+    '<textarea id="mo" style="width:100%;height:300px;background:var(--bg3);border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--t2);font-size:14px;line-height:1.5">'+h(j)+'</textarea>'+
     '<button class="btn" style="width:100%;margin:8px 0 0" onclick="copyMonthly()">Copy to clipboard</button>'+
     '<button class="btn btn-quiet" style="width:100%;margin:6px 0 20px" onclick="downloadMonthly()">Download as file</button></div>');
 }
@@ -3249,6 +2305,546 @@ function downloadMonthly(){
 /* ═══ 23. SHEET + NAV + BOOT ═══ */
 function openSheet(html){el('sheet-body').innerHTML=html;el('sheet').classList.add('on');el('sheet-bg').classList.add('on');}
 function closeSheet(){el('sheet').classList.remove('on');el('sheet-bg').classList.remove('on');}
+/* ═══════════════════════════════════════════════════════════════════
+   v13 · THE WEEK DECIDES, NOT THE MORNING
+   His daily HRV does not follow from the day before (lag-1 correlation
+   -0.03 over 120 days): one reading is a draw around 35 ms. The old
+   call changed on 53 of 92 days and said "strength" on 70 of them.
+   So: a fixed week he sets himself, a status from 7-day averages that
+   moves a few times a season, and a short list of hard rules.
+   ═══════════════════════════════════════════════════════════════════ */
+const KINDS=['lift','run','walk'];
+const SCHED_DEFAULT=['lift','walk','run','lift','walk','run','walk'];   // Monday first
+const STEP_GOAL=8000, HR_REF=145;
+const WD3=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DAY3=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+let showStr=false;
+
+function schedule(){
+  const s=DB.get('schedule');
+  return (Array.isArray(s)&&s.length===7&&s.every(k=>KINDS.indexOf(k)>=0))?s:SCHED_DEFAULT.slice();
+}
+function setSched(i,k){
+  const s=schedule();s[i]=k;DB.set('schedule',s);
+  renderAll();openSchedule();
+}
+function kindWord(k){return k==='lift'?'Lift':k==='run'?'Run':'Walk';}
+
+/* ── Week status: 7-day averages against his own 60-day band ── */
+function weekStatus(){
+  const B=S.hrvBand,RB=S.rhrBand,r=S.resp,why=[];
+  const thin=S.hrv7n<3;
+  const hrvLow=!!(B&&!thin&&S.hrv7<B[0]);
+  const rhrHigh=!!(RB&&S.rhr7&&S.rhr7>RB[1]+2);
+  const respHi=r?r.daysHigh:0;
+  const ill=feelHas('ill');
+  const objective=S.tempDev>0.3||respHi>=1||hrvLow||rhrHigh;
+  let k='ok';
+  if(S.tempDev>0.5){k='back';why.push('Wrist temperature is '+S.tempDev.toFixed(2)+'\u00B0C over your baseline.');}
+  else if(ill&&objective){k='back';why.push('You feel something coming on and a number agrees.');}
+  else if(respHi>=2&&hrvLow){k='back';why.push('Night breathing and 7-day HRV are both off.');}
+  else if(hrvLow){k='easy';why.push('7-day HRV is under your band.');}
+  else if(rhrHigh){k='easy';why.push('Resting heart rate is above your normal.');}
+  else if(respHi>=RESP_NIGHTS){k='easy';why.push('Night breathing is up on '+respHi+' of '+r.n+' nights.');}
+  else if(ill){k='easy';why.push('You said something may be coming on.');}
+  else if(S.tempDev>0.3){k='easy';why.push('Wrist temperature is slightly up.');}
+  return {k,why,thin,hrvLow,rhrHigh,respHi};
+}
+function statusLabel(){
+  const st=S.status;
+  return st.k==='back'?'Back off':st.k==='easy'?'Easy week':st.thin?'No recent data':'Week on track';
+}
+function statusEffect(){
+  const k=S.status.k;
+  return k==='back'?'Walking only until it settles.'
+    :k==='easy'?'Runs become walks this week. Lifts go short.'
+    :S.status.thin?'The plan runs on your schedule.':'The plan runs as scheduled.';
+}
+
+/* ── Hard rules for one day. A run that hits one moves; it is not lost. ── */
+function runVeto(){
+  const big=bigYesterday();
+  if(big)return 'Yesterday was '+big+', so the run moves a day.';
+  if(aeroYesterday())return 'You did an aerobic session yesterday, so the run moves a day.';
+  if(S.totalSleep&&S.totalSleep<6)return S.totalSleep.toFixed(1)+' hours of sleep, so the run moves a day.';
+  if(feelHas('feet'))return 'Sore feet, so the run moves a day.';
+  if(feelHas('sleep'))return 'You slept badly, so the run moves a day.';
+  if(feelHas('flat'))return 'No energy today, so the run moves a day.';
+  return '';
+}
+function lastLiftGap(){
+  const l=realSessions().filter(x=>x.date<TODAY).map(x=>x.date).sort().pop();
+  return l?daysBetween(l,TODAY):999;
+}
+/* Two lifts, two sets: the version that still happens in a thin week. */
+function shortMode(){
+  const m=DB.get('len_'+TODAY);
+  if(m==='full')return false;
+  if(m==='short')return true;
+  const g=lastLiftGap();
+  return S.status.k==='easy'||(g>7&&g<999);
+}
+function setLen(m){
+  DB.set('len_'+TODAY,m);
+  const d=DB.get('draft_'+TODAY);
+  const touched=d&&Object.values(d.marks||{}).some(x=>Object.values(x||{}).some(Boolean));
+  if(touched)return toast('Finish or save the sets you ticked first');
+  SESS=null;DB.del('draft_'+TODAY);
+  renderAll();
+}
+
+/* ── The week: what is planned, what happened, what moved ── */
+function weekPlan(forceSkip){
+  const ws=weekStart(),sched=schedule(),st=S.status.k;
+  const lifts=new Set(realSessions().map(x=>x.date));
+  const aero={};aeroLog().forEach(a=>{aero[a.date]=a;});
+  const ti=Math.max(0,Math.min(6,daysBetween(ws,TODAY)));
+  const skipped=!!forceSkip||!!DB.get('skip_'+TODAY);
+  const days=[];
+  for(let i=0;i<7;i++){
+    const d=addDays(ws,i);
+    days.push({date:d,i,base:sched[i],lift:lifts.has(d),aero:aero[d]||null,
+      past:i<ti,today:i===ti,kind:'walk',state:'planned'});
+  }
+  const has=(x,k)=>k==='lift'?x.lift:!!x.aero;
+  const target={lift:sched.filter(x=>x==='lift').length,run:sched.filter(x=>x==='run').length};
+  const done={lift:days.filter(x=>x.lift).length,run:days.filter(x=>x.aero).length};
+  const need={lift:Math.max(0,target.lift-done.lift),run:Math.max(0,target.run-done.run)};
+  days.forEach(x=>{
+    if(!x.past)return;
+    x.kind=x.lift?'lift':x.aero?'run':'walk';
+    x.state=(x.lift||x.aero)?'done':'past';
+    if(x.base!=='walk'&&!has(x,x.base))x.missed=x.base;
+  });
+  const T=days[ti];
+  const doneToday=T.lift||!!T.aero;
+  const kindAt=i=>(i<0||i>6)?'walk':days[i].kind;
+  const fits=(k,i)=>{
+    const p=kindAt(i-1),n=kindAt(i+1);
+    if(k==='lift')return p!=='lift'&&n!=='lift'&&n!=='run';
+    return p!=='lift'&&p!=='run'&&n!=='run';
+  };
+  // 1. scheduled days from today on, as long as the week still needs them
+  for(let i=ti;i<7;i++){
+    const x=days[i];
+    if(x.today){x.state='today';
+      if(doneToday){x.kind=x.lift?'lift':'run';x.state='done';continue;}
+      if(skipped){if(x.base!=='walk')x.missed=x.base;continue;}
+    }
+    const k=x.base;
+    if(k==='walk')continue;
+    if(st==='back'||(st==='easy'&&k==='run')){x.eased=k;continue;}
+    if(need[k]>0&&kindAt(i-1)!=='lift'&&!(k==='run'&&kindAt(i-1)==='run')){x.kind=k;need[k]--;}
+    else if(need[k]>0&&x.today)x.missed=k;
+  }
+  // 2. what is still owed goes on the next free walking day
+  const placed={lift:[],run:[]};
+  if(st!=='back'){
+    for(let i=ti;i<7;i++){
+      const x=days[i];
+      if(x.kind!=='walk'||x.state==='done'||x.eased)continue;
+      if(x.today&&skipped)continue;
+      const order=['lift','run'].filter(k=>need[k]>0&&!(k==='run'&&st==='easy'));
+      for(const k of order){
+        if(fits(k,i)){x.kind=k;x.moved=true;need[k]--;placed[k].push(x.date);break;}
+      }
+    }
+  }
+  // 3. name where a missed day went
+  ['lift','run'].forEach(k=>{
+    const targets=days.filter(x=>(x.past||x.state==='done')&&has(x,k)&&x.base!==k).map(x=>x.date).concat(placed[k]);
+    days.filter(x=>x.missed===k).forEach((x,j)=>{if(targets[j])x.to=targets[j];});
+  });
+  return {days,ti,target,done,need,skipped,manualSkip:!!DB.get('skip_'+TODAY)};
+}
+function todayPlan(){
+  let W=weekPlan(false),T=W.days[W.ti],veto='';
+  if(T.state!=='done'&&T.kind==='run'){
+    veto=runVeto();
+    if(veto){W=weekPlan(true);T=W.days[W.ti];}
+  }
+  const st=S.status;
+  let todo=T.state==='done'?'done':st.k==='back'?'rest':T.kind;
+  let title,lead='';
+  if(todo==='done')title='Done today';
+  else if(todo==='rest'){title='Rest today';lead=st.why[0]+' '+statusEffect();}
+  else if(todo==='run'){title='Run today';if(T.moved)lead='Moved here from earlier this week.';}
+  else if(todo==='lift'){title=S.short?'Short lift':'Lift today';
+    if(st.k==='easy')lead=st.why[0]+' '+statusEffect();
+    else if(S.short&&DB.get('len_'+TODAY)!=='short')lead=lastLiftGap()+' days since your last lift, so the short version is the default.';
+    else if(T.moved)lead='Moved here from earlier this week.';}
+  else{title='Walk today';
+    if(veto)lead=veto;
+    else if(W.manualSkip&&T.missed)lead=T.to?'You moved today\u2019s '+T.missed+' to '+dayName(T.to)+'.':'You skipped today\u2019s '+T.missed+'. There is no free day left for it this week.';
+    else if(T.eased)lead=st.why[0]+' '+statusEffect();
+    else if(T.missed)lead=T.to?'Today\u2019s '+T.missed+' moves to '+dayName(T.to)+'.':'Today\u2019s '+T.missed+' does not fit after yesterday. No free day is left for it this week.';}
+  return {todo,title,lead,veto,week:W,T};
+}
+function dayName(d){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(d).getDay()];}
+function day3(d){return WD3[(new Date(d).getDay()+6)%7];}
+function skipToday(){DB.set('skip_'+TODAY,true);renderAll();const T=S.today.T;toast(T.to?'Moved to '+dayName(T.to):'Skipped for this week');}
+function unskipToday(){DB.del('skip_'+TODAY);renderAll();}
+
+function derive(){
+  clearLoadCache();_part=undefined;
+  const rawToday=metricSeries('heart_rate_variability',2).filter(e=>e[0]===TODAY)[0];
+  if(rawToday&&!DB.get('am_'+TODAY))DB.set('am_'+TODAY,{hrv:rawToday[1],ts:Date.now()});
+  const hrvS=hrvSeries(130);
+  const hrvV=hrvS.map(e=>e[1]);
+  const todayHrv=hrvS.filter(e=>e[0]===TODAY).map(e=>e[1])[0];
+  const lastHrvDate=hrvS.length?hrvS[hrvS.length-1][0]:null;
+  const rhrS=metricSeries('resting_heart_rate',130);
+  const rhrV=rhrS.map(e=>e[1]);
+  const sl=sleepRecords();
+  const slToday=sl.filter(r=>(r.date||'').slice(0,10)===TODAY)[0]||{};
+  const vo2V=vals('vo2_max',90);
+  const tempS=metricSeries('apple_sleeping_wrist_temperature',28);
+  const tempV=tempS.map(e=>e[1]);
+  // a wrist-temperature reading older than two nights says nothing about today
+  const tempFresh=tempS.length&&daysBetween(tempS[tempS.length-1][0],TODAY)<=2;
+  const w7=winVals(hrvS,TODAY,7);
+  S={
+    hrv:todayHrv||last(hrvV), hrvIsToday:!!todayHrv, hrvV, hrvS,
+    hrvDate:lastHrvDate, hrvAge:lastHrvDate?daysBetween(lastHrvDate,TODAY):99,
+    hrv7:mean(w7), hrv7n:w7.length,
+    hrvBand:bandOf(bandStats(winVals(hrvS,TODAY,60),true)),
+    rhr:last(rhrV), rhrV, rhr7:mean(winVals(rhrS,TODAY,7)),
+    rhrBand:bandOf(bandStats(winVals(rhrS,TODAY,60))),
+    deep:slToday.deep||0, totalSleep:slToday.totalSleep||0,
+    vo2:last(vo2V),
+    tempDev:(tempFresh&&tempV.length>=8)?+(last(tempV)-median(tempV.slice(0,-1))).toFixed(2):0,
+    core:coreLevel(), pelvic:true
+  };
+  S.resp=respState();
+  S.feel=feelOf();
+  S.status=weekStatus();
+  S.short=shortMode();
+  updateJogLevel();
+  S.today=todayPlan();
+  S.week=S.today.week;
+}
+
+/* ═══ TODAY ═══ one screen: what, how much, and the week underneath */
+const CHECK='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#06210F" stroke-width="2.4"><path d="M4 9.5l3.2 3.2L14 5.8"/></svg>';
+function pillHTML(){
+  const st=S.status;
+  const cls=st.k==='back'?'pill red':st.k==='easy'?'pill amber':st.thin?'pill':'pill green';
+  return '<button class="'+cls+'" onclick="openStatus()"><i></i>'+statusLabel()+'</button>';
+}
+function runPanel(){
+  const jp=jogPlan(),r=runList().pop(),z=ZONE.moderate;
+  return '<div class="panel go">'+
+    '<div class="big2"><div><b>'+jp.min+'</b><span>minutes</span></div><div><b>'+z[0]+'\u2013'+z[1]+'</b><span>beats a minute</span></div></div>'+
+    '<p class="p1">Start near '+z[0]+'. Walk at '+z[1]+', jog again under 135.</p>'+
+    '<p class="p2">'+h(jp.why)+'. Minute 10: one full sentence out loud.</p>'+
+    (r&&r.zN&&r.zHi>=5?'<p class="p2" style="color:var(--yellow)">Last run had '+r.zHi+' minutes above '+z[1]+'. Keep this one under.</p>':'')+
+    '<button class="cta" onclick="markRun()">Mark done</button></div>';
+}
+function liftPanel(){
+  const d=sessionDraft(),sh=!!d.short;
+  const lifts=d.ids.filter(id=>EX_DB[id]&&EX_DB[id].muscle!=='core');
+  const cores=d.ids.length-lifts.length;
+  const last=realSessions().filter(x=>x.min).pop();
+  const mins=sh?12:(last&&last.min?Math.max(20,Math.min(60,last.min)):35);
+  const rows=lifts.map(id=>{
+    const e=EX_DB[id],t=targetFor(id),hint=progressionHint(id)||lastLine(id)||'';
+    return '<div class="lrow"><div><div class="ln">'+h(e.name)+'</div>'+
+      (hint&&sh?'<div class="ls">'+h(hint)+'</div>':'')+'</div>'+
+      '<div class="lv">'+(t.kg?t.kg+' kg':t.sets+' \u00D7 '+h(String(t.reps)))+'</div></div>';
+  }).join('');
+  return '<div class="panel">'+
+    '<div class="phead"><span>'+(sh?'Two lifts, two sets each':h(typeName(d.type))+(cores?' \u00B7 '+cores+' core':''))+'</span><span class="mono">'+mins+' min</span></div>'+
+    rows+
+    '<div class="two"><button class="cta" onclick="startGuide()">Start</button>'+
+      '<button class="alt" onclick="setLen(\''+(sh?'full':'short')+'\')">'+(sh?'Full session':'Short version')+'</button></div>'+
+    '</div>';
+}
+function walkPanel(rest){
+  const st=stepsAvg();
+  return '<div class="panel">'+
+    '<div class="big2"><div><b>'+(rest?'30\u201345':'45\u201360')+'</b><span>minutes, easy</span></div><div><b>'+fmtK(STEP_GOAL)+'</b><span>steps</span></div></div>'+
+    '<p class="p1">'+(rest?'Walking only, nothing above 130.':'Walking is the plan. It is the lever your own numbers point at.')+'</p>'+
+    (st?'<p class="p2">Your week averages '+fmtK(st)+' steps a day.</p>':'')+
+    '</div>';
+}
+function donePanel(){
+  const s=realSessions().filter(x=>x.date===TODAY).pop();
+  const a=aeroLog().filter(e=>e.date===TODAY).pop();
+  let rows='';
+  if(s){
+    const n=Object.values(s.exercises||{}).reduce((t,v)=>t+v.filter(y=>y.done).length,0);
+    rows+='<div class="lrow"><div><div class="ln">'+h(typeName(s.type))+'</div><div class="ls">'+n+' sets'+(s.min?' \u00B7 '+s.min+' min':'')+'</div></div><div class="okc">'+CHECK+'</div></div>';
+  }
+  if(a){
+    const rr=runList().filter(x=>x.date===TODAY).pop();
+    rows+='<div class="lrow"><div><div class="ln">'+h(modeName(a.mode))+'</div><div class="ls">'+a.minutes+' min'+
+      (a.km?' \u00B7 '+a.km+' km':'')+(a.avg?' \u00B7 '+a.avg+' bpm':'')+
+      (rr&&rr.zN?' \u00B7 '+rr.zHi+' min above '+ZONE.moderate[1]:'')+(a.auto?' \u00B7 from your watch':'')+'</div></div><div class="okc">'+CHECK+'</div></div>';
+  }
+  return '<div class="panel go">'+rows+'<p class="p2" style="margin-top:14px">Walking is all that is left today.</p></div>';
+}
+function todayRows(){
+  let s='';
+  if(!S.hrv)s+='<button class="rowbtn" onclick="pasteImport()"><span>No health data yet</span><b>Import</b></button>';
+  else if(S.hrvAge>=2)s+='<button class="rowbtn" onclick="pasteImport()"><span>No reading since '+dayName(S.hrvDate)+'</span><b>Import</b></button>';
+  const w=(DB.get('weight_log')||[]),lw=w.length?w[w.length-1]:null;
+  if(new Date(TODAY).getDay()===1&&(!lw||daysBetween(lw.date,TODAY)>=6))
+    s+='<button class="rowbtn" onclick="openMeasure()"><span>Monday weigh-in</span><b>Log</b></button>';
+  return s;
+}
+function todayLinks(){
+  const T=S.today,W=T.week,f=feelOf().chips.length;
+  let s='<div class="tlinks">';
+  if(T.todo==='run'||T.todo==='lift')s+='<button class="tlink" onclick="skipToday()">Not today</button>';
+  else if(W.manualSkip&&T.todo==='walk')s+='<button class="tlink" onclick="unskipToday()">Put it back</button>';
+  s+='<button class="tlink'+(f?' on':'')+'" onclick="openFeel()">'+(f?f+' noted':'Feeling off?')+'</button>'+
+    '<button class="tlink" onclick="openOther()">Log other</button></div>';
+  return s;
+}
+function weekStrip(){
+  const W=S.week,steps=Object.fromEntries(metricSeries('step_count',14));
+  const cells=W.days.map(x=>{
+    let c='',lab=kindWord(x.kind),cls='';
+    if(x.state==='done'){c='<div class="wc done">'+CHECK+'</div>';lab=x.lift?'Lift':shortMode3(x.aero);}
+    else if(x.today){c='<div class="wc now"><i></i></div>';cls=' now';}
+    else if(x.missed){c='<div class="wc dash"></div>';lab=x.to?'moved':'missed';cls=' dim';}
+    else if(x.eased){c='<div class="wc eased"></div>';cls=' eased';}
+    else if(x.past){const ok=(steps[x.date]||0)>=STEP_GOAL;c=ok?'<div class="wc done">'+CHECK+'</div>':'<div class="wc"></div>';}
+    else c='<div class="wc"></div>';
+    return '<div class="wcell'+cls+'"><u>'+WD3[x.i].charAt(0)+'</u>'+c+'<span>'+lab+'</span></div>';
+  }).join('');
+  const st=stepsAvg();
+  return '<div class="wstrip">'+cells+'</div>'+
+    '<div class="wsum">'+W.done.lift+' of '+W.target.lift+' lifts \u00B7 '+W.done.run+' of '+W.target.run+' aerobic'+
+    (st?' \u00B7 '+fmtK(st)+' steps a day':'')+'</div>';
+}
+function shortMode3(a){
+  if(!a)return 'Run';
+  return a.mode==='kick'?'Kick':a.mode==='bike'?'Ride':a.mode==='stepup'?'Steps':a.mode==='jog'||a.mode==='jogwalk'?'Run':'Cardio';
+}
+function renderToday(){
+  const d=new Date(TODAY),T=S.today;
+  el('t-date').textContent=DAY3[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()].toUpperCase();
+  el('t-pill').innerHTML=pillHTML();
+  el('t-hello').textContent=T.title;
+  const panel=T.todo==='done'?donePanel():T.todo==='run'?runPanel():T.todo==='lift'?liftPanel():walkPanel(T.todo==='rest');
+  el('t-body').innerHTML=
+    (T.lead?'<p class="lead">'+h(T.lead)+'</p>':'')+
+    panel+todayRows()+
+    (showStr?'<div id="blk-a"></div>':'')+
+    todayLinks()+
+    '<div class="wfoot">'+weekStrip()+'</div>';
+  if(showStr&&el('blk-a'))renderSession('blk-a');
+}
+function toggleManual(){showStr=!showStr;if(showStr)DB.set('sess_open_'+TODAY,true);renderToday();}
+
+/* ── Sheets that hang off Today ── */
+function openStatus(){
+  const st=S.status,B=S.hrvBand,RB=S.rhrBand,r=S.resp;
+  const line=(l,v,sub,warn)=>'<div class="lrow"><div><div class="ln">'+l+'</div>'+(sub?'<div class="ls"'+(warn?' style="color:var(--yellow)"':'')+'>'+sub+'</div>':'')+'</div><div class="lv">'+v+'</div></div>';
+  openSheet('<div class="sheetpad">'+
+    '<h2>'+statusLabel()+'</h2>'+
+    '<p class="lead" style="margin:6px 0 4px">'+(st.why.length?h(st.why.join(' '))+' ':'')+statusEffect()+'</p>'+
+    line('7-day HRV',S.hrv7?S.hrv7.toFixed(1):'\u2014',
+      (B?'your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0)+' \u00B7 ':'')+S.hrv7n+' reading'+(S.hrv7n===1?'':'s')+' this week',st.hrvLow||st.thin)+
+    line('Resting heart rate',S.rhr7?S.rhr7.toFixed(0):'\u2014',RB?'your normal '+RB[0].toFixed(0)+'\u2013'+RB[1].toFixed(0):'',st.rhrHigh)+
+    line('Night breathing',r&&r.today?r.today.toFixed(1):'\u2014',r?'your normal '+r.band[0].toFixed(1)+'\u2013'+r.band[1].toFixed(1)+' \u00B7 high on '+r.daysHigh+' of the last '+r.n:'',st.respHi>=2)+
+    line('Wrist temperature',S.tempDev?(S.tempDev>0?'+':'')+S.tempDev.toFixed(2)+'\u00B0':'\u2014',S.tempDev?'against your own baseline':'no recent reading',S.tempDev>0.3)+
+    line('HRV this morning',S.hrvIsToday?Math.round(S.hrv)+'':'\u2014','One morning says little. The week decides.')+
+    '<button class="btn" style="width:100%;margin:18px 0 0" onclick="pasteImport()">Paste health data</button>'+
+    '</div>');
+}
+function openFeel(){
+  const f=feelOf();
+  openSheet('<div class="sheetpad"><h2>How do you feel</h2>'+
+    '<p class="lead" style="margin:6px 0 14px">Tap what applies. It changes today\u2019s plan.</p>'+
+    '<div class="chips">'+FEELS.map(x=>'<button class="'+(x.warn?'warn ':'')+
+      (f.chips.indexOf(x.id)>=0?'on':'')+'" onclick="toggleFeel(\''+x.id+'\')">'+h(x.label)+'</button>').join('')+'</div>'+
+    '<textarea id="feel-note" rows="3" placeholder="Anything else, in your own words. It goes into the monthly summary." '+
+      'onblur="saveFeelNote(this.value)">'+h(f.note||'')+'</textarea>'+
+    '<button class="btn" style="width:100%;margin:14px 0 0" onclick="closeSheet()">Done</button></div>');
+}
+function toggleFeel(k){
+  const f=feelOf(), i=f.chips.indexOf(k);
+  if(i>=0)f.chips.splice(i,1); else f.chips.push(k);
+  DB.set('feel_'+TODAY,f);
+  renderAll();openFeel();
+}
+function openOther(){
+  const b=(l,sub,fn)=>'<button class="rowbtn" onclick="'+fn+'"><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><b>\u203A</b></button>';
+  openSheet('<div class="sheetpad"><h2>Log something else</h2>'+
+    '<p class="lead" style="margin:6px 0 10px">Whatever you log counts toward the week, and the plan moves around it.</p>'+
+    b('Run','mark a run you did','markRun()')+
+    b(showStr?'Hide the set list':'Strength session',showStr?'':'tick sets by hand','closeSheet();toggleManual()')+
+    b('Kickboxing','counts as an aerobic session','openKick()')+
+    b('Step-ups or other cardio','indoors, no ground impact','openMinutes(\'stepup\',\'Step-ups or other cardio\')')+
+    b('Breathing','4 seconds in, 6 out','closeSheet();openBreath()')+
+    '</div>');
+}
+function openMinutes(mode,title){
+  openSheet('<div class="sheetpad"><h2>'+h(title)+'</h2>'+
+    '<p class="lead" style="margin:6px 0 14px">How many minutes?</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+[10,15,20,30,45].map(m=>
+      '<button class="btn" style="width:auto;flex:1;margin:0;padding:16px 4px" onclick="logAero(\''+mode+'\','+m+',false)">'+m+'</button>').join('')+'</div></div>');
+}
+function logAero(mode,mins,pelvic){
+  const l=manualAeroLog().filter(e=>!(e.date===TODAY&&e.mode===mode));
+  l.push({date:TODAY,mode:mode,minutes:mins,week:aeroWeek(),hrv:S.hrv||null,pelvic:!!pelvic,ts:Date.now()});
+  DB.set('aero_log',l);
+  if(!DB.get('aero_start'))DB.set('aero_start',TODAY);
+  closeSheet();renderAll();
+  toast(pelvic?'Logged, symptoms noted':'Logged');
+}
+function markRun(){
+  const mins=jogMinutes();
+  openSheet('<div class="sheetpad"><h2>Anything flare up?</h2>'+
+    '<p class="lead" style="margin:6px 0 16px">Heaviness, bearing down, urgency or leakage, during or right after the run.</p>'+
+    '<div class="two"><button class="alt" style="flex:1" onclick="logAero(\'jog\','+mins+',false)">No</button>'+
+    '<button class="alt" style="flex:1;border-color:rgba(251,191,36,.45);color:var(--yellow)" onclick="logAero(\'jog\','+mins+',true)">Yes</button></div></div>');
+}
+function openDaily(){
+  openSheet('<div class="sheetpad"><h2>Push-ups and sit-ups</h2>'+
+    '<p class="lead" style="margin:6px 0 14px">A few easy sets through the day. Counted, not judged.</p>'+dailyHTML()+'</div>');
+}
+function openSchedule(){
+  const s=schedule();
+  openSheet('<div class="sheetpad"><h2>Your week</h2>'+
+    '<p class="lead" style="margin:6px 0 12px">Pick the days. A session you miss moves to the next walking day by itself.</p>'+
+    s.map((k,i)=>'<div class="lrow"><div class="ln" style="width:52px">'+WD3[i]+'</div><div class="seg">'+
+      KINDS.map(x=>'<button class="'+(x===k?'on':'')+'" onclick="setSched('+i+',\''+x+'\')">'+kindWord(x)+'</button>').join('')+'</div></div>').join('')+
+    '<p class="p2" style="margin-top:14px">'+s.filter(x=>x==='lift').length+' lifts and '+s.filter(x=>x==='run').length+' runs a week. Keep a walking day after every lift.</p>'+
+    '<button class="btn" style="width:100%;margin:14px 0 0" onclick="closeSheet()">Done</button></div>');
+}
+
+/* ═══ WEEK ═══ the plan as it stands, and what the earlier weeks held */
+function weekOf(ws){
+  const end=addDays(ws,6);
+  const lifts=realSessions().filter(x=>x.date>=ws&&x.date<=end).length;
+  const aero=aeroLog().filter(x=>x.date>=ws&&x.date<=end).length;
+  const st=metricSeries('step_count',130).filter(e=>e[0]>=ws&&e[0]<=end).map(e=>e[1]);
+  return {lifts,aero,steps:st.length>=3?Math.round(mean(st)):0};
+}
+function renderHistory(){
+  const W=S.week,ws=weekStart(),steps=Object.fromEntries(metricSeries('step_count',14));
+  const a=new Date(ws),b=new Date(addDays(ws,6));
+  el('w-range').textContent=a.getDate()+(a.getMonth()===b.getMonth()?'':' '+MON[a.getMonth()].toUpperCase())+'\u2013'+b.getDate()+' '+MON[b.getMonth()].toUpperCase();
+  const rows=W.days.map(x=>{
+    let ic='<div class="wi"></div>',word=kindWord(x.kind),right='',cls='';
+    if(x.state==='done'){
+      ic='<div class="wi done">'+CHECK+'</div>';
+      if(x.lift){const s=realSessions().filter(y=>y.date===x.date).pop();word='Lift';
+        right=s?(Object.keys(s.exercises||{}).length<=2?'short':'full body '+s.type):'';
+        if(x.aero)right+=(right?' \u00B7 ':'')+'and '+modeName(x.aero.mode).toLowerCase();}
+      else{word=modeName(x.aero.mode);right=x.aero.minutes+' min'+(x.aero.avg?' \u00B7 '+x.aero.avg+' bpm':'');}
+    }else if(x.missed&&!x.today){
+      ic='<div class="wi dash"></div>';word=kindWord(x.missed);cls=' dim';
+      right=x.to?'moved to '+day3(x.to):'missed';
+    }else if(x.today){
+      ic='<div class="wi now"><i></i></div>';cls=' now';
+      right=(x.kind==='run'?jogMinutes()+' min \u00B7 ':x.kind==='lift'&&S.short?'short \u00B7 ':'')+'today';
+      if(x.eased||(x.missed&&x.kind==='walk'))right=(x.eased?kindWord(x.eased).toLowerCase()+' on hold':'moved'+(x.to?' to '+day3(x.to):''))+' \u00B7 today';
+    }else if(x.eased){
+      ic='<div class="wi eased"></div>';cls=' eased';right=kindWord(x.eased).toLowerCase()+' on hold';
+    }else if(x.past){
+      const n=steps[x.date]||0;
+      if(n>=STEP_GOAL)ic='<div class="wi done">'+CHECK+'</div>';
+      right=n?fmtK(n)+' steps':'';
+    }else if(x.moved)right='moved here';
+    return '<div class="wrow'+cls+'">'+ic+'<div class="wd">'+WD3[x.i]+' '+(+x.date.slice(8))+'</div><div class="wk">'+h(word)+'</div><div class="wr">'+h(right)+'</div></div>';
+  }).join('');
+  let earlier='';
+  for(let i=1;i<=8;i++){
+    const w0=addDays(ws,-7*i),o=weekOf(w0);
+    const bits=[];
+    if(o.lifts)bits.push(o.lifts+' lift'+(o.lifts===1?'':'s'));
+    if(o.aero)bits.push(o.aero+' aerobic');
+    if(o.steps)bits.push(fmtK(o.steps)+' steps');
+    if(!bits.length&&i>4)continue;
+    earlier+='<div class="erow"><span class="mono">'+shortDate(w0)+'</span><span>'+(bits.length?bits.join(' \u00B7 '):'nothing logged')+'</span></div>';
+  }
+  el('h-body').innerHTML='<div class="wrows">'+rows+'</div>'+
+    '<div class="wsum" style="text-align:left;margin:14px 10px 0">'+W.done.lift+' of '+W.target.lift+' lifts \u00B7 '+W.done.run+' of '+W.target.run+' aerobic so far</div>'+
+    '<div class="sec">Earlier weeks</div><div class="erows">'+earlier+'</div>';
+}
+
+/* ═══ PROGRESS ═══ one fitness number, four vital rows */
+function runPoints(){
+  return runList().filter(r=>r.sKmh&&r.sHr).slice(-8).map(r=>({date:r.date,v:+(r.sKmh/r.sHr*HR_REF).toFixed(1),clean:!runFlags(r).length,flags:runFlags(r)}));
+}
+function fitChart(pts){
+  if(pts.length<2)return '';
+  const vs=pts.map(p=>p.v),lo=Math.min.apply(null,vs)-0.3,hi=Math.max.apply(null,vs)+0.3;
+  const X=i=>pts.length===1?159:10+i*(298/(pts.length-1)),Y=v=>10+(hi-v)/(hi-lo)*100;
+  const line=pts.map((p,i)=>p.clean?X(i).toFixed(0)+','+Y(p.v).toFixed(0):'').filter(Boolean).join(' ');
+  return '<svg role="img" aria-label="Speed at '+HR_REF+' beats a minute for your last '+pts.length+' runs" viewBox="0 0 318 120" style="display:block;width:100%;height:auto;margin-top:18px">'+
+    [10,60,110].map(y=>'<line x1="0" y1="'+y+'" x2="318" y2="'+y+'" stroke="#26262B" stroke-width="1"/>').join('')+
+    (line.indexOf(' ')>0?'<polyline points="'+line+'" fill="none" stroke="#7DA6F0" stroke-width="2.5"/>':'')+
+    pts.map((p,i)=>p.clean
+      ?'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(p.v).toFixed(0)+'" r="6" fill="#7DA6F0"/>'
+      :'<circle cx="'+X(i).toFixed(0)+'" cy="'+Y(p.v).toFixed(0)+'" r="5" fill="#0B0B0C" stroke="#7C7C86" stroke-width="2"/>').join('')+
+    '</svg><div class="axis"><span>'+shortDate(pts[0].date)+'</span><span>'+shortDate(pts[pts.length-1].date)+'</span></div>';
+}
+function renderProgress(){
+  const pts=runPoints(),clean=pts.filter(p=>p.clean);
+  const cur=clean.length?clean[clean.length-1]:null;
+  const best=clean.length?clean.reduce((a,b)=>b.v>a.v?b:a):null;
+  const B=S.hrvBand,st=stepsAvg();
+  const w=(DB.get('weight_log')||[]),lw=w.length?w[w.length-1]:null,wAge=lw?daysBetween(lw.date,TODAY):null;
+  const dR=trend28('resting_heart_rate');
+  const row=(key,l,sub,v,col,extra)=>'<div class="prow" onclick="openMetric(\''+key+'\')"><div style="flex:1"><div class="ln">'+l+'</div>'+
+    '<div class="ls"'+(col?' style="color:'+col+'"':'')+'>'+sub+'</div></div><div class="pv">'+v+'</div>'+(extra||'')+'</div>';
+  const hero=cur
+    ?'<div class="hero"><h1>'+cur.v.toFixed(1)+'</h1><div><div class="hl">km/h at '+HR_REF+' bpm</div>'+
+      '<div class="hs">'+(best&&best.date!==cur.date?'best '+best.v.toFixed(1)+' on '+shortDate(best.date):'your best so far')+'</div></div></div>'
+    :'<div class="hero"><h1>\u2014</h1><div><div class="hl">km/h at '+HR_REF+' bpm</div><div class="hs">needs a run with detail</div></div></div>';
+  const note=pts.length<2
+    ?'<p class="p2" style="margin-top:12px">Runs arrive with the weekly file import. From two runs on, this shows the speed your heart buys at '+HR_REF+' beats a minute.</p>'
+    :'<p class="p2" style="margin-top:10px">Speed your heart buys at '+HR_REF+' beats a minute, from minutes 6 to 15.'+(pts.some(p=>!p.clean)?' Open dots are hilly routes or low mornings. They stay out of the line.':'')+'</p>';
+  el('p-body').innerHTML=hero+fitChart(pts)+note+
+    '<div class="prows">'+
+    row('hrv','7-day HRV',B?(S.hrv7n<3?S.hrv7n+' reading'+(S.hrv7n===1?'':'s')+' this week':S.hrv7<B[0]?'under your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0):S.hrv7>B[1]?'above your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0):'inside your band '+B[0].toFixed(0)+'\u2013'+B[1].toFixed(0)):'building your band',
+      S.hrv7?S.hrv7.toFixed(1):'\u2014',B&&S.hrv7n>=3?(S.hrv7<B[0]?'var(--yellow)':'var(--green)'):'')+
+    row('rhr','Resting heart rate',dR===null?'against 4 weeks ago: no data':Math.abs(dR)<1?'same as 4 weeks ago':(dR>0?'+':'\u2212')+Math.abs(dR).toFixed(0)+' against 4 weeks ago',
+      S.rhr7?S.rhr7.toFixed(0):'\u2014',dR!==null&&dR>=2?'var(--yellow)':'')+
+    row('steps','Steps a day','goal '+fmtK(STEP_GOAL),st?fmtK(st):'\u2014',st>=STEP_GOAL?'var(--green)':'')+
+    row('weight','Weight',!lw?'not logged yet':wAge>14?'last weighed '+shortDate(lw.date):'logged '+shortDate(lw.date),
+      lw?lw.kg.toFixed(1):'\u2014',lw&&wAge>14?'var(--yellow)':'',
+      '<button class="pill" style="margin-left:12px" onclick="event.stopPropagation();openMeasure()">Log</button>')+
+    '</div>'+
+    '<div class="prows" style="margin-top:22px">'+
+    '<button class="rowbtn flat" onclick="openList(\'runs\')"><span>All runs</span><b>\u203A</b></button>'+
+    '<button class="rowbtn flat" onclick="openList(\'weights\')"><span>Working weights</span><b>\u203A</b></button>'+
+    '<button class="rowbtn flat" onclick="openList(\'more\')"><span>Sleep, VO2max and months</span><b>\u203A</b></button>'+
+    '</div>';
+}
+function openMetric(k){
+  if(k==='weight'){
+    const w=(DB.get('weight_log')||[]);
+    openSheet('<div class="sheetpad"><h2>Weight</h2>'+weightCard()+
+      (w.length>1?'<div class="metric" style="margin:10px 0"><canvas id="c-wt" style="height:64px"></canvas></div>':'')+
+      '<button class="btn" style="width:100%;margin:10px 0 0" onclick="openMeasure()">Log weight</button></div>');
+    if(w.length>1)setTimeout(()=>{const c=el('c-wt');if(c){c.dataset.h=64;sparkline('c-wt',w.map(r=>r.kg),'#C4C4CC');}},0);
+    return;
+  }
+  const M={
+    hrv:['HRV',S.hrv7,'ms',vals('heart_rate_variability',90),'up',1,S.hrvBand?'Your normal band is '+S.hrvBand[0].toFixed(0)+'\u2013'+S.hrvBand[1].toFixed(0)+' ms over the last 60 days. Single days swing widely and do not follow from the day before. The 7-day average is the number to read.':''],
+    rhr:['Resting HR',S.rhr7,'bpm',vals('resting_heart_rate',90),'down',0,'The watch measures this far more precisely than HRV.'],
+    steps:['Steps a day',stepsAvg(),'',vals('step_count',90),'up',0,'Daily volume is the lever your own data points at: more steps one day, better HRV the next morning.']
+  }[k];
+  if(!M)return;
+  openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+metricCard(M[0],M[1]||0,M[2],M[3],M[4],M[5],M[6])+'</div>');
+}
+function openList(k){
+  if(k==='runs')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin-left:16px">Runs</h2>'+runsCard()+'</div>');
+  if(k==='weights')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin-left:16px">Working weights</h2>'+weightsTable(99)+'</div>');
+  const sl=sleepRecords().slice(-90).map(x=>x.totalSleep||0).filter(x=>x>0);
+  openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+
+    metricCard('Sleep',mean(sl.slice(-7)),'h',sl,'up',1,'')+
+    metricCard('VO2max',S.vo2||0,'',vals('vo2_max',90),'up',1,'A trailing estimate from outdoor walks and runs. Apple reads it several points low; use it as a trend over months.')+
+    (monthsCard()?'<h2 style="margin:18px 16px 10px">Month by month</h2>'+monthsCard():'')+'</div>');
+}
+function toggleStr(){}
+
 function go(v){
   ['today','prog','hist'].forEach(x=>{
     el('s-'+x).classList.toggle('on',x===v);
@@ -3275,7 +2871,7 @@ function migrate(){
     const cut=addDays(TODAY,-14);
     Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>{
       const n=k.slice(P.length);
-      const m=n.match(/^(sess_open_|manual_session_type_|override_rest_|draft_|am_)(\d{4}-\d\d-\d\d)$/);
+      const m=n.match(/^(sess_open_|manual_session_type_|override_rest_|draft_|am_|skip_|len_)(\d{4}-\d\d-\d\d)$/);
       if(m&&m[2]<cut)localStorage.removeItem(k);
     });
     if((DB.get('schema')||0)<3){
