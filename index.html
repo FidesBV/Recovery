@@ -65,6 +65,12 @@ h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
 .big2 span{display:block;font-size:15px;color:var(--t2);margin-top:6px;}
 .p1{font-size:17px;line-height:1.4;}
 .p2{font-size:15px;line-height:1.45;color:var(--t2);margin-top:10px;}
+.whyb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin-top:10px;padding:8px 0 0;background:none;border:none;border-top:1px solid #1F3B2A;color:var(--t2);font-size:15px;line-height:1.4;text-align:left;}
+.whyb b{color:var(--t3);font-size:20px;font-weight:400;}
+.dots{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;color:var(--t2);}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #5A5A63;}
+.dot.on{background:var(--green);border-color:var(--green);}
+.dots span{margin-left:6px;}
 .cta{display:block;width:100%;min-height:56px;border-radius:16px;border:none;background:var(--green);color:#06210F;font-size:17px;font-weight:600;margin-top:16px;}
 .cta:active,.alt:active,.btn:active,.rowbtn:active{transform:scale(.99);}
 .alt{min-height:56px;border-radius:16px;border:1px solid var(--line2);background:transparent;color:#E4E4E8;font-size:15px;padding:0 6px;margin-top:16px;white-space:nowrap;}
@@ -111,7 +117,7 @@ h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
 .wc.now i,.wi.now i{width:10px;height:10px;border-radius:50%;background:var(--t1);}
 .wc.dash,.wi.dash{border-style:dashed;}
 .wc.eased,.wi.eased{border-color:var(--yellow);border-radius:10px;}
-.wsum{margin-top:12px;text-align:center;font-size:15px;color:var(--t2);}
+.wsum{margin-top:12px;text-align:center;font-size:14px;color:var(--t2);}
 
 /* week screen */
 .wrows{display:flex;flex-direction:column;}
@@ -445,7 +451,7 @@ function partialDay(){
   const m=HM();
   const newest=Object.keys(m).map(k=>{const a=m[k];
     return a&&a.length?String(a[a.length-1].date||'').slice(0,10):'';}).sort().pop()||'';
-  _part=(up&&newest&&newest<=up)?newest:null;
+  _part=(up&&newest&&newest===up)?newest:null;
   return _part;
 }
 let _ld=null;
@@ -824,7 +830,7 @@ function progressionHint(id){const p=progressFor(id);return p?p.msg:null;}
 /* Zones for a 42-year-old. HRmax (Tanaka) = 208 - 0.7*42 = 179.
    Resting ~63, so HRR = 116. Evidence puts the VO2max sweet spot at
    66-73% HRR = 140-148 bpm; intervals at 85-95% HRmax = 152-170. */
-/* v13.1 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
+/* v13.3 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
    at 136-147 left HRV alone; the two at 150-152 on low mornings were
    followed by days under the band. He can talk in full sentences at 145. */
 const ZONE={moderate:[140,148],interval:[152,170],ceiling:179};
@@ -961,40 +967,6 @@ function runFlags(r){
    Three runs at one length, then two minutes more. It used to grow ten
    per cent a week from the date of the third run, whether he ran or was
    in bed with a cold. */
-function allRuns(){
-  const r=runList().map(x=>({date:x.date,min:x.min}));
-  const have=new Set(r.map(x=>x.date));
-  manualAeroLog().forEach(a=>{if(a.mode==='jog'&&!have.has(a.date))r.push({date:a.date,min:a.minutes||0});});
-  return r.sort((a,b)=>a.date.localeCompare(b.date));
-}
-function updateJogLevel(){
-  const all=allRuns();
-  if(all.length<3)return;
-  let L=DB.get('jog_level');
-  if(!L){
-    const l3=all.slice(-3),ms=l3.map(x=>x.min).sort((a,b)=>a-b);
-    L={min:Math.round(ms[1]),since:l3[0].date};
-    DB.set('jog_level',L);
-  }
-  // v12: the length can come down too. Two runs in a row well short of it reset it to what he runs now.
-  const l2=all.slice(-2);
-  if(l2.length===2&&l2.every(x=>x.min<L.min-2.5)){
-    L={min:Math.max(10,Math.round(Math.max(l2[0].min,l2[1].min))),since:l2[0].date};
-    DB.set('jog_level',L);
-  }
-  const at=all.filter(x=>x.date>=L.since&&x.min>=L.min-2.5);
-  if(at.length>=3)
-    DB.set('jog_level',{min:Math.min(40,L.min+2),since:addDays(at[2].date,1),from:L.min});
-}
-function jogPlan(){
-  const all=allRuns(),L=DB.get('jog_level');
-  if(!L||all.length<3)return {min:DB.get('jog_base')||11,why:'First runs — short and easy, the same length three times'};
-  const gap=daysBetween(all[all.length-1].date,TODAY);
-  if(gap>=14)return {min:Math.max(10,Math.round(L.min*0.8)),why:gap+' days since your last run — one step back to restart'};
-  const at=all.filter(x=>x.date>=L.since&&x.min>=L.min-2.5).length;
-  if(at===0&&L.from)return {min:L.min,why:'Three runs done at '+L.from+' min — two minutes added, same pace'};
-  return {min:L.min,why:'Hold '+L.min+' min — '+(3-at)+' more run'+(3-at===1?'':'s')+' at this length before adding time'};
-}
 function jogMinutes(){return jogPlan().min;}
 /* Walk-jog: hold the same dose for three weeks before changing anything.
    Connective tissue lags well behind how the session feels. */
@@ -1877,7 +1849,7 @@ function openSettings(){
       'The week decides, not the morning. Your day-to-day HRV does not follow from the day before, so the plan reads the 7-day average against your own 60-day band. '+
       'Apple Watch reports SDNN and measures roughly 8 ms low against a chest strap, so your own trend is meaningful but the absolute number should not be compared with published norms.'+
     '</div></div>'+
-    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.1 \u00B7 single file \u00B7 data stored on this device</div>'+
+    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.3 \u00B7 single file \u00B7 data stored on this device</div>'+
   '</div>');
 }
 /* Everything I would ask about if something is not working. */
@@ -1941,7 +1913,7 @@ function openDiag(){
   openSheet('<div style="padding:0 16px">'+
     '<div class="sec" style="margin:8px 0 10px">Diagnostics</div>'+
     '<div class="card" style="margin:0 0 10px">'+
-      diagRow('App version','v13.1')+
+      diagRow('App version','v13.3')+
       diagRow('Installed as app',standalone?'yes':'no, running in browser',standalone)+
       diagRow('Service worker',sw?'active':'not controlling this page',!!sw)+
       diagRow('Today (app)',TODAY)+
@@ -1998,7 +1970,7 @@ function hardReload(){
 }
 function copyDiag(){
   const c=ctx;
-  const rep=['Recovery v13.1',
+  const rep=['Recovery v13.3',
     'today='+TODAY,'device='+new Date().toString().slice(0,24),
     'standalone='+(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true),
     'sw='+!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
@@ -2006,6 +1978,8 @@ function copyDiag(){
     'wakelock='+!!wake,'vibrate='+!!navigator.vibrate,
     'storage='+storageUsed(),'sessions='+sessions().length,'aero='+aeroLog().length,
     'hrv7='+(S.hrv7||0).toFixed(1),'status='+S.status.k+' todo='+S.today.todo,
+    'imported='+(DB.get('health_uploaded')||'never')+' stillCounting='+(partialDay()||'none'),
+    'steps='+((HM().step_count||[]).slice(-4).map(r=>String(r.date||'').slice(5,10)+':'+Math.round(r.qty||0)).join(' ')||'none'),
     'lastError='+(LASTERR||'none'),
     'ua='+navigator.userAgent].join('\n');
   (navigator.clipboard?navigator.clipboard.writeText(rep):Promise.reject())
@@ -2506,7 +2480,7 @@ function stepsInfo(){
 }
 function stepsText(){
   const si=stepsInfo();
-  return si.avg?fmtK(si.avg)+(si.stale?' steps (to '+shortDate(si.to)+')':' steps a day'):'';
+  return si.avg?fmtK(si.avg)+(si.stale?' steps to '+shortDate(si.to):' steps a day'):'';
 }
 function kSteps(n){return (n/1000).toFixed(n>=9950?0:1)+'k';}
 /* A walking day is not done or not done: it is a share of the goal. */
@@ -2518,13 +2492,120 @@ function ring(p,size){
 }
 function nextUp(){
   const W=S.week;
-  for(let i=W.ti+1;i<7;i++){const x=W.days[i];if(x.kind!=='walk')return kindWord(x.kind)+' on '+dayName(x.date);}
+  for(let i=W.ti+1;i<7;i++){const x=W.days[i];if(x.kind!=='walk')return kindWord(x.kind)+' on '+dayName(x.date)+(x.kind==='run'?', '+jogPlan(x.date).min+' min':'');}
   const sc=schedule();
   if(S.status.k==='back')return '';
   for(let i=0;i<7;i++)if(sc[i]!=='walk'&&!(S.status.k==='easy'&&sc[i]==='run'))return kindWord(sc[i])+' on '+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i];
   return '';
 }
 function barHTML(p){return '<div class="bar"><i style="width:'+Math.round(Math.max(0.02,Math.min(1,p))*100)+'%"></i></div>';}
+
+/* ═══ RUNNING — how long, how fast, when ═══
+   v13.3. The length used to step up after any three runs at it. Seven of
+   his last eight runs spent 7 to 15 minutes above 148, so they were not
+   the easy runs the step-up assumes. A run now counts toward a longer one
+   only when it stayed easy; the pace to make it easy comes from his own
+   speed and heart rate. */
+const RUN_GOAL=30, HR_AIM=144;
+function runClean(r){
+  if(!r||!r.zN)return null;                       // no per-minute detail yet
+  return r.zHi<=Math.max(2,Math.round(r.zN*0.15));
+}
+function allRuns(){
+  const r=runList().map(x=>({date:x.date,min:x.min,clean:runClean(x),zHi:x.zHi||0,zN:x.zN||0,cont:x.cont||0,sKmh:x.sKmh||0,sHr:x.sHr||0}));
+  const have=new Set(r.map(x=>x.date));
+  manualAeroLog().forEach(a=>{if(a.mode==='jog'&&!have.has(a.date))r.push({date:a.date,min:a.minutes||0,clean:null,zHi:0,zN:0,cont:0,sKmh:0,sHr:0,manual:true});});
+  return r.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function runsAtLevel(L,all){return all.filter(x=>x.date>=L.since&&x.min>=L.min-2.5&&x.clean!==false);}
+function updateJogLevel(){
+  const all=allRuns();
+  if(all.length<3)return;
+  let L=DB.get('jog_level');
+  if(!L){
+    const l3=all.slice(-3),ms=l3.map(x=>x.min).sort((a,b)=>a-b);
+    L={min:Math.round(ms[1]),since:l3[0].date};
+    DB.set('jog_level',L);
+  }
+  // two runs in a row well short of it: the length comes down to what he runs now
+  const l2=all.slice(-2);
+  if(l2.length===2&&l2.every(x=>x.min<L.min-2.5)){
+    L={min:Math.max(10,Math.round(Math.max(l2[0].min,l2[1].min))),since:l2[0].date};
+    DB.set('jog_level',L);
+  }
+  const at=runsAtLevel(L,all);
+  if(at.length>=3)
+    DB.set('jog_level',{min:Math.min(40,L.min+2),since:addDays(at[2].date,1),from:L.min});
+}
+/* The speed that put him at about 144 in his last runs. */
+function paceHint(){
+  const rs=runList().filter(r=>r.sKmh&&r.sHr).slice(-3);
+  if(!rs.length)return null;
+  const q=rs.map(r=>r.sKmh/r.sHr).sort((a,b)=>a-b),med=q[Math.floor(q.length/2)];
+  const kmh=Math.max(6,Math.round(med*HR_AIM*10)/10),sec=Math.round(3600/kmh);
+  return {kmh,perKm:Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'),n:rs.length};
+}
+/* on: the day the run is planned for, so a run announced for Saturday
+   gets the length it will have on Saturday. */
+function jogPlan(on){
+  const day=on||TODAY;
+  const all=allRuns(),L=DB.get('jog_level'),pace=paceHint(),last=all.length?all[all.length-1]:null;
+  if(!L||all.length<3)return {min:DB.get('jog_base')||11,level:0,at:0,pace,last,gap:last?daysBetween(last.date,day):null,
+    why:'First runs: short and easy, the same length three times'};
+  const gap=daysBetween(last.date,day);
+  const at=runsAtLevel(L,all).length;
+  const o={level:L.min,at,pace,last,gap};
+  if(gap>=28)return Object.assign(o,{min:Math.max(10,Math.round(L.min*0.65)),why:gap+' days since your last run, so two steps back to restart'});
+  if(gap>=14)return Object.assign(o,{min:Math.max(10,Math.round(L.min*0.8)),why:gap+' days since your last run, so one step back to restart'});
+  if(at===0&&L.from)return Object.assign(o,{min:L.min,why:'Three easy runs done at '+L.from+' min, so two minutes are added'});
+  return Object.assign(o,{min:L.min,why:'Hold '+L.min+' min: '+(3-at)+' more easy run'+(3-at===1?'':'s')+' at this length before adding time'});
+}
+function runVerdict(r,pace){
+  if(!r)return 'No runs logged yet.';
+  if(!r.zN)return 'Marked by hand. The heart-rate detail arrives with the next file import, and decides then whether it counts.';
+  const head=r.zHi+' of '+r.zN+' minutes above '+ZONE.moderate[1]+(r.cont?', '+r.cont+' minutes without a walking break':'')+'.';
+  return r.clean
+    ?head+' Easy enough: it counts toward the next step.'
+    :head+' That is not an easy run, so it does not count toward a longer one.'+(pace?' Start slower, about '+pace.kmh.toFixed(1)+' km/h.':' Start slower.');
+}
+function nextRunDay(){
+  const W=S.week;
+  if(S.today.todo==='run')return 'today';
+  if(S.status.k!=='ok')return '';
+  for(let i=W.ti+1;i<7;i++)if(W.days[i].kind==='run')return dayName(W.days[i].date);
+  const sc=schedule();
+  for(let i=0;i<7;i++)if(sc[i]==='run')return ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i];
+  return '';
+}
+function openRunPlan(){
+  const jp=jogPlan(),z=ZONE.moderate,when=nextRunDay(),st=S.status;
+  const line=(l,sub,v)=>'<div class="lrow"><div><div class="ln">'+l+'</div>'+(sub?'<div class="ls">'+sub+'</div>':'')+'</div><div class="lv">'+v+'</div></div>';
+  let dots='';
+  if(jp.level)for(let i=0;i<3;i++)dots+='<i class="dot'+(i<jp.at?' on':'')+'"></i>';
+  // the road to thirty minutes, three easy runs a step
+  const from=jp.level||jp.min,steps=[];
+  for(let m=from;m<=RUN_GOAL;m+=2)steps.push(m);
+  const runsLeft=Math.max(0,(steps.length-1)*3+(jp.level?3-jp.at:3));
+  const perWeek=Math.max(1,schedule().filter(x=>x==='run').length);
+  openSheet('<div class="sheetpad"><h2>Your running</h2>'+
+    (st.k!=='ok'?'<p class="lead" style="margin:8px 0 0;color:var(--yellow)">Runs are on hold: '+h(st.why[0]||'')+' They come back when that clears.</p>':'')+
+    line('Next run',when?(when==='today'?'today':'on '+when):'no run day in your week',jp.min+' min')+
+    (jp.pace?line('Pace','about '+jp.pace.perKm+' per km. That kept you near '+HR_AIM+' in your last '+(jp.pace.n===1?'run':jp.pace.n+' runs')+'.',jp.pace.kmh.toFixed(1)+' km/h'):
+      line('Pace','slow enough to speak in full sentences','easy'))+
+    line('Heart rate','walk at '+z[1]+', jog again under 135',z[0]+'\u2013'+z[1])+
+    '<div class="sec">Why '+jp.min+' minutes</div>'+
+    '<p class="p1">'+h(jp.why)+'.</p>'+
+    (jp.level?'<div class="dots">'+dots+'<span>'+jp.at+' of 3 easy runs at '+jp.level+' min</span></div>':'')+
+    '<p class="p2">A run counts when no more than about one minute in seven is above '+z[1]+'. Three that count, then two minutes more. Two weeks without a run takes it one step back.</p>'+
+    '<div class="sec">Last run'+(jp.last?' \u00B7 '+shortDate(jp.last.date):'')+'</div>'+
+    '<p class="p1">'+h(runVerdict(jp.last,jp.pace))+'</p>'+
+    '<div class="sec">The road to '+RUN_GOAL+' minutes</div>'+
+    '<p class="p1 mono" style="font-size:15px;line-height:1.7">'+steps.join(' \u2192 ')+'</p>'+
+    '<p class="p2">About '+runsLeft+' easy runs from here. At '+perWeek+' a week that is roughly '+Math.ceil(runsLeft/perWeek)+' weeks, if each one stays easy.</p>'+
+    '<div class="sec">On the day</div>'+
+    '<p class="p2" style="margin-top:0">Walk five minutes first. At minute 10, say one full sentence out loud; if that fails, walk. Finish with five minutes of walking.</p>'+
+    '<button class="btn" style="width:100%;margin:18px 0 0" onclick="openList(\'runs\')">All runs</button></div>');
+}
 
 /* ═══ TODAY ═══ one screen: what, how much, and the week underneath */
 const CHECK='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#06210F" stroke-width="2.4"><path d="M4 9.5l3.2 3.2L14 5.8"/></svg>';
@@ -2534,12 +2615,12 @@ function pillHTML(){
   return '<button class="'+cls+'" onclick="openStatus()"><i></i>'+statusLabel()+'</button>';
 }
 function runPanel(){
-  const jp=jogPlan(),r=runList().pop(),z=ZONE.moderate;
+  const jp=jogPlan(),z=ZONE.moderate,r=jp.last;
   return '<div class="panel go">'+
     '<div class="big2"><div><b>'+jp.min+'</b><span>minutes</span></div><div><b>'+z[0]+'\u2013'+z[1]+'</b><span>beats a minute</span></div></div>'+
-    '<p class="p1">Start near '+z[0]+'. Walk at '+z[1]+', jog again under 135.</p>'+
-    '<p class="p2">'+h(jp.why)+'. Minute 10: one full sentence out loud.</p>'+
-    (r&&r.zN&&r.zHi>=5?'<p class="p2" style="color:var(--yellow)">Last run had '+r.zHi+' minutes above '+z[1]+'. Keep this one under.</p>':'')+
+    '<p class="p1">Start near '+z[0]+(jp.pace?', about '+jp.pace.kmh.toFixed(1)+' km/h':'')+'. Walk at '+z[1]+', jog again under 135.</p>'+
+    (r&&r.clean===false?'<p class="p2" style="color:var(--yellow)">Last run: '+r.zHi+' of '+r.zN+' minutes above '+z[1]+'. Slower today.</p>':'')+
+    '<button class="whyb" onclick="openRunPlan()"><span>'+h(jp.why)+'</span><b>\u203A</b></button>'+
     '<button class="cta" onclick="markRun()">Mark done</button></div>';
 }
 function liftPanel(){
@@ -2634,6 +2715,7 @@ function weekStrip(){
       const n=steps[x.date]||0;
       c=n>=STEP_GOAL?'<div class="wc done">'+CHECK+'</div>':n?ring(n/STEP_GOAL,36):'<div class="wc"></div>';
       if(n)lab=kSteps(n);
+      else if(x.date===partialDay()){lab='open';cls=' dim';}
     }
     else c='<div class="wc"></div>';
     return '<div class="wcell'+cls+'"><u>'+WD3[x.i].charAt(0)+'</u>'+c+'<span>'+lab+'</span></div>';
@@ -2700,6 +2782,7 @@ function openOther(){
   openSheet('<div class="sheetpad"><h2>Log something else</h2>'+
     '<p class="lead" style="margin:6px 0 10px">Whatever you log counts toward the week, and the plan moves around it.</p>'+
     b('Run',jogMinutes()+' minutes, marked done','markRun()')+
+    b('Running plan','next run, how long, how fast','openRunPlan()')+
     b(showStr?'Hide the set list':'Strength session',showStr?'':'tick sets by hand','closeSheet();toggleManual()')+
     b('Kickboxing','counts as an aerobic session','openKick()')+
     b('Step-ups or other cardio','indoors, no ground impact','openMinutes(\'stepup\',\'Step-ups or other cardio\')')+
@@ -2768,7 +2851,7 @@ function renderHistory(){
       const n=steps[x.date]||0;
       if(n>=STEP_GOAL)ic='<div class="wi done">'+CHECK+'</div>';
       else if(n)ic=ring(n/STEP_GOAL,26);
-      right=n?fmtK(n)+' steps':'';
+      right=n?fmtK(n)+' steps':x.date===partialDay()?'steps not in yet':'';
     }else if(x.moved)right='moved here';
     return '<div class="wrow'+cls+'">'+ic+'<div class="wd">'+WD3[x.i]+' '+(+x.date.slice(8))+'</div><div class="wk">'+h(word)+'</div><div class="wr">'+h(right)+'</div></div>';
   }).join('');
@@ -2877,6 +2960,7 @@ function renderProgress(){
       '<button class="pill" style="margin-left:12px" onclick="event.stopPropagation();openMeasure()">Log</button>')+
     '</div>'+
     '<div class="prows" style="margin-top:22px">'+
+    '<button class="rowbtn flat" onclick="openRunPlan()"><span>Running plan<small>next run, how long, how fast</small></span><b>\u203A</b></button>'+
     '<button class="rowbtn flat" onclick="openList(\'runs\')"><span>All runs</span><b>\u203A</b></button>'+
     '<button class="rowbtn flat" onclick="openList(\'weights\')"><span>Working weights</span><b>\u203A</b></button>'+
     '<button class="rowbtn flat" onclick="openList(\'more\')"><span>Sleep, VO2max and months</span><b>\u203A</b></button>'+
