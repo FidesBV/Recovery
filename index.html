@@ -67,6 +67,16 @@ h2{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1;}
 .p2{font-size:15px;line-height:1.45;color:var(--t2);margin-top:10px;}
 .whyb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin-top:10px;padding:8px 0 0;background:none;border:none;border-top:1px solid #1F3B2A;color:var(--t2);font-size:15px;line-height:1.4;text-align:left;}
 .whyb b{color:var(--t3);font-size:20px;font-weight:400;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--t2);}
+.legend span{display:inline-flex;align-items:center;gap:7px;}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex-shrink:0;}
+.rm{width:12px;height:12px;border-radius:50%!important;border:2px solid #5A5A63;display:inline-block;flex-shrink:0;}
+.rm.ok{background:var(--green);border-color:var(--green);}
+.rm.no{border-color:var(--yellow);}
+.rrow2{display:grid;grid-template-columns:18px 1.25fr .6fr .9fr 1.05fr 1.35fr;align-items:center;min-height:46px;border-top:1px solid var(--line);font-size:15px;text-align:right;}
+.rrow2 .rd{text-align:left;}
+.rrow2 small{display:block;font-size:13px;color:var(--t3);}
+.rrow2.rh{font-size:13px;color:var(--t3);min-height:34px;border-top:none;margin-top:16px;}
 .dots{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;color:var(--t2);}
 .dot{width:14px;height:14px;border-radius:50%;border:2px solid #5A5A63;}
 .dot.on{background:var(--green);border-color:var(--green);}
@@ -198,7 +208,8 @@ input:focus,textarea:focus{border-color:var(--line2);}
 .chips button.warn.on{border-color:rgba(251,191,36,.5);background:var(--yd);color:var(--yellow);}
 #feel-note{resize:none;margin-top:12px;text-align:left;}
 .seg{display:flex;gap:6px;flex:1;}
-.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--t2);font-size:15px;}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--t2);font-size:14px;padding:0 2px;white-space:nowrap;}
+.seg button:last-child{flex:1.5;}
 .seg button.on{background:var(--bg3);border-color:var(--t2);color:var(--t1);font-weight:500;}
 .sheetpad{padding:8px 20px 20px;}
 
@@ -830,7 +841,7 @@ function progressionHint(id){const p=progressFor(id);return p?p.msg:null;}
 /* Zones for a 42-year-old. HRmax (Tanaka) = 208 - 0.7*42 = 179.
    Resting ~63, so HRR = 116. Evidence puts the VO2max sweet spot at
    66-73% HRR = 140-148 bpm; intervals at 85-95% HRmax = 152-170. */
-/* v13.3 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
+/* v13.4 (26 Dec 2026): 148 is a hard ceiling, not a midpoint. His runs
    at 136-147 left HRV alone; the two at 150-152 on low mornings were
    followed by days under the band. He can talk in full sentences at 145. */
 const ZONE={moderate:[140,148],interval:[152,170],ceiling:179};
@@ -1641,44 +1652,6 @@ function runRow(r){
       (r.zN?' · <span style="color:'+(r.zHi>=5?'var(--yellow)':'inherit')+'">'+r.zHi+' min above '+ZONE.moderate[1]+'</span>':'')+
       (f.length?' · '+f.join(', '):'')+'</div></div>';
 }
-function runsCard(){
-  const all=runList();
-  if(!all.length)return '<div class="card"><div class="muted" style="line-height:1.6">No runs yet. They arrive with the weekly file import — the daily paste does not carry workouts.</div></div>';
-  const det=all.filter(r=>r.cont).slice(-8);
-  const bare=all.filter(r=>!r.cont).length;
-  const clean=det.filter(r=>!runFlags(r).length&&r.sKmh).pop();
-  if(det.length>=2)setTimeout(()=>drawRuns('c-runs',det),0);
-  return '<div class="card" style="padding:14px 14px 6px">'+
-    (clean?'<div class="row" style="align-items:baseline;margin-bottom:10px"><div><span style="font-family:\'Instrument Serif\',serif;font-size:28px">'+clean.sKmh.toFixed(1)+
-        '</span><span class="muted"> km/h at </span><span style="font-family:\'Instrument Serif\',serif;font-size:28px">'+clean.sHr+'</span><span class="muted"> bpm</span></div>'+
-      '<div class="muted">'+shortDate(clean.date)+'</div></div>':'')+
-    (det.length>=2?'<canvas id="c-runs" style="height:150px"></canvas>'+
-      '<div class="muted" style="margin:8px 0 6px;line-height:1.6">Bar and the number on it: minutes run without a break. Under it: heart rate in minutes 6\u201315, then the date. Grey: hilly route or low morning.</div>':'')+
-    all.slice(-8).reverse().map(runRow).join('')+
-    (bare?'<div class="muted" style="padding:9px 0 6px;line-height:1.6">'+bare+' earlier run'+(bare===1?' has':'s have')+
-      ' totals only. One file export that covers those dates fills in the detail.</div>':'<div style="height:6px"></div>')+
-  '</div>';
-}
-function drawRuns(id,det){
-  const c=el(id);if(!c||!c.parentElement)return;
-  const w=c.parentElement.offsetWidth-28;if(!w||w<20){setTimeout(()=>drawRuns(id,det),300);return;}
-  const dpr=window.devicePixelRatio||1,hh=150;
-  c.style.width=w+'px';c.width=w*dpr;c.height=hh*dpr;
-  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,hh);
-  const T=20,B=40,H=hh-T-B,n=det.length;
-  const max=Math.max(20,...det.map(r=>r.cont));
-  const slot=w/n,bw=Math.min(46,slot-10);
-  x.font='13px "DM Mono",monospace';x.textAlign='center';
-  det.forEach((r,i)=>{
-    const cx=slot*i+slot/2,bh=Math.max(3,Math.round(r.cont/max*H));
-    const clean=!runFlags(r).length;
-    x.fillStyle=clean?'#7DA6F0':'#33333A';x.globalAlpha=clean?.85:1;
-    x.fillRect(cx-bw/2,T+H-bh,bw,bh);x.globalAlpha=1;
-    x.fillStyle=clean?'#EDEDF0':'#B4B4BE';x.fillText(r.cont,cx,T+H-bh-6);
-    x.fillStyle=clean?'#B4B4BE':'#85858F';x.fillText(r.sHr?r.sHr:EM_D,cx,hh-21);
-    x.fillStyle='#85858F';x.fillText((+r.date.slice(8))+'/'+(+r.date.slice(5,7)),cx,hh-5);
-  });
-}
 
 /* ═══ MONTHS ═══
    The app keeps 120 days of readings, so the road from February was
@@ -1849,7 +1822,7 @@ function openSettings(){
       'The week decides, not the morning. Your day-to-day HRV does not follow from the day before, so the plan reads the 7-day average against your own 60-day band. '+
       'Apple Watch reports SDNN and measures roughly 8 ms low against a chest strap, so your own trend is meaningful but the absolute number should not be compared with published norms.'+
     '</div></div>'+
-    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.3 \u00B7 single file \u00B7 data stored on this device</div>'+
+    '<div class="muted" style="text-align:center;padding:8px 0 20px">RECOVERY v13.4 \u00B7 single file \u00B7 data stored on this device</div>'+
   '</div>');
 }
 /* Everything I would ask about if something is not working. */
@@ -1913,7 +1886,7 @@ function openDiag(){
   openSheet('<div style="padding:0 16px">'+
     '<div class="sec" style="margin:8px 0 10px">Diagnostics</div>'+
     '<div class="card" style="margin:0 0 10px">'+
-      diagRow('App version','v13.3')+
+      diagRow('App version','v13.4')+
       diagRow('Installed as app',standalone?'yes':'no, running in browser',standalone)+
       diagRow('Service worker',sw?'active':'not controlling this page',!!sw)+
       diagRow('Today (app)',TODAY)+
@@ -1970,7 +1943,7 @@ function hardReload(){
 }
 function copyDiag(){
   const c=ctx;
-  const rep=['Recovery v13.3',
+  const rep=['Recovery v13.4',
     'today='+TODAY,'device='+new Date().toString().slice(0,24),
     'standalone='+(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true),
     'sw='+!!(navigator.serviceWorker&&navigator.serviceWorker.controller),
@@ -2258,8 +2231,10 @@ function closeSheet(){el('sheet').classList.remove('on');el('sheet-bg').classLis
    So: a fixed week he sets himself, a status from 7-day averages that
    moves a few times a season, and a short list of hard rules.
    ═══════════════════════════════════════════════════════════════════ */
-const KINDS=['lift','run','walk'];
-const SCHED_DEFAULT=['lift','walk','run','lift','walk','run','walk'];   // Monday first
+/* 'rest' is a walking day that stays a walking day: nothing that was
+   missed earlier in the week is ever moved onto it. Sunday is one. */
+const KINDS=['lift','run','walk','rest'];
+const SCHED_DEFAULT=['lift','walk','run','lift','walk','run','rest'];   // Monday first
 const STEP_GOAL=8000, HR_REF=145;
 const WD3=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DAY3=['SUN','MON','TUE','WED','THU','FRI','SAT'];
@@ -2273,6 +2248,7 @@ function setSched(i,k){
   const s=schedule();s[i]=k;DB.set('schedule',s);
   renderAll();openSchedule();
 }
+function schedBase(){return schedule().map(k=>k==='rest'?'walk':k);}
 function kindWord(k){return k==='lift'?'Lift':k==='run'?'Run':'Walk';}
 
 /* ── Week status: 7-day averages against his own 60-day band ── */
@@ -2340,7 +2316,7 @@ function setLen(m){
 
 /* ── The week: what is planned, what happened, what moved ── */
 function weekPlan(forceSkip){
-  const ws=weekStart(),sched=schedule(),st=S.status.k;
+  const ws=weekStart(),lock=schedule().map(k=>k==='rest'),sched=schedBase(),st=S.status.k;
   const lifts=new Set(realSessions().map(x=>x.date));
   const aero={};aeroLog().forEach(a=>{aero[a.date]=a;});
   const ti=Math.max(0,Math.min(6,daysBetween(ws,TODAY)));
@@ -2349,7 +2325,7 @@ function weekPlan(forceSkip){
   for(let i=0;i<7;i++){
     const d=addDays(ws,i);
     days.push({date:d,i,base:sched[i],lift:lifts.has(d),aero:aero[d]||null,
-      past:i<ti,today:i===ti,kind:'walk',state:'planned'});
+      past:i<ti,today:i===ti,kind:'walk',state:'planned',lock:lock[i]});
   }
   const has=(x,k)=>k==='lift'?x.lift:!!x.aero;
   const target={lift:sched.filter(x=>x==='lift').length,run:sched.filter(x=>x==='run').length};
@@ -2387,7 +2363,7 @@ function weekPlan(forceSkip){
   if(st!=='back'){
     for(let i=ti;i<7;i++){
       const x=days[i];
-      if(x.kind!=='walk'||x.state==='done'||x.eased)continue;
+      if(x.kind!=='walk'||x.state==='done'||x.eased||x.lock)continue;
       if(x.today&&skipped)continue;
       const order=['lift','run'].filter(k=>need[k]>0&&!(k==='run'&&st==='easy'));
       for(const k of order){
@@ -2493,7 +2469,7 @@ function ring(p,size){
 function nextUp(){
   const W=S.week;
   for(let i=W.ti+1;i<7;i++){const x=W.days[i];if(x.kind!=='walk')return kindWord(x.kind)+' on '+dayName(x.date)+(x.kind==='run'?', '+jogPlan(x.date).min+' min':'');}
-  const sc=schedule();
+  const sc=schedBase();
   if(S.status.k==='back')return '';
   for(let i=0;i<7;i++)if(sc[i]!=='walk'&&!(S.status.k==='easy'&&sc[i]==='run'))return kindWord(sc[i])+' on '+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i];
   return '';
@@ -2605,6 +2581,59 @@ function openRunPlan(){
     '<div class="sec">On the day</div>'+
     '<p class="p2" style="margin-top:0">Walk five minutes first. At minute 10, say one full sentence out loud; if that fails, walk. Finish with five minutes of walking.</p>'+
     '<button class="btn" style="width:100%;margin:18px 0 0" onclick="openList(\'runs\')">All runs</button></div>');
+}
+
+/* ═══ ALL RUNS ═══
+   v13.4. The old view put three unlabelled numbers on every bar and
+   coloured them by "comparable", while the plan now turns on "easy".
+   One question per element: the bars show how much of each run was above
+   148; the table gives every run the same four labelled facts. */
+function runsChart(rs){
+  if(rs.length<2)return '';
+  const L=DB.get('jog_level'),lev=L?L.min:0;
+  const max=Math.max(lev+2,Math.max.apply(null,rs.map(r=>r.min)))*1.08;
+  const n=rs.length,slot=318/n,bw=Math.min(30,slot-8),Y=v=>122-v/max*100;
+  let g='';
+  if(lev)g+='<line x1="0" y1="'+Y(lev).toFixed(1)+'" x2="318" y2="'+Y(lev).toFixed(1)+'" stroke="#8A8A94" stroke-width="1" stroke-dasharray="4 4"/>';
+  rs.forEach((r,i)=>{
+    const cx=slot*i+slot/2,x=(cx-bw/2).toFixed(1),top=Y(r.min);
+    if(r.zN){
+      const hi=r.min*r.zHi/r.zN,yHi=Y(r.min),yLo=Y(r.min-hi);
+      g+='<rect x="'+x+'" y="'+yLo.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(122-yLo).toFixed(1)+'" fill="#4ADE80"/>';
+      if(hi>0.2)g+='<rect x="'+x+'" y="'+yHi.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,yLo-yHi).toFixed(1)+'" fill="#FBBF24"/>';
+    }else g+='<rect x="'+x+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(122-top).toFixed(1)+'" fill="#3A3A41"/>';
+    g+='<text x="'+cx.toFixed(1)+'" y="'+(top-5).toFixed(1)+'" text-anchor="middle" font-size="12" fill="#F2F2F4">'+Math.round(r.min)+'</text>'+
+       '<text x="'+cx.toFixed(1)+'" y="138" text-anchor="middle" font-size="11.5" fill="#A0A0AA" font-family="DM Mono,monospace">'+(+r.date.slice(8))+'/'+(+r.date.slice(5,7))+'</text>';
+  });
+  return '<svg role="img" aria-label="Length of your last '+n+' runs in minutes, with the share above '+ZONE.moderate[1]+' beats a minute" viewBox="0 0 318 142" style="display:block;width:100%;height:auto;margin-top:14px">'+
+    '<line x1="0" y1="122" x2="318" y2="122" stroke="#3A3A41" stroke-width="1"/>'+g+'</svg>'+
+    '<div class="legend"><span><i style="background:#4ADE80"></i>minutes at or under '+ZONE.moderate[1]+'</span><span><i style="background:#FBBF24"></i>above '+ZONE.moderate[1]+'</span>'+
+    (rs.some(r=>!r.zN)?'<span><i style="background:#3A3A41"></i>no heart-rate detail</span>':'')+
+    (lev?'<span><i style="background:none;border-top:2px dashed #8A8A94;border-radius:0;height:0;width:16px"></i>your length now, '+lev+' min</span>':'')+'</div>';
+}
+function runsSheet(){
+  const all=runList().map(r=>Object.assign({},r,{clean:runClean(r),flags:runFlags(r)}));
+  const have=new Set(all.map(r=>r.date));
+  manualAeroLog().forEach(a=>{if(a.mode==='jog'&&!have.has(a.date))all.push({date:a.date,min:a.minutes||0,clean:null,flags:[],manual:true});});
+  all.sort((a,b)=>a.date.localeCompare(b.date));
+  if(!all.length)return '<p class="lead" style="margin:8px 0 0">No runs yet. A run you mark done shows up here; the heart-rate detail arrives with the file import.</p>';
+  const det=all.filter(r=>r.zN),easy=det.filter(r=>r.clean).length;
+  const z=ZONE.moderate[1];
+  const rows=all.slice(-20).reverse().map(r=>{
+    const mark=r.clean===true?'<i class="rm ok" title="easy"></i>':r.clean===false?'<i class="rm no" title="too hard"></i>':'<i class="rm" title="no detail"></i>';
+    return '<div class="rrow2">'+mark+
+      '<span class="rd">'+shortDate(r.date)+(r.flags.length?'<small>'+r.flags.map(f=>f==='low HRV'?'low morning':f).join(', ')+'</small>':r.manual?'<small>by hand</small>':'')+'</span>'+
+      '<span>'+Math.round(r.min)+'</span>'+
+      '<span>'+(r.cont?r.cont:'\u00B7')+'</span>'+
+      '<span style="color:'+(r.clean===true?'var(--green)':r.clean===false?'var(--yellow)':'var(--t3)')+'">'+(r.zN?r.zHi+' of '+r.zN:'\u00B7')+'</span>'+
+      '<span>'+(r.sKmh&&r.sHr?r.sKmh.toFixed(1)+' at '+r.sHr:'\u00B7')+'</span></div>';
+  }).join('');
+  return '<p class="lead" style="margin:6px 0 0">'+(det.length?easy+' of your last '+det.length+' measured runs stayed easy. Only those count toward a longer run.':'No heart-rate detail yet. It arrives with the file import.')+'</p>'+
+    runsChart(all.slice(-8))+
+    '<div class="rrow2 rh"><i></i><span class="rd">Date</span><span>Min</span><span>Nonstop</span><span>Above '+z+'</span><span>km/h at bpm</span></div>'+rows+
+    '<div class="legend" style="margin-top:14px"><span><i class="rm ok"></i>easy, counts</span><span><i class="rm no"></i>too much above '+z+'</span><span><i class="rm"></i>no detail yet</span></div>'+
+    '<p class="p2">Min is the whole run. Nonstop is the longest stretch without a walking break. Speed and heart rate are from minutes 6 to 15.</p>'+
+    '<button class="btn" style="width:100%;margin:18px 0 0" onclick="openRunPlan()">Running plan</button>';
 }
 
 /* ═══ TODAY ═══ one screen: what, how much, and the week underneath */
@@ -2811,10 +2840,10 @@ function openDaily(){
 function openSchedule(){
   const s=schedule();
   openSheet('<div class="sheetpad"><h2>Your week</h2>'+
-    '<p class="lead" style="margin:6px 0 12px">Pick the days. A session you miss moves to the next walking day by itself.</p>'+
+    '<p class="lead" style="margin:6px 0 12px">Pick what each day is for.</p>'+
     s.map((k,i)=>'<div class="lrow"><div class="ln" style="width:52px">'+WD3[i]+'</div><div class="seg">'+
-      KINDS.map(x=>'<button class="'+(x===k?'on':'')+'" onclick="setSched('+i+',\''+x+'\')">'+kindWord(x)+'</button>').join('')+'</div></div>').join('')+
-    '<p class="p2" style="margin-top:14px">'+s.filter(x=>x==='lift').length+' lifts and '+s.filter(x=>x==='run').length+' runs a week. Keep a walking day after every lift.</p>'+
+      KINDS.map(x=>'<button class="'+(x===k?'on':'')+'" onclick="setSched('+i+',\''+x+'\')">'+(x==='rest'?'Walk only':kindWord(x))+'</button>').join('')+'</div></div>').join('')+
+    '<p class="p2" style="margin-top:14px">'+s.filter(x=>x==='lift').length+' lifts and '+s.filter(x=>x==='run').length+' runs a week. A missed session moves to the next Walk day where it fits, never to a Walk only day.</p>'+
     '<button class="btn" style="width:100%;margin:14px 0 0" onclick="closeSheet()">Done</button></div>');
 }
 
@@ -2993,7 +3022,7 @@ function openMetric(k){
   if(c)openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+c+'</div>');
 }
 function openList(k){
-  if(k==='runs')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin:0 16px 10px">Runs</h2>'+runsCard()+'</div>');
+  if(k==='runs')return openSheet('<div class="sheetpad"><h2>All runs</h2>'+runsSheet()+'</div>');
   if(k==='weights')return openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px"><h2 style="margin:0 16px 10px">Working weights</h2>'+weightsTable(99)+'</div>');
   const sl=sleepSeries().filter(e=>e[0]>=addDays(TODAY,-90));
   openSheet('<div class="sheetpad" style="padding-left:4px;padding-right:4px">'+
@@ -3048,6 +3077,7 @@ function migrate(){
       rollMonths();
       DB.set('schema',4);
     }
+    if(!DB.get('mig_sunday')){const sc=DB.get('schedule');if(Array.isArray(sc)&&sc.length===7){sc[6]='rest';DB.set('schedule',sc);}DB.set('mig_sunday',true);}
     if((DB.get('schema')||0)<5){
       const pr=DB.get('program');
       if(pr&&Array.isArray(pr.A)){
